@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jouw Ontruimbedrijf | Woning ontruimen, direct een richtprijs</title>
+<meta name="description" content="Woning leeghalen na verhuizing of overlijden? Respectvol en discreet, met een duidelijke prijs vooraf. Zie binnen 1 minuut je richtprijs.">
+<meta name="robots" content="noindex">
+<style>
+:root{--blauw:#2563eb;--donker:#0f172a;--grijs:#475569;--licht:#f1f5f9}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--donker);background:#fff;line-height:1.5}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #e2e8f0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;text-decoration:none;min-width:0}
+.logo svg{flex:none;color:var(--blauw)}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--grijs)}
+.nav a.link{text-decoration:none;display:none}
+.tel{display:inline-flex;align-items:center;gap:7px;background:var(--blauw);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:10px;white-space:nowrap}
+.hero{max-width:1180px;margin:0 auto;padding:28px 20px 40px;display:grid;gap:28px;align-items:center}
+.hero .foto{border-radius:24px;overflow:hidden;aspect-ratio:16/11;background:#cbd5e1 url(hero.jpg) 100% 50%/cover;box-shadow:0 20px 40px rgba(15,23,42,.12)}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-.02em}
+.hero p.sub{margin-top:16px;font-size:clamp(16px,2.2vw,19px);color:var(--grijs);max-width:30em}
+.knop{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:26px;max-width:420px;background:var(--blauw);color:#fff;text-decoration:none;padding:16px 26px;border-radius:16px;box-shadow:0 10px 24px rgba(37,99,235,.35);text-align:center}
+.knop:hover{background:#1d4ed8}
+.knop strong{display:flex;align-items:center;gap:10px;font-size:19px}
+.knop span{font-size:14px;color:rgba(255,255,255,.85)}
+.liever{margin-top:14px;color:var(--grijs);font-size:16px;max-width:420px;text-align:center}
+.liever a{font-weight:700;color:var(--donker);text-decoration:none}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr;gap:56px;padding:48px 32px 64px}.hero .foto{aspect-ratio:4/3.4}}
+.bellen{background:var(--licht);text-align:center;padding:30px 20px}
+.bellen p{font-size:18px;font-weight:600}
+.bellen a{display:inline-block;margin-top:8px;font-size:24px;font-weight:800;color:var(--blauw);text-decoration:none}
+.bellen small{display:block;color:var(--grijs);margin-top:4px}
+section.stappen{max-width:1080px;margin:0 auto;padding:56px 20px}
+section.stappen h2{font-size:28px;text-align:center;letter-spacing:-.01em}
+.grid{display:grid;gap:18px;margin-top:28px;grid-template-columns:1fr}
+.kaart{border:1px solid #e2e8f0;border-radius:16px;padding:22px}
+.kaart b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blauw);color:#fff;margin-bottom:10px}
+.kaart h3{font-size:18px}
+.kaart p{margin-top:6px;color:var(--grijs);font-size:15px}
+.faq{max-width:760px;margin:0 auto;padding:8px 20px 64px}
+.faq h2{font-size:28px;text-align:center;letter-spacing:-.01em;margin-bottom:22px}
+.faq details{border:1px solid #e2e8f0;border-radius:14px;padding:0 18px;margin-top:10px;background:#fff}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:17px;padding:16px 28px 16px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;color:var(--blauw)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 16px;color:var(--grijs);font-size:16px}
+.team{max-width:900px;margin:0 auto;padding:8px 20px 64px}
+.team h2{font-size:28px;text-align:center;letter-spacing:-.01em}
+.teamgrid{display:grid;gap:22px;margin-top:26px;grid-template-columns:1fr}
+.lid{margin:0;border:1px solid #e2e8f0;border-radius:20px;padding:26px 22px;text-align:center}
+.pasfoto{position:relative;width:110px;height:110px;margin:0 auto;border-radius:50%;background:#dbeafe center/cover;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--blauw)}
+.pasfoto span{position:relative;z-index:0}
+.lid blockquote{margin:18px 0 0;font-size:17px;color:var(--donker);line-height:1.5}
+.lid figcaption{margin-top:12px;font-weight:700;color:var(--grijs)}
+@media(min-width:760px){.teamgrid{grid-template-columns:1fr 1fr}}
+.faq-cta{margin-top:30px}.faq-cta .knop{margin:0 auto}.faq-cta .liever{margin:14px auto 0}
+.faq details p a{color:var(--blauw);font-weight:600;text-decoration:none}
+footer{padding:26px 20px;text-align:center;color:var(--grijs);font-size:13px;border-top:1px solid #e2e8f0}
+.wa{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.nav a.link{display:inline}header{padding:16px 32px}}
+@media(max-width:420px){.logo{font-size:14px}.tel{font-size:12px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Jouw Ontruimbedrijf</span></a>
+  <div class="nav">
+    <a class="link" href="#zo-werkt-het">Zo werkt het</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="tel" href="tel:+31684168227"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>06 84 16 82 27</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>Woning leeghalen na verhuizing of overlijden? Wij regelen het voor je.</h1>
+      <p class="sub">Respectvol en discreet, met een duidelijke prijs vooraf. Geen verrassingen achteraf. Maak een paar foto's en zie direct je richtprijs.</p>
+      <a class="knop" id="prijsknop" href="#">
+        <strong><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Gratis AI-prijsindicatie</strong>
+        <span>Ontruiming regelen in minuten, niet in dagen</span>
+      </a>
+      <p class="liever" id="bellen">Liever meteen bellen? <a href="tel:+31684168227">06 84 16 82 27</a></p>
+    </div>
+    <div class="foto" role="img" aria-label="Een lege, ontruimde woonkamer"></div>
+  </div>
+
+  <section class="stappen" id="zo-werkt-het">
+    <h2>Zo werkt het</h2>
+    <div class="grid">
+      <div class="kaart"><b>1</b><h3>Maak een paar foto's</h3><p>Van elke kamer die leeg moet. Dat kan met je telefoon.</p></div>
+      <div class="kaart"><b>2</b><h3>Zie direct je richtprijs</h3><p>Onze AI herkent de inboedel en rekent de prijs voor je uit, binnen 1 minuut.</p></div>
+      <div class="kaart"><b>3</b><h3>Wij nemen contact op</h3><p>Past de prijs? Dan maken we samen een afspraak voor de ontruiming.</p></div>
+    </div>
+  </section>
+  <section class="faq" id="faq">
+    <h2>Veelgestelde vragen</h2>
+    <details>
+      <summary>Hoe werkt de AI-prijsindicatie?</summary>
+      <p>Je maakt een paar foto's van de kamers die leeg moeten. Onze AI herkent de spullen en rekent binnen 1 minuut een richtprijs voor je uit.</p>
+    </details>
+    <details>
+      <summary>Kost de prijsindicatie iets?</summary>
+      <p>Nee, de prijsindicatie is gratis en vrijblijvend.</p>
+    </details>
+    <details>
+      <summary>Waar hangt de prijs van af?</summary>
+      <p>Vooral van hoeveel spullen er staan. Ook de verdieping en de bereikbaarheid van de woning spelen mee. Met je foto's zie je daar direct een richtprijs voor.</p>
+    </details>
+    <details>
+      <summary>Kan ik dit ook regelen na een overlijden?</summary>
+      <p>Ja. We gaan er respectvol en discreet mee om, en je hoeft er niet veel voor te doen. Maak foto's en je ziet wat het ongeveer kost.</p>
+    </details>
+    <details>
+      <summary>Kan ik ook gewoon bellen?</summary>
+      <p>Ja, dat kan altijd: <a href="tel:+31684168227">06 84 16 82 27</a>.</p>
+    </details>
+  </section>
+
+  <section class="team" id="team">
+    <h2>Wie zijn wij</h2>
+    <div class="teamgrid">
+      <figure class="lid">
+        <div class="pasfoto" style="background-image:url(terrence.jpg)"><span>T</span></div>
+        <blockquote>&ldquo;We gaan respectvol om met de situatie, die voor iedereen herkenbaar is. En we werken snel.&rdquo;</blockquote>
+        <figcaption>Terrence</figcaption>
+      </figure>
+      <figure class="lid">
+        <div class="pasfoto" style="background-image:url(henry.jpg)"><span>H</span></div>
+        <blockquote>&ldquo;We zijn blij met de reacties. Het wordt zo snel geregeld, en dankzij AI kan alles veel sneller en goedkoper.&rdquo;</blockquote>
+        <figcaption>Henry</figcaption>
+      </figure>
+    </div>
+    <div class="faq-cta">
+      <a class="knop" id="prijsknop2" href="#">
+        <strong><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Gratis AI-prijsindicatie</strong>
+        <span>Ontruiming regelen in minuten, niet in dagen</span>
+      </a>
+      <p class="liever">Liever meteen bellen? <a href="tel:+31684168227">06 84 16 82 27</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>© Jouw Ontruimbedrijf</footer>
+
+<a class="wa" href="https://wa.me/31684168227?text=Hoi%2C%20ik%20wil%20graag%20een%20prijs%20voor%20een%20ontruiming." aria-label="Stuur een WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42a9.36 9.36 0 0 1 6.66 2.76 9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42Zm8.02-17.44A11.27 11.27 0 0 0 12.05.75C5.8.75.72 5.83.72 12.08c0 2 .52 3.95 1.52 5.67L.62 23.25l5.63-1.48a11.3 11.3 0 0 0 5.8 1.48h.01c6.25 0 11.33-5.08 11.33-11.33 0-3.03-1.18-5.87-3.32-8.01Z"/></svg>
+</a>
+
+</body>
+</html>
