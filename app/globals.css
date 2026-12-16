@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root{--blauw:#166534;--donker:#0f172a;--grijs:#475569;--licht:#f3f6f1}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--donker);background:#fff;line-height:1.5}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #e2e8f0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;text-decoration:none;min-width:0}
+.logo svg{flex:none;color:var(--blauw)}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--grijs)}
+.nav a.link{text-decoration:none;display:none}
+.tel{display:inline-flex;align-items:center;gap:7px;background:var(--blauw);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:10px;white-space:nowrap}
+.hero{max-width:1180px;margin:0 auto;padding:28px 20px 40px;display:grid;gap:28px;align-items:center}
+.hero .foto{border-radius:24px;overflow:hidden;aspect-ratio:16/11;background:#cbd5e1 url(/hero.jpg) 100% 50%/cover;box-shadow:0 20px 40px rgba(15,23,42,.12)}
+.hero h1{font-weight:800;font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-.02em}
+.hero p.sub{margin-top:16px;font-size:clamp(16px,2.2vw,19px);color:var(--grijs);max-width:30em}
+.knop{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:26px;max-width:420px;background:var(--blauw);color:#fff;text-decoration:none;padding:16px 26px;border-radius:16px;box-shadow:0 10px 24px rgba(22,101,52,.35);text-align:center}
+.knop:hover{background:#14532d}
+.knop strong{display:flex;align-items:center;gap:10px;font-size:19px}
+.knop span{font-size:14px;color:rgba(255,255,255,.85)}
+.liever{margin-top:14px;color:var(--grijs);font-size:16px;max-width:420px;text-align:center}
+.liever a{font-weight:700;color:var(--donker);text-decoration:none}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr;gap:56px;padding:48px 32px 64px}.hero .foto{aspect-ratio:4/3.4}}
+.bellen{background:var(--licht);text-align:center;padding:30px 20px}
+.bellen p{font-size:18px;font-weight:600}
+.bellen a{display:inline-block;margin-top:8px;font-size:24px;font-weight:800;color:var(--blauw);text-decoration:none}
+.bellen small{display:block;color:var(--grijs);margin-top:4px}
+section.stappen{max-width:1080px;margin:0 auto;padding:56px 20px}
+section.stappen h2{font-size:28px;text-align:center;letter-spacing:-.01em}
+.grid{display:grid;gap:18px;margin-top:28px;grid-template-columns:1fr}
+.kaart{border:1px solid #e2e8f0;border-radius:16px;padding:22px}
+.kaart b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blauw);color:#fff;margin-bottom:10px}
+.kaart h3{font-size:18px}
+.kaart p{margin-top:6px;color:var(--grijs);font-size:15px}
+.faq{max-width:760px;margin:0 auto;padding:8px 20px 64px}
+.faq h2{font-size:28px;text-align:center;letter-spacing:-.01em;margin-bottom:22px}
+.faq details{border:1px solid #e2e8f0;border-radius:14px;padding:0 18px;margin-top:10px;background:#fff}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:17px;padding:16px 28px 16px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;color:var(--blauw)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 16px;color:var(--grijs);font-size:16px}
+.team{max-width:900px;margin:0 auto;padding:8px 20px 64px}
+.team h2{font-size:28px;text-align:center;letter-spacing:-.01em}
+.teamgrid{display:grid;gap:22px;margin-top:26px;grid-template-columns:1fr}
+.lid{margin:0;border:1px solid #e2e8f0;border-radius:20px;padding:26px 22px;text-align:center}
+.pasfoto{position:relative;width:110px;height:110px;margin:0 auto;border-radius:50%;background:#dcfce7 center/cover;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--blauw)}
+.pasfoto span{position:relative;z-index:0}
+.lid blockquote{margin:18px 0 0;font-size:17px;color:var(--donker);line-height:1.5}
+.lid figcaption{margin-top:12px;font-weight:700;color:var(--grijs)}
+@media(min-width:760px){.teamgrid{grid-template-columns:1fr 1fr}}
+.faq-cta{margin-top:30px}.faq-cta .knop{margin:0 auto}.faq-cta .liever{margin:14px auto 0}
+.faq details p a{color:var(--blauw);font-weight:600;text-decoration:none}
+footer{padding:26px 20px;text-align:center;color:var(--grijs);font-size:13px;border-top:1px solid #e2e8f0}
+.wa{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.nav a.link{display:inline}header{padding:16px 32px}}
+@media(max-width:420px){.logo{font-size:14px}.logo svg{width:28px;height:28px}.tel{font-size:12px;padding:7px 10px}}
+@keyframes slide-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide-in{animation:slide-in .5s ease-out}
+.glans{position:relative;overflow:hidden}
+.glans::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.45) 50%,transparent 70%);transform:translateX(-120%);animation:glans 4s ease-in-out 1s infinite;pointer-events:none}
+@keyframes glans{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.glans::after{animation:none;display:none}}
