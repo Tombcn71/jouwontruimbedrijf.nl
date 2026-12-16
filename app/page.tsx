@@ -15,11 +15,11 @@ export default function Home() {
 <main>
   <div className="hero">
     <div>
-      <h1>Woningontruiming?<br />Wij regelen het.</h1>
+      <h1>Woningontruiming?<br />Geregeld in minuten, niet in dagen.</h1>
       <p className="sub">Niet wachten op offertes, geen huisbezoek meer nodig.<br />Een paar foto's, meteen je prijs, en je boekt direct.</p>
-      <a className="knop glans" href="#">
+      <a className="knop glans" href="https://www.ontruimai.nl/widget/a3bc279f-4f60-4d0d-ac49-2c173c6e162d?popup">
         <strong><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Gratis AI-prijsindicatie</strong>
-        <span>Ontruiming regelen in minuten, niet in dagen</span>
+        <span>Gratis en vrijblijvend, zonder gedoe</span>
       </a>
       <p className="liever" id="bellen">Liever meteen bellen? <a href="tel:+31684168227">06 84 16 82 27</a></p>
     </div>
@@ -30,7 +30,7 @@ export default function Home() {
     <TextSlider
       slides={[
         { top: "Maak een paar foto's;", accent: "de AI analyseert je inboedel en berekent meteen je prijs." },
-        { top: "Je ontruiming geregeld in minuten,", accent: "in plaats van dagen." },
+        { top: "Wij regelen het voor je,", accent: "van leeghalen tot bezemschoon opleveren." },
         { top: "Respectvol en discreet,", accent: "met een duidelijke prijs vooraf." },
       ]}
     />
@@ -88,20 +88,20 @@ export default function Home() {
     <h2>Wie zijn wij</h2>
     <div className="teamgrid">
       <figure className="lid">
-        <div className="pasfoto" style={{ backgroundImage: 'url(/terrence.jpg)' }}><span>T</span></div>
+        <div className="pasfoto" style={{ backgroundImage: 'url(/terrence.jpeg)', backgroundSize: '180%', backgroundPosition: '90.5% 34%' }}></div>
         <blockquote>&ldquo;We gaan respectvol om met de situatie, die voor iedereen herkenbaar is. En we werken snel.&rdquo;</blockquote>
         <figcaption>Terrence</figcaption>
       </figure>
       <figure className="lid">
-        <div className="pasfoto" style={{ backgroundImage: 'url(/henry.jpg)' }}><span>H</span></div>
+        <div className="pasfoto" style={{ backgroundImage: 'url(/tom.png)' }}></div>
         <blockquote>&ldquo;We zijn blij met de reacties. Het wordt zo snel geregeld, en dankzij AI kan alles veel sneller en goedkoper.&rdquo;</blockquote>
-        <figcaption>Henry</figcaption>
+        <figcaption>Tom</figcaption>
       </figure>
     </div>
     <div className="faq-cta">
-      <a className="knop" href="#">
+      <a className="knop" href="https://www.ontruimai.nl/widget/a3bc279f-4f60-4d0d-ac49-2c173c6e162d?popup">
         <strong><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Gratis AI-prijsindicatie</strong>
-        <span>Ontruiming regelen in minuten, niet in dagen</span>
+        <span>Gratis en vrijblijvend, zonder gedoe</span>
       </a>
       <p className="liever">Liever meteen bellen? <a href="tel:+31684168227">06 84 16 82 27</a></p>
     </div>
