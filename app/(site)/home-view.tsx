@@ -2,7 +2,7 @@ import { TextSlider } from "./text-slider";
 import { AiPrijzen } from "./ai-prijzen";
 import { SiteFooter } from "./chrome";
 import { SiteNavBlok } from "./site-nav-data";
-import { JsonLd, BEDRIJF_LD, faqLd } from "./json-ld";
+import { JsonLd, BEDRIJF_LD, WEBSITE_LD, faqLd } from "./json-ld";
 import { KOSTEN, euro } from "./kosten-data";
 import { provincieSlug, type Stad } from "./steden";
 import { Breadcrumbs } from "./breadcrumbs";
@@ -71,6 +71,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
   return (
     <>
 <JsonLd data={BEDRIJF_LD} />
+{!stad && !dienst && <JsonLd data={WEBSITE_LD} />}
 <JsonLd data={faqLd(faq)} />
 {dienst?.ld?.map((d, i) => <JsonLd key={`d${i}`} data={d} />)}
 {stad && stadLd(stad).map((d, i) => <JsonLd key={i} data={d} />)}

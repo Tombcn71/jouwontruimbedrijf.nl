@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGES } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { SITUATIES, situatieBySlug } from "../../situaties";
 import { HomeView } from "../../home-view";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = situatieBySlug((await params).slug);
   if (!s) return {};
   const url = `/ontruimen/${s.slug}`;
-  return { title: s.title, description: s.description, alternates: { canonical: url }, openGraph: { url, title: s.title, type: "article" } };
+  return { title: s.title, description: s.description, alternates: { canonical: url }, openGraph: { url, title: s.title, type: "article", images: OG_IMAGES } };
 }
 
 export default async function SituatiePagina({ params }: { params: Promise<{ slug: string }> }) {

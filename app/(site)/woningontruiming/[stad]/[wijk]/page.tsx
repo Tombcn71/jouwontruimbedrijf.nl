@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGES } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { STEDEN, stadBySlug } from "../../../steden";
 import { WIJKEN, wijkBySlug } from "../../../wijken";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     title,
     description: `Woning ontruimen in ${wijk.naam} in ${stad.naam}? Maak een paar foto's en zie binnen 1 minuut je prijs. Bezemschoon opgeleverd.`,
     alternates: { canonical: url },
-    openGraph: { url, title, type: "article" },
+    openGraph: { url, title, type: "article", images: OG_IMAGES },
   };
 }
 

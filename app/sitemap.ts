@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SITUATIES.map((s) => ({ url: `${SITE_URL}/ontruimen/${s.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...STEDEN.map((s) => ({ url: `${SITE_URL}/woningontruiming/${s.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${SITE_URL}/werkwijze`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
+    ...["over-ons", "contact", "privacyverklaring", "algemene-voorwaarden"].map((pad) => ({ url: `${SITE_URL}/${pad}`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.4 })),
     { url: `${SITE_URL}/werkgebied`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
     ...PROVINCIES.filter((p) => stedenIn(p).length).map((p) => ({ url: `${SITE_URL}/werkgebied/${provincieSlug(p)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...STEDEN.flatMap((s) => (WIJKEN[s.slug] ?? []).map((w) => ({ url: `${SITE_URL}/woningontruiming/${s.slug}/${w.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 }))),

@@ -3,7 +3,7 @@ import { JsonLd, BEDRIJF_LD, faqLd } from "../json-ld";
 import { Knop, SiteFooter, SiteHeader } from "../chrome";
 import { Breadcrumbs } from "../breadcrumbs";
 import { DienstenBlok } from "../blokken";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_TEL, OG_IMAGES } from "@/lib/site";
 import type { Situatie } from "../situaties";
 
 const WERKWIJZE: Situatie = {
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   title: WERKWIJZE.title,
   description: WERKWIJZE.description,
   alternates: { canonical: "/werkwijze" },
-  openGraph: { url: "/werkwijze", title: WERKWIJZE.title, type: "article" },
+  openGraph: { url: "/werkwijze", title: WERKWIJZE.title, type: "article", images: OG_IMAGES },
 };
 
 export default function WerkwijzePagina() {

@@ -109,3 +109,11 @@ footer.voet{margin-top:72px;padding:52px 20px 22px;background:#14532d;border-top
 .sn-paneel a{color:#0f172a;text-decoration:none;font-size:16px;padding:9px 0;border-bottom:1px solid #f1f5f9}
 .sn-paneel .sn-paneel-tel{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:#166534;color:#fff;border-radius:12px;padding:13px;font-weight:700;border:0}
 @media(min-width:900px){.sn-desk{display:flex}.sn-mob{display:none}.sn-paneel{display:none}}
+
+/* Tekstpagina's (privacy, voorwaarden, contact) */
+.prose-pagina h2{margin-top:36px;font-size:22px;font-weight:700;color:#0f172a}
+.prose-pagina p,.prose-pagina li{margin-top:10px;line-height:1.65;color:#334155}
+.prose-pagina ul{padding-left:22px;list-style:disc}
+.prose-pagina ol{padding-left:22px;list-style:decimal}
+.prose-pagina a{color:#166534;text-decoration:underline}
+.prose-pagina strong{color:#0f172a}

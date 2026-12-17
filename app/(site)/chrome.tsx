@@ -56,8 +56,8 @@ export function SiteFooter() {
         })}
       </div>
       <div className="voet-onder">
-        <span>© Jouw Ontruimbedrijf</span>
-        <span style={{ display: "inline-flex", flexWrap: "wrap", gap: "6px 20px" }}><a href="/kosten-woningontruiming">Kosten woningontruiming</a><a href="/werkwijze">Onze werkwijze</a><a href="/werkgebied">Alle steden en wijken</a></span>
+        <span>© Jouw Ontruimbedrijf · <a href="/privacyverklaring">Privacyverklaring</a> · <a href="/algemene-voorwaarden">Algemene voorwaarden</a></span>
+        <span style={{ display: "inline-flex", flexWrap: "wrap", gap: "6px 20px" }}><a href="/kosten-woningontruiming">Kosten woningontruiming</a><a href="/werkwijze">Onze werkwijze</a><a href="/werkgebied">Alle steden en wijken</a><a href="/over-ons">Over ons</a><a href="/contact">Contact</a></span>
       </div>
     </footer>
   );
