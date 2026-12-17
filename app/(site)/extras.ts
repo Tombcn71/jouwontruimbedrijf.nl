@@ -63,7 +63,7 @@ export const EXTRAS: Situatie[] = [
         { label: "Parket gelijmd", prijs: `${incl(T.floor.parketGelijmd)} per m²` },
         { label: "Tegelvloer", prijs: `${incl(T.floor.tegel)} per m²` },
       ],
-      noot: `${BTW} Voorbeeld: 40 m² laminaat kost 40 × ${incl(T.floor.laminaat)} = ${incl(T.floor.laminaat * 40)}.`,
+      noot: `${BTW} Voorbeeld: 40 m² laminaat kost ongeveer ${incl(T.floor.laminaat * 40)}.`,
       voorbeelden: [
         ex("Slaapkamer van 15 m² met laminaat", T.floor.laminaat * 15),
         ex("Woonkamer van 25 m² met laminaat", T.floor.laminaat * 25),
@@ -105,7 +105,7 @@ export const EXTRAS: Situatie[] = [
     tarief: {
       titel: "Prijs behang verwijderen",
       rijen: [{ label: "Behang verwijderen", prijs: `${incl(T.wallpaperPerM2)} per m²` }],
-      noot: `${BTW} Voorbeeld: 30 m² behang kost 30 × ${incl(T.wallpaperPerM2)} = ${incl(T.wallpaperPerM2 * 30)}.`,
+      noot: `${BTW} Voorbeeld: 30 m² behang kost ongeveer ${incl(T.wallpaperPerM2 * 30)}.`,
       voorbeelden: [
         ex("Slaapkamer, ongeveer 25 m² wand", T.wallpaperPerM2 * 25),
         ex("Woonkamer, ongeveer 40 m² wand", T.wallpaperPerM2 * 40),
@@ -176,7 +176,7 @@ export const EXTRAS: Situatie[] = [
     tarief: {
       titel: "Prijs schilderwerk",
       rijen: [{ label: "Schilderwerk", prijs: `${incl(T.paintPerM2)} per m²` }],
-      noot: `${BTW} Voorbeeld: 50 m² schilderwerk kost 50 × ${incl(T.paintPerM2)} = ${incl(T.paintPerM2 * 50)}.`,
+      noot: `${BTW} Voorbeeld: 50 m² schilderwerk kost ongeveer ${incl(T.paintPerM2 * 50)}.`,
       voorbeelden: [
         ex("Slaapkamer, ongeveer 25 m² wand", T.paintPerM2 * 25),
         ex("Woonkamer, ongeveer 40 m² wand", T.paintPerM2 * 40),
