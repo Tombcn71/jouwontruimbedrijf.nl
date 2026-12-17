@@ -88,3 +88,5 @@ footer.voet{margin-top:72px;padding:52px 20px 22px;background:#14532d;border-top
 .voet-onder{max-width:1180px;margin:36px auto 0;padding:18px 72px 4px 0;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:#bbf7d0}
 @media(min-width:900px){.voet-grid{grid-template-columns:1.5fr repeat(4,1fr)}.voet-merk{grid-column:auto}}
 
+
+.hero h1.h1-home{font-size:clamp(28px,4.4vw,42px)}
