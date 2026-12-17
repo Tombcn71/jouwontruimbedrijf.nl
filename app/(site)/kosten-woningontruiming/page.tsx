@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { JsonLd, BEDRIJF_LD, faqLd } from "../json-ld";
 import { KOSTEN, euro } from "../kosten-data";
+import { Knop, SiteFooter, SiteHeader } from "../chrome";
 import { PHONE_DISPLAY, PHONE_TEL, SITE_URL } from "@/lib/site";
 
 const URL_PAGINA = "/kosten-woningontruiming";
-const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
 
 export const metadata: Metadata = {
   title: "Kosten woningontruiming: wat kost het leeghalen van een huis?",
@@ -29,7 +29,7 @@ const FAQ = [
   },
   {
     q: "Zit btw in de prijs?",
-    a: "Ja, alle bedragen op deze pagina zijn inclusief 21% btw. Voorrijkosten en afvoer zitten ook in de prijs.",
+    a: "Ja, alle bedragen op deze pagina zijn inclusief 21% btw. Voorrijkosten, afvoer en een bezemschone oplevering zitten ook in de prijs.",
   },
   {
     q: "Krijg ik de prijs ook zonder huisbezoek?",
@@ -58,27 +58,13 @@ const artikelLd = {
   })),
 };
 
-function Knop() {
-  return (
-    <a className="knop" href={WIDGET}>
-      <strong>Gratis AI-prijsindicatie</strong>
-      <span>Gratis en vrijblijvend, zonder gedoe</span>
-    </a>
-  );
-}
-
 export default function KostenPagina() {
   return (
     <>
       <JsonLd data={BEDRIJF_LD} />
       <JsonLd data={artikelLd} />
       <JsonLd data={faqLd(FAQ)} />
-      <header>
-        <a className="logo" href="/"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Jouw Ontruimbedrijf</span></a>
-        <div className="nav">
-          <a className="tel" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="mx-auto max-w-3xl px-5 py-12">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Kosten woningontruiming</h1>
@@ -131,6 +117,7 @@ export default function KostenPagina() {
           <li>Een team dat de woning leeghaalt, van groot meubilair tot kleine spullen</li>
           <li>Voorrijkosten en transport</li>
           <li>Afvoer van wat weg moet</li>
+          <li>Een bezemschone oplevering</li>
           <li>21% btw</li>
         </ul>
 
@@ -160,7 +147,7 @@ export default function KostenPagina() {
         </p>
       </main>
 
-      <footer>© Jouw Ontruimbedrijf</footer>
+      <SiteFooter />
     </>
   );
 }
