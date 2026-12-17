@@ -1,6 +1,6 @@
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import { SITUATIES } from "./situaties";
-import { PROVINCIES, STEDEN } from "./steden";
+import { PROVINCIES, STEDEN, provincieSlug } from "./steden";
 import { WerkgebiedMenu } from "./werkgebied-menu";
 
 export const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
@@ -26,6 +26,7 @@ export function SiteFooter() {
     <footer>
       <nav aria-label="Onze diensten" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 18px", marginBottom: 10 }}>
         <a href="/kosten-woningontruiming">Kosten woningontruiming</a>
+        <a href="/werkgebied">Werkgebied</a>
         {SITUATIES.map((s) => (
           <a key={s.slug} href={`/ontruimen/${s.slug}`}>{s.kort}</a>
         ))}
@@ -36,7 +37,7 @@ export function SiteFooter() {
           if (!lijst.length) return null;
           return (
             <p key={p} style={{ margin: "4px 0" }}>
-              <strong>{p}: </strong>
+              <strong><a href={`/werkgebied/${provincieSlug(p)}`}>{p}</a>: </strong>
               {lijst.map((s, i) => (
                 <span key={s.slug}>
                   {i > 0 && " · "}

@@ -4,7 +4,20 @@ import { SiteFooter } from "./chrome";
 import { WerkgebiedMenu } from "./werkgebied-menu";
 import { JsonLd, BEDRIJF_LD, faqLd } from "./json-ld";
 import { KOSTEN, euro } from "./kosten-data";
-import type { Stad } from "./steden";
+import { provincieSlug, type Stad } from "./steden";
+import type { Wijk } from "./wijken-data";
+import { Breadcrumbs } from "./breadcrumbs";
+import { DienstenBlok, OokActiefBlok } from "./blokken";
+import { WijkInhoud, WijkenTabel } from "./wijk-inhoud";
+import { wijkFaq } from "./wijk-logica";
+import type { ReactNode } from "react";
+import type { Situatie } from "./situaties";
+import { KOSTEN as KOSTEN_RIJEN } from "./kosten-data";
+import { TEKSTEN } from "./steden-teksten";
+import { StadCijfers } from "./stad-cijfers";
+import { PrijsBlok } from "./prijs-blok";
+import { Stappen } from "./stappen";
+import { stadLd } from "./stad-ld";
 
 // De widget draait op dit domein zelf (zie /widget). Zonder bedrijf-id blijft de knop een anker.
 // Prijssectie met ChatGPT/Gemini: nu DUMMY-gegevens. Pas op true zetten als de echte antwoorden erin staan (ai-prijzen-data.ts).
@@ -20,20 +33,39 @@ const FAQ = [
   { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd: 06 84 16 82 27." },
 ];
 
-export function HomeView({ stad }: { stad?: Stad }) {
-  const faq = stad
-    ? [
-        {
-          q: `Wat kost een woningontruiming in ${stad.naam}?`,
-          a: `Dat hangt af van de hoeveelheid spullen. Als richtprijs: een appartement rond ${euro(KOSTEN[3].prijs)}, een tussenwoning rond ${euro(KOSTEN[4].prijs)} en een vrijstaande woning rond ${euro(KOSTEN[6].prijs)}, inclusief btw en bezemschoon opgeleverd. Met foto's zie je je eigen prijs binnen 1 minuut.`,
-        },
-        ...FAQ,
-      ]
-    : FAQ;
+/** Een dienstenpagina in dezelfde vorm als de homepage: eigen kop, eigen tekst en eigen veelgestelde vragen. */
+export type Dienst = {
+  h1: string;
+  crumb: { naam: string; href: string };
+  faq: { q: string; a: string }[];
+  ld?: Record<string, unknown>[];
+  /** Eigen inhoud; bij een situatiepagina wordt die uit `situatie` opgebouwd. */
+  situatie?: Situatie;
+  kinderen?: ReactNode;
+};
+
+export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: Wijk; dienst?: Dienst }) {
+  const tekst = stad ? TEKSTEN[stad.slug] : undefined;
+  const faq = dienst
+    ? [...dienst.faq, ...FAQ.filter((f) => !dienst.faq.some((d) => d.q === f.q))]
+    : wijk && stad
+    ? [...wijkFaq(stad.naam, wijk), ...FAQ]
+    : stad
+      ? [
+          {
+            q: `Wat kost een woningontruiming in ${stad.naam}?`,
+            a: `Dat hangt af van de hoeveelheid spullen. Als richtprijs: een appartement rond ${euro(KOSTEN[3].prijs)}, een tussenwoning rond ${euro(KOSTEN[4].prijs)} en een vrijstaande woning rond ${euro(KOSTEN[6].prijs)}, inclusief btw en bezemschoon opgeleverd. Met foto's zie je je eigen prijs binnen 1 minuut.`,
+          },
+          ...(tekst?.faq ?? []),
+          ...FAQ,
+        ].filter((f, i, a) => a.findIndex((x) => x.q === f.q) === i)
+      : FAQ;
   return (
     <>
 <JsonLd data={BEDRIJF_LD} />
 <JsonLd data={faqLd(faq)} />
+{dienst?.ld?.map((d, i) => <JsonLd key={`d${i}`} data={d} />)}
+{stad && stadLd(stad).map((d, i) => <JsonLd key={i} data={d} />)}
 <header>
   <a className="logo" href="/"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Jouw Ontruimbedrijf</span></a>
   <div className="nav">
@@ -44,11 +76,21 @@ export function HomeView({ stad }: { stad?: Stad }) {
     <a className="tel" href="tel:+31684168227"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>06 84 16 82 27</a>
   </div>
 </header>
+{dienst && <Breadcrumbs items={[dienst.crumb]} />}
+{stad && (
+  <Breadcrumbs
+    items={[
+      { naam: stad.provincie, href: `/werkgebied/${provincieSlug(stad.provincie)}` },
+      { naam: stad.naam, href: `/woningontruiming/${stad.slug}` },
+      ...(wijk ? [{ naam: wijk.naam, href: `/woningontruiming/${stad.slug}/${wijk.slug}` }] : []),
+    ]}
+  />
+)}
 
 <main>
   <div className="hero">
     <div>
-      <h1>{stad ? `Woningontruiming in ${stad.naam}?` : "Woningontruiming?"}<br />Geregeld in minuten, niet in dagen.</h1>
+      <h1>{dienst ? `${dienst.h1}?` : wijk && stad ? `Woningontruiming in ${wijk.naam}, ${stad.naam}?` : stad ? `Woningontruiming in ${stad.naam}?` : "Woningontruiming?"}<br />Geregeld in minuten, niet in dagen.</h1>
       <p className="sub">Niet wachten op offertes, geen huisbezoek meer nodig.<br />Een paar foto's, meteen je prijs, en je boekt direct.</p>
       <a className="knop glans" href={WIDGET}>
         <strong><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Gratis AI-prijsindicatie</strong>
@@ -86,19 +128,82 @@ export function HomeView({ stad }: { stad?: Stad }) {
   </section>
 
   {TOON_AI_PRIJZEN && <AiPrijzen />}
-  {stad && (
-    <section className="faq">
-      <h2>Ontruimen in {stad.naam}</h2>
-      <p>
-        Een woning in {stad.naam} leeg laten halen, {stad.kenmerk}. {stad.bijzonder}
-      </p>
-      <p style={{ marginTop: 12 }}>
-        Wij werken onder andere in {stad.wijken.slice(0, -1).join(", ")} en {stad.wijken[stad.wijken.length - 1]}.
-        {stad.corporaties && ` Ook voor huurwoningen van corporaties zoals ${stad.corporaties.join(" en ")} halen we de woning leeg, zodat je hem leeg kunt opleveren.`}
-        {" "}Meer over de prijzen lees je op de pagina <a href="/kosten-woningontruiming">kosten woningontruiming</a>.
-      </p>
-    </section>
+  {dienst && (
+    <>
+      {dienst.kinderen}
+      {dienst.situatie && (
+        <>
+          <section className="faq">
+            <p>{dienst.situatie.intro}</p>
+          </section>
+          {dienst.situatie.secties.map((sec) => (
+            <div key={sec.h2}>
+              <section className="faq">
+                <h2>{sec.h2}</h2>
+                {sec.p && <p style={{ marginTop: 12 }}>{sec.p}</p>}
+                {sec.lijst && (
+                  <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 6 }}>
+                    {sec.lijst.map((l) => <li key={l}>{l}</li>)}
+                  </ul>
+                )}
+              </section>
+              {sec.h2 === "Wat kost het?" && <PrijsBlok />}
+            </div>
+          ))}
+          <Stappen />
+        </>
+      )}
+    </>
   )}
+
+  {stad && wijk && (
+    <>
+      <WijkInhoud stad={stad} wijk={wijk} corporaties={stad.corporaties} />
+      <PrijsBlok naam={wijk.naam} />
+      <Stappen naam={wijk.naam} />
+    </>
+  )}
+
+  {stad && !wijk && tekst && (
+    <>
+      <section className="faq">
+        <div style={{ border: "1px solid #bbf7d0", background: "#f0fdf4", borderRadius: 14, padding: "16px 18px" }}>
+          <p style={{ fontWeight: 700, color: "#14532d" }}>In het kort: woningontruiming in {stad.naam}</p>
+          <ul style={{ marginTop: 8, paddingLeft: 20, display: "grid", gap: 4 }}>
+            <li>Richtprijs: van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
+            <li>Maak een paar foto&apos;s en zie binnen 1 minuut je eigen prijs. Er hoeft niemand langs te komen.</li>
+            <li>De woning wordt bezemschoon opgeleverd. Je kiest zelf de datum.</li>
+          </ul>
+        </div>
+      </section>
+      {tekst.secties.map((sec) => (
+        <div key={sec.h2}>
+          <section className="faq">
+            <h2>{sec.h2}</h2>
+            {sec.p.map((t) => (
+              <p key={t} style={{ marginTop: 12 }}>{t}</p>
+            ))}
+          </section>
+          {sec.h2.startsWith("Woningen in") && (
+            <>
+              <StadCijfers slug={stad.slug} naam={stad.naam} />
+              <WijkenTabel stad={stad} />
+            </>
+          )}
+          {sec.h2.startsWith("Wat kost") && <PrijsBlok naam={stad.naam} />}
+        </div>
+      ))}
+      <Stappen naam={stad.naam} />
+      <section className="faq">
+        <p>
+          Wij werken onder andere in {stad.wijken.slice(0, -1).join(", ")} en {stad.wijken[stad.wijken.length - 1]}. Meer over de prijzen lees je op de pagina <a href="/kosten-woningontruiming">kosten woningontruiming</a>.
+        </p>
+      </section>
+    </>
+  )}
+
+  <DienstenBlok plaats={wijk ? wijk.naam : stad?.naam} />
+  <OokActiefBlok huidig={stad?.slug} />
 
   <section className="faq" id="faq">
     <h2>Veelgestelde vragen</h2>

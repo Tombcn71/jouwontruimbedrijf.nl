@@ -1,3 +1,5 @@
+import { TEKSTEN } from "./steden-teksten";
+
 export type Stad = {
   slug: string;
   naam: string;
@@ -13,7 +15,7 @@ export type Stad = {
 
 export const PROVINCIES = ["Zuid-Holland", "Noord-Holland", "Utrecht"] as const;
 
-export const STEDEN: Stad[] = [
+const ALLE_STEDEN: Stad[] = [
   // ---------------------------------------------------------------- Zuid-Holland
   {
     slug: "den-haag", naam: "Den Haag", provincie: "Zuid-Holland",
@@ -35,14 +37,14 @@ export const STEDEN: Stad[] = [
     slug: "leiden", naam: "Leiden", provincie: "Zuid-Holland",
     kenmerk: "een historische binnenstad en veel studentenkamers",
     wijken: ["Binnenstad", "Merenwijk", "Stevenshof", "Roomburg", "Zuid-West"],
-    corporaties: ["Portaal", "De Sleutels"],
+    corporaties: ["Portaal", "De Sleutels", "Ons Doel"],
     bijzonder: "In de Leidse binnenstad zijn de straten smal en de trappen steil, en de bus kan niet altijd voor de deur staan. Dat bekijken we vooraf met je. Leiden is ook een studentenstad: voor het leeghalen van een kamer of klein appartement zie je de richtprijs binnen een minuut.",
     buren: ["den-haag", "alphen-aan-den-rijn", "delft"],
   },
   {
     slug: "dordrecht", naam: "Dordrecht", provincie: "Zuid-Holland",
     kenmerk: "een oude binnenstad en rustige woonwijken",
-    wijken: ["Binnenstad", "Crabbehof", "Sterrenburg", "Dubbeldam", "Stadspolders", "Oud-Krispijn"],
+    wijken: ["Binnenstad", "Krispijn", "Wielwijk", "Crabbehof", "Sterrenburg", "Dubbeldam", "Stadspolders"],
     corporaties: ["Woonbron", "Trivire"],
     bijzonder: "Dordrecht heeft een oude binnenstad met smalle straten en panden met steile trappen. Buiten het centrum staan veel naoorlogse woningen in wijken als Sterrenburg en Dubbeldam, meestal goed bereikbaar voor de bus.",
     buren: ["rotterdam", "schiedam"],
@@ -57,23 +59,23 @@ export const STEDEN: Stad[] = [
   {
     slug: "delft", naam: "Delft", provincie: "Zuid-Holland",
     kenmerk: "grachten, een historisch centrum en een grote studentenpopulatie",
-    wijken: ["Binnenstad", "Wippolder", "Tanthof", "Voorhof", "Buitenhof"],
-    corporaties: ["DUWO"],
+    wijken: ["Centrum", "Voorhof", "Buitenhof", "Tanthof", "Harnaschpolder"],
+    corporaties: ["Vidomes", "Woonbron", "Stedelink", "DUWO"],
     bijzonder: "Delft heeft een historisch centrum langs de grachten, waar de bus niet altijd voor de deur kan staan. Er wonen veel studenten, en elk jaar worden er kamers leeg opgeleverd. Buiten het centrum, in wijken zoals Tanthof en Voorhof, staan veel flats en rijtjeshuizen.",
     buren: ["den-haag", "rotterdam", "schiedam"],
   },
   {
     slug: "gouda", naam: "Gouda", provincie: "Zuid-Holland",
     kenmerk: "een compacte oude binnenstad met rustige woonwijken eromheen",
-    wijken: ["Binnenstad", "Goverwelle", "Bloemendaal", "Korte Akkeren", "Kort Haarlem"],
+    wijken: ["Binnenstad", "Goverwelle", "Bloemendaal", "Korte Akkeren", "Westergouwe"],
+    corporaties: ["Mozaïek Wonen", "Woonpartners Midden-Holland"],
     bijzonder: "In de Goudse binnenstad staan oude panden met smalle trappen, en de bus kan niet overal voor de deur komen. In wijken als Goverwelle en Bloemendaal staan meer eengezinswoningen en flats die makkelijker bereikbaar zijn.",
     buren: ["zoetermeer", "alphen-aan-den-rijn"],
   },
   {
     slug: "alphen-aan-den-rijn", naam: "Alphen aan den Rijn", provincie: "Zuid-Holland",
     kenmerk: "een groene gemeente met dorpen langs de Rijn",
-    wijken: ["Ridderveld", "Kerk en Zanen", "Hazerswoude-Dorp", "Boskoop", "Zwammerdam"],
-    corporaties: ["Rijnhart Wonen"],
+    wijken: ["Alphen aan den Rijn", "Boskoop", "Hazerswoude", "Koudekerk aan den Rijn", "Zwammerdam", "Aarlanderveen", "Benthuizen"],
     bijzonder: "Alphen aan den Rijn en de dorpen eromheen hebben een mix van nieuwbouwwijken, rijtjeshuizen en oudere woningen langs het water. De meeste woningen zijn goed bereikbaar voor de bus.",
     buren: ["leiden", "gouda", "zoetermeer"],
   },
@@ -88,7 +90,7 @@ export const STEDEN: Stad[] = [
   {
     slug: "vlaardingen", naam: "Vlaardingen", provincie: "Zuid-Holland",
     kenmerk: "een havenstad aan de Nieuwe Maas",
-    wijken: ["Westwijk", "Holy", "Babberspolder", "Ambacht", "Vettenoord"],
+    wijken: ["Westwijk", "Holy", "Babberspolder", "Vlaardinger Ambacht"],
     corporaties: ["Waterweg Wonen"],
     bijzonder: "In Vlaardingen vind je een mix van oudere woningen bij de haven en naoorlogse wijken met flats en rijtjeshuizen, zoals Westwijk en Holy. De meeste woningen zijn goed bereikbaar.",
     buren: ["schiedam", "rotterdam"],
@@ -172,4 +174,11 @@ export const STEDEN: Stad[] = [
   },
 ];
 
+/** Alleen steden met een eigen, uitgebreide tekst staan op de site. */
+export const STEDEN: Stad[] = ALLE_STEDEN.filter((s) => s.slug in TEKSTEN);
+
 export const stadBySlug = (slug: string) => STEDEN.find((s) => s.slug === slug);
+
+export const provincieSlug = (p: string) => p.toLowerCase().replace(/\s+/g, "-");
+export const provincieBySlug = (slug: string) => PROVINCIES.find((p) => provincieSlug(p) === slug);
+export const stedenIn = (provincie: string) => STEDEN.filter((s) => s.provincie === provincie);

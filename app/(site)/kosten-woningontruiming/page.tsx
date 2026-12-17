@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { JsonLd, BEDRIJF_LD, faqLd } from "../json-ld";
 import { KOSTEN, euro } from "../kosten-data";
-import { Knop, SiteFooter, SiteHeader } from "../chrome";
-import { PHONE_DISPLAY, PHONE_TEL, SITE_URL } from "@/lib/site";
+import { HomeView } from "../home-view";
+import { PrijsBlok } from "../prijs-blok";
+import { Stappen } from "../stappen";
+import { SITE_URL } from "@/lib/site";
 
 const URL_PAGINA = "/kosten-woningontruiming";
 
@@ -60,94 +61,46 @@ const artikelLd = {
 
 export default function KostenPagina() {
   return (
-    <>
-      <JsonLd data={BEDRIJF_LD} />
-      <JsonLd data={artikelLd} />
-      <JsonLd data={faqLd(FAQ)} />
-      <SiteHeader />
-
-      <main className="mx-auto max-w-3xl px-5 py-12">
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Kosten woningontruiming</h1>
-        <p className="mt-5 text-lg text-slate-600">
-          Wat kost het om een huis leeg te halen? Dat hangt vooral af van hoeveel spullen er staan. Hieronder zie je de
-          richtprijzen per woningtype, wat de prijs bepaalt en wat er in zit. Wil je weten wat het voor jouw woning kost?
-          Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
-        </p>
-        <Knop />
-
-        <h2 className="mt-14 text-2xl font-bold">Richtprijzen per woningtype</h2>
-        <p className="mt-3 text-slate-600">Alle bedragen zijn richtprijzen, inclusief btw, voor een woning met een gemiddelde inboedel.</p>
-        <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
-          <table className="w-full text-left text-[15px]">
-            <thead className="bg-slate-50 text-slate-600">
-              <tr>
-                <th className="px-4 py-3 font-semibold">Woningtype</th>
-                <th className="px-4 py-3 font-semibold">Oppervlakte</th>
-                <th className="px-4 py-3 font-semibold">Inboedel</th>
-                <th className="px-4 py-3 text-right font-semibold">Richtprijs</th>
-              </tr>
-            </thead>
-            <tbody>
-              {KOSTEN.map((k) => (
-                <tr key={k.woning} className="border-t border-slate-200">
-                  <th scope="row" className="px-4 py-3 font-medium">{k.woning}</th>
-                  <td className="px-4 py-3 whitespace-nowrap">{k.m2} m²</td>
-                  <td className="px-4 py-3 whitespace-nowrap">{k.m3} m³</td>
-                  <td className="px-4 py-3 text-right font-semibold whitespace-nowrap">{euro(k.prijs)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <h2 className="mt-14 text-2xl font-bold">Waar hangt de prijs van af?</h2>
-        <p className="mt-3 text-slate-600">
-          De hoeveelheid spullen (m³) bepaalt de prijs meer dan de grootte van de woning (m²). Een ruim huis met weinig
-          spullen is snel leeg, een kleine woning die vol staat kost meer tijd. Verder spelen deze dingen mee:
-        </p>
-        <ul className="mt-3 list-disc space-y-2 pl-6 text-slate-700">
-          <li><strong>Verdieping en lift.</strong> Alles via de trap naar beneden kost meer tijd dan met een lift.</li>
-          <li><strong>Afstand tot de auto.</strong> Hoe verder we moeten lopen, hoe meer tijd het kost.</li>
-          <li><strong>Hoeveelheid afval.</strong> Meer afval betekent meer ritten naar de afvoer.</li>
-          <li><strong>Zolder, berging en tuin.</strong> Ook de ruimtes buiten de woonkamer tellen mee.</li>
-        </ul>
-
-        <h2 className="mt-14 text-2xl font-bold">Wat zit in de prijs?</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-6 text-slate-700">
-          <li>Een team dat de woning leeghaalt, van groot meubilair tot kleine spullen</li>
-          <li>Voorrijkosten en transport</li>
-          <li>Afvoer van wat weg moet</li>
-          <li>Een bezemschone oplevering</li>
-          <li>21% btw</li>
-        </ul>
-
-        <h2 className="mt-14 text-2xl font-bold">Zo zie je meteen je eigen prijs</h2>
-        <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-700">
-          <li>Maak een paar foto&apos;s van de kamers die leeg moeten.</li>
-          <li>Onze AI herkent de spullen en rekent het volume uit.</li>
-          <li>Je ziet binnen 1 minuut je richtprijs, en je kunt direct boeken.</li>
-        </ol>
-        <p className="mt-4 text-slate-600">Je hoeft geen offerte af te wachten en er hoeft niemand langs te komen.</p>
-        <Knop />
-
-        <section className="mt-14">
-          <h2 className="text-2xl font-bold">Veelgestelde vragen over de kosten</h2>
-          <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200">
-            {FAQ.map((f) => (
-              <details key={f.q} className="group px-5 py-4">
-                <summary className="cursor-pointer font-semibold">{f.q}</summary>
-                <p className="mt-2 text-slate-600">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <p className="mt-10 text-slate-600">
-          Liever bellen? <a className="font-semibold underline" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
-        </p>
-      </main>
-
-      <SiteFooter />
-    </>
+    <HomeView
+      dienst={{
+        h1: "Kosten woningontruiming",
+        crumb: { naam: "Kosten woningontruiming", href: URL_PAGINA },
+        faq: FAQ,
+        ld: [artikelLd],
+        kinderen: (
+          <>
+            <section className="faq">
+              <p>
+                Wat kost het om een huis leeg te halen? Dat hangt vooral af van hoeveel spullen er staan. Hieronder zie je de richtprijzen per woningtype, wat de prijs bepaalt en wat er in zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
+              </p>
+            </section>
+            <PrijsBlok />
+            <section className="faq">
+              <h2>Waar hangt de prijs van af?</h2>
+              <p style={{ marginTop: 12 }}>
+                De hoeveelheid spullen (m³) bepaalt de prijs meer dan de grootte van de woning (m²). Een ruim huis met weinig spullen is snel leeg, een kleine woning die vol staat kost meer tijd. Verder spelen deze dingen mee:
+              </p>
+              <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 6 }}>
+                <li><strong>Verdieping en lift.</strong> Alles via de trap naar beneden kost meer tijd dan met een lift.</li>
+                <li><strong>Afstand tot de auto.</strong> Hoe verder we moeten lopen, hoe meer tijd het kost.</li>
+                <li><strong>Hoeveelheid afval.</strong> Meer afval betekent meer ritten naar de afvoer.</li>
+                <li><strong>Zolder, berging en tuin.</strong> Ook de ruimtes buiten de woonkamer tellen mee.</li>
+              </ul>
+            </section>
+            <section className="faq">
+              <h2>Wat zit in de prijs?</h2>
+              <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 6 }}>
+                <li>Een team dat de woning leeghaalt, van groot meubilair tot kleine spullen</li>
+                <li>Voorrijkosten en transport</li>
+                <li>Afvoer van wat weg moet</li>
+                <li>Een bezemschone oplevering</li>
+                <li>21% btw</li>
+              </ul>
+            </section>
+            <Stappen />
+          </>
+        ),
+      }}
+    />
   );
 }
