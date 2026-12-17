@@ -153,13 +153,13 @@ const BASIS: Situatie[] = [
     ],
   },
   {
-    slug: "snel-ontruimen",
-    kort: "Snel ontruimen",
-    title: "Woning snel ontruimen: haast? Zie meteen je prijs",
+    slug: "spoedontruiming",
+    kort: "Spoedontruiming",
+    title: "Spoedontruiming: woning snel leeg, zie meteen je prijs",
     description:
-      "Moet een woning snel leeg? Zie binnen 1 minuut je prijs, boek direct en bel ons voor de eerstvolgende beschikbare datum.",
+      "Spoedontruiming nodig? Zie binnen 1 minuut je prijs, boek direct en bel ons voor de eerstvolgende beschikbare datum.",
     sub: ["Moet de woning snel leeg? Zie binnen 1 minuut je prijs.", "Boek direct, of bel ons voor de eerstvolgende datum."],
-    h1: "Woning snel ontruimen",
+    h1: "Spoedontruiming nodig",
     intro:
       "Soms moet een woning snel leeg: de sleutel moet over een paar dagen in, of een koper wacht. Met onze prijsindicatie zie je meteen wat het kost, zonder te wachten op een offerte of huisbezoek.",
     secties: [

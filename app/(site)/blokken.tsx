@@ -5,7 +5,7 @@ import { SITUATIES } from "./situaties";
 export const DIENSTEN: { href: string; titel: string; sub: string }[] = [
   { href: "/ontruimen/na-overlijden", titel: "Huis ontruimen na overlijden", sub: "Stappen, kosten en wie wat regelt" },
   { href: "/ontruimen/huurwoning-opleveren", titel: "Huurwoning opleveren", sub: "Leeg en bezemschoon terug naar de verhuurder" },
-  { href: "/ontruimen/snel-ontruimen", titel: "Snel ontruimen", sub: "Haast? Zie meteen je prijs" },
+  { href: "/ontruimen/spoedontruiming", titel: "Spoedontruiming", sub: "Haast? Zie meteen je prijs" },
   { href: "/ontruimen/vervuilde-woning", titel: "Vervuilde woning ontruimen", sub: "Zonder oordeel, met een duidelijke prijs" },
 ];
 // Controle: elke situatiepagina staat in de lijst.
