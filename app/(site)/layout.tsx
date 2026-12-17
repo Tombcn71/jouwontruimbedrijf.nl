@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.jouwontruimbedrijf.nl"),
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "nl_NL", siteName: "Jouw Ontruimbedrijf", url: "/" },
-  title: "Jouw Ontruimbedrijf | Woning ontruimen, direct een prijs",
+  title: "Woning leeghalen na verhuizing of overlijden? Zie je prijs in 1 minuut | Jouw Ontruimbedrijf",
   description:
     "Woning leeghalen na verhuizing of overlijden? Respectvol en discreet, met een duidelijke prijs vooraf. Zie binnen 1 minuut je prijs.",
 };
