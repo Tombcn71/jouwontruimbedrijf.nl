@@ -33,11 +33,26 @@ export function DienstenBlok({ plaats }: { plaats?: string }) {
   );
 }
 
+const BEKENDE_STEDEN = ["amsterdam", "rotterdam", "den-haag", "utrecht", "haarlem", "leiden"];
+
+/** Steden in de buurt van een stad: eerst de aangewezen buren, aangevuld met steden uit dezelfde provincie. */
+function buurSteden(huidig: string, max = 6) {
+  const stad = STEDEN.find((s) => s.slug === huidig);
+  if (!stad) return [];
+  const lijst = stad.buren.map((b) => STEDEN.find((s) => s.slug === b)).filter((s): s is Stad => !!s);
+  for (const s of STEDEN) {
+    if (lijst.length >= max) break;
+    if (s.provincie === stad.provincie && s.slug !== huidig && !lijst.includes(s)) lijst.push(s);
+  }
+  return lijst.slice(0, max);
+}
+
 export function OokActiefBlok({ huidig }: { huidig?: string }) {
-  const lijst = STEDEN.filter((s) => s.slug !== huidig);
+  const stad = STEDEN.find((s) => s.slug === huidig);
+  const lijst = huidig ? buurSteden(huidig) : BEKENDE_STEDEN.map((b) => STEDEN.find((s) => s.slug === b)).filter((s): s is Stad => !!s);
   return (
     <section className="faq" aria-labelledby="actief-kop">
-      <h2 id="actief-kop">Ook actief in</h2>
+      <h2 id="actief-kop">{stad ? `Ook actief in de buurt van ${stad.naam}` : "Ook actief in"}</h2>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 16 }}>
         {lijst.map((s) => (
           <a key={s.slug} href={`/woningontruiming/${s.slug}`} style={{ border: "1px solid #e2e8f0", borderRadius: 999, padding: "8px 16px", textDecoration: "none", color: "inherit", fontSize: 15 }}>
@@ -46,8 +61,7 @@ export function OokActiefBlok({ huidig }: { huidig?: string }) {
         ))}
       </div>
       <p style={{ marginTop: 14, fontSize: 14 }}>
-        Bekijk ook het <a href="/werkgebied">hele werkgebied</a>
-        {STEDEN.length ? "." : ""}
+        Bekijk <a href="/werkgebied">alle steden en wijken</a>.
       </p>
     </section>
   );
