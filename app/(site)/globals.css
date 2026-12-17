@@ -96,3 +96,16 @@ footer.voet{margin-top:72px;padding:52px 20px 22px;background:#14532d;border-top
 @media(max-width:899px){.hero p.sub br{display:none}}
 @media(max-width:560px){.nav .wg{display:none}.logo{white-space:nowrap}.logo span{font-size:15px}}
 @media(max-width:400px){.logo span{font-size:13px}.logo{gap:6px}.tel{font-size:12px;padding:7px 9px}}
+
+/* Menu bovenaan */
+.sn{display:flex;align-items:center;font-size:14px;color:var(--grijs)}
+.sn-desk{display:none;align-items:center;gap:22px}
+.sn-desk .sn-link{text-decoration:none;display:inline}
+.sn-mob{display:flex;align-items:center;gap:8px}
+.sn-bel,.sn-burger{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#166534;cursor:pointer;padding:0}
+.sn-bel{background:#166534;color:#fff;border-color:#166534}
+.sn-paneel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 18px 30px rgba(15,23,42,.14);padding:8px 20px 24px;max-height:calc(100vh - 64px);overflow:auto;z-index:40;display:flex;flex-direction:column}
+.sn-kop{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#64748b;margin:16px 0 4px}
+.sn-paneel a{color:#0f172a;text-decoration:none;font-size:16px;padding:9px 0;border-bottom:1px solid #f1f5f9}
+.sn-paneel .sn-paneel-tel{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:#166534;color:#fff;border-radius:12px;padding:13px;font-weight:700;border:0}
+@media(min-width:900px){.sn-desk{display:flex}.sn-mob{display:none}.sn-paneel{display:none}}

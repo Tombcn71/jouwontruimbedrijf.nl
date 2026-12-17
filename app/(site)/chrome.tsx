@@ -1,7 +1,7 @@
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import { DIENSTEN, EXTRA_DIENSTEN } from "./blokken";
 import { PROVINCIES, STEDEN, provincieSlug } from "./steden";
-import { WerkgebiedMenu } from "./werkgebied-menu";
+import { SiteNavBlok } from "./site-nav-data";
 
 export const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
 
@@ -12,11 +12,7 @@ export function SiteHeader() {
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
         <span>Jouw Ontruimbedrijf</span>
       </a>
-      <div className="nav">
-        <WerkgebiedMenu />
-        <a className="link" href="/werkwijze">Werkwijze</a>
-        <a className="tel" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
-      </div>
+      <SiteNavBlok />
     </header>
   );
 }
