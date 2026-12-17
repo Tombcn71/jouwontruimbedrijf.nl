@@ -75,7 +75,7 @@ export default function KostenPagina() {
         <p className="mt-5 text-lg text-slate-600">
           Wat kost het om een huis leeg te halen? Dat hangt vooral af van hoeveel spullen er staan. Hieronder zie je de richtprijzen per woningtype, wat de prijs bepaalt en wat erin zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
         </p>
-        <Knop />
+        <Knop href="/" />
       </main>
 
       <PrijsBlok />
@@ -117,7 +117,7 @@ export default function KostenPagina() {
       </section>
 
       <main className="mx-auto max-w-3xl px-5 pb-6">
-        <Knop />
+        <Knop href="/" />
       </main>
 
       <DienstenBlok />
