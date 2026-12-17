@@ -48,41 +48,43 @@
     if (e.key === "Escape" || e.keyCode === 27) closeModal();
   }
 
-  function closeModal() {
-    if (!overlay) return;
-    rememberOpen(null);
-    document.removeEventListener("keydown", onKey);
-    if (overlay._onMessage) window.removeEventListener("message", overlay._onMessage);
-    document.documentElement.style.overflow = overlay._prevOverflow || "";
-    if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-    overlay = null;
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  // De widget wordt op de achtergrond voorgeladen (onzichtbaar), zodat hij bij een klik direct verschijnt.
+  var prepared = null; // { url, src, overlay, iframe, scroller }
+  var HIDDEN = "visibility:hidden;opacity:0;pointer-events:none;";
+
+  function srcFor(widgetUrl) {
+    var sep = widgetUrl.indexOf("?") === -1 ? "?" : "&";
+    return widgetUrl.indexOf("embed=1") === -1 ? widgetUrl + sep + "embed=1" : widgetUrl;
   }
 
-  function openModal(widgetUrl) {
-    if (overlay) return;
-    rememberOpen(widgetUrl);
-    lastFocus = document.activeElement;
-
-    var sep = widgetUrl.indexOf("?") === -1 ? "?" : "&";
-    var src =
-      widgetUrl.indexOf("embed=1") === -1 ? widgetUrl + sep + "embed=1" : widgetUrl;
-
-    // Telefoon: schermvullend (zoals een app), zonder rand. Desktop: venster.
-    var mobile = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
-
-    overlay = document.createElement("div");
-    overlay._prevOverflow = document.documentElement.style.overflow;
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Offerte aanvragen");
+  function overlayCss(mobile, hidden) {
     // Pop-up altijd van boven tot onder (ook op desktop); de rest van het scherm is vervaagd.
-    overlay.style.cssText =
+    return (
       "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:stretch;" +
       "justify-content:center;overflow:hidden;box-sizing:border-box;padding:0;" +
-      "background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);";
-    overlay.addEventListener("click", function (e) {
-      if (e.target === overlay) closeModal();
+      "background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);" +
+      (hidden ? HIDDEN : "")
+    );
+  }
+
+  function prepare(widgetUrl) {
+    if (!document.body) return null;
+    var url = new URL(widgetUrl, window.location.href).href;
+    if (prepared && prepared.url === url) return prepared;
+    if (prepared) return prepared; // één voorbereide widget is genoeg
+
+    var src = srcFor(url);
+    // Telefoon: schermvullend (zoals een app), zonder rand. Desktop: smalle kolom, volle hoogte.
+    var mobile = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+
+    var el = document.createElement("div");
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", "Offerte aanvragen");
+    el.setAttribute("aria-hidden", "true");
+    el.style.cssText = overlayCss(mobile, true);
+    el.addEventListener("click", function (e) {
+      if (e.target === el) closeModal();
     });
 
     var panel = document.createElement("div");
@@ -96,8 +98,7 @@
     x.setAttribute("aria-label", "Sluiten");
     x.innerHTML = "&times;";
     x.style.cssText =
-      "position:absolute;width:34px;height:34px;border:0;cursor:pointer;z-index:1;" +
-      "top:14px;right:14px;" +
+      "position:absolute;width:34px;height:34px;border:0;cursor:pointer;z-index:1;top:14px;right:14px;" +
       "border-radius:999px;background:#0f172a;color:#fff;font-size:20px;line-height:34px;" +
       "box-shadow:0 4px 12px rgba(0,0,0,.3);";
     x.addEventListener("click", closeModal);
@@ -109,32 +110,71 @@
     iframe.src = src;
     iframe.title = "Offerte aanvragen";
     iframe.setAttribute("allow", "camera; clipboard-write");
-    iframe.style.cssText =
-      "width:100%;border:0;overflow:hidden;display:block;background:transparent;" +
-      "height:100%;";
+    iframe.style.cssText = "width:100%;border:0;overflow:hidden;display:block;background:transparent;height:100%;";
 
-    overlay._onMessage = function (event) {
+    el._onMessage = function (event) {
       if (event.origin !== origin) return;
       var data = event.data || {};
-      // Op de telefoon vult de widget het hele scherm en scrolt hij zelf.
-      if (false && data.type === "jo:height" && typeof data.height === "number") {
-        iframe.style.height = Math.ceil(data.height) + "px";
-      }
       // Nieuwe stap in de widget: pop-up terug naar boven.
       if (data.type === "verhuiswidget:top") {
         scroller.scrollTop = 0;
-        overlay.scrollTop = 0;
+        el.scrollTop = 0;
       }
     };
-    window.addEventListener("message", overlay._onMessage);
+    window.addEventListener("message", el._onMessage);
 
     scroller.appendChild(iframe);
     panel.appendChild(x);
     panel.appendChild(scroller);
-    overlay.appendChild(panel);
-    document.body.appendChild(overlay);
+    el.appendChild(panel);
+    document.body.appendChild(el);
+
+    prepared = { url: url, src: src, overlay: el, iframe: iframe, scroller: scroller, mobile: mobile };
+    return prepared;
+  }
+
+  function closeModal() {
+    if (!overlay) return;
+    rememberOpen(null);
+    document.removeEventListener("keydown", onKey);
+    document.documentElement.style.overflow = overlay._prevOverflow || "";
+    overlay.style.cssText = overlayCss(prepared && prepared.mobile, true);
+    overlay.setAttribute("aria-hidden", "true");
+    overlay = null;
+    // Een verse widget klaarzetten voor de volgende keer (de oude stand, zoals foto's, is weg).
+    if (prepared) {
+      var p = prepared;
+      setTimeout(function () {
+        p.iframe.src = p.src;
+      }, 300);
+    }
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function openModal(widgetUrl) {
+    if (overlay) return;
+    var p = prepare(widgetUrl);
+    if (!p) return;
+    rememberOpen(widgetUrl);
+    lastFocus = document.activeElement;
+    overlay = p.overlay;
+    overlay._prevOverflow = document.documentElement.style.overflow;
+    overlay.style.cssText = overlayCss(p.mobile, false);
+    overlay.setAttribute("aria-hidden", "false");
     document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
+  }
+
+  // Voorladen zodra de pagina klaar is (met een korte pauze, zodat de pagina zelf voorrang houdt).
+  function warmUp(getUrl) {
+    function go() {
+      setTimeout(function () {
+        var u = getUrl();
+        if (u) prepare(u);
+      }, 400);
+    }
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go);
   }
 
   // ------------------------------------------------------------------
@@ -169,6 +209,14 @@
       false,
     );
     reopenIfRemembered();
+    warmUp(function () {
+      var links = document.getElementsByTagName("a");
+      for (var i = 0; i < links.length; i++) {
+        var h = links[i].getAttribute("href") || "";
+        if (isPopupLink(h)) return new URL(h, window.location.href).href;
+      }
+      return null;
+    });
     return;
   }
 
@@ -208,6 +256,9 @@
     });
     current.parentNode.insertBefore(btn, current.nextSibling);
     reopenIfRemembered();
+    warmUp(function () {
+      return widgetUrl;
+    });
 
     if (!current.getAttribute("data-color") && window.fetch) {
       window
