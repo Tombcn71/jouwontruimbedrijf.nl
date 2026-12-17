@@ -1,5 +1,5 @@
-import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
-import { SITUATIES } from "./situaties";
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import { DIENSTEN } from "./blokken";
 import { PROVINCIES, STEDEN, provincieSlug } from "./steden";
 import { WerkgebiedMenu } from "./werkgebied-menu";
 
@@ -23,32 +23,42 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer>
-      <nav aria-label="Onze diensten" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 18px", marginBottom: 10 }}>
-        <a href="/kosten-woningontruiming">Kosten woningontruiming</a>
-        <a href="/werkgebied">Werkgebied</a>
-        {SITUATIES.map((s) => (
-          <a key={s.slug} href={`/ontruimen/${s.slug}`}>{s.kort}</a>
-        ))}
-      </nav>
-      <div style={{ maxWidth: 900, margin: "0 auto 12px", fontSize: 13 }}>
+    <footer className="voet">
+      <div className="voet-grid">
+        <div className="voet-merk">
+          <a className="voet-logo" href="/">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+            Jouw Ontruimbedrijf
+          </a>
+          <p>Woningontruiming met een AI-prijsindicatie. Een paar foto&apos;s, meteen je prijs, en je boekt direct.</p>
+          <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </div>
+
+        <nav aria-label="Diensten">
+          <h3>Diensten</h3>
+          {DIENSTEN.map((d) => (
+            <a key={d.href} href={d.href}>{d.titel}</a>
+          ))}
+        </nav>
+
         {PROVINCIES.map((p) => {
-          const lijst = STEDEN.filter((s) => s.provincie === p);
+          const lijst = STEDEN.filter((st) => st.provincie === p);
           if (!lijst.length) return null;
           return (
-            <p key={p} style={{ margin: "4px 0" }}>
-              <strong><a href={`/werkgebied/${provincieSlug(p)}`}>{p}</a>: </strong>
-              {lijst.map((s, i) => (
-                <span key={s.slug}>
-                  {i > 0 && " · "}
-                  <a href={`/woningontruiming/${s.slug}`}>{s.naam}</a>
-                </span>
+            <nav key={p} aria-label={`Woningontruiming in ${p}`}>
+              <h3><a href={`/werkgebied/${provincieSlug(p)}`}>{p}</a></h3>
+              {lijst.map((st) => (
+                <a key={st.slug} href={`/woningontruiming/${st.slug}`}>{st.naam}</a>
               ))}
-            </p>
+            </nav>
           );
         })}
       </div>
-      © Jouw Ontruimbedrijf
+      <div className="voet-onder">
+        <span>© Jouw Ontruimbedrijf</span>
+        <a href="/werkgebied">Alle steden en wijken</a>
+      </div>
     </footer>
   );
 }
