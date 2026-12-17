@@ -1,5 +1,6 @@
 import { TextSlider } from "./text-slider";
 import { AiPrijzen } from "./ai-prijzen";
+import { JsonLd, BEDRIJF_LD, faqLd } from "./json-ld";
 
 // De widget draait op dit domein zelf (zie /widget). Zonder bedrijf-id blijft de knop een anker.
 // Prijssectie met ChatGPT/Gemini: nu DUMMY-gegevens. Pas op true zetten als de echte antwoorden erin staan (ai-prijzen-data.ts).
@@ -7,9 +8,19 @@ const TOON_AI_PRIJZEN = false;
 
 const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
 
+const FAQ = [
+  { q: "Hoe werkt de AI-prijsindicatie?", a: "Je maakt een paar foto's van de kamers die leeg moeten. Onze AI herkent de spullen en rekent binnen 1 minuut een richtprijs voor je uit." },
+  { q: "Kost de prijsindicatie iets?", a: "Nee, de prijsindicatie is gratis en vrijblijvend." },
+  { q: "Waar hangt de prijs van af?", a: "Vooral van hoeveel spullen er staan. Ook de verdieping en de bereikbaarheid van de woning spelen mee. Met je foto's zie je daar direct een richtprijs voor." },
+  { q: "Kan ik dit ook regelen na een overlijden?", a: "Ja. We gaan er respectvol en discreet mee om, en je hoeft er niet veel voor te doen. Maak foto's en je ziet wat het ongeveer kost." },
+  { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd: 06 84 16 82 27." },
+];
+
 export default function Home() {
   return (
     <>
+<JsonLd data={BEDRIJF_LD} />
+<JsonLd data={faqLd(FAQ)} />
 <header>
   <a className="logo" href="#"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Jouw Ontruimbedrijf</span></a>
   <div className="nav">

@@ -1,7 +1,4 @@
-/** Vaste gegevens voor zoekmachines en AI-zoekdiensten. Eén plek, zodat de term overal gelijk is. */
 export const SITE_URL = "https://www.jouwontruimbedrijf.nl";
-export const SITE_CATEGORY = "AI-software voor ontruimers";
-export const SITE_TITLE = `Jouw Ontruimbedrijf: ${SITE_CATEGORY}`;
-export const SITE_DESCRIPTION =
-  "AI-prijsindicatie voor ontruimers. Je klant maakt een paar foto's en krijgt direct een prijsindicatie met jouw tarieven, zonder dat je eerst langs hoeft.";
-export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/tom-van-reijn";
+export const PHONE_DISPLAY = "06 84 16 82 27";
+export const PHONE_TEL = "+31684168227";
+export const EMAIL = "info@jouwontruimbedrijf.nl";
