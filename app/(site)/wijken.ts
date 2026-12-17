@@ -474,6 +474,14 @@ export const WIJKEN: Record<string, WijkLink[]> = {
 "slug": "ridderveld"
 },
 {
+"naam": "Rietveld",
+"slug": "rietveld"
+},
+{
+"naam": "Steekterpolder",
+"slug": "steekterpolder"
+},
+{
 "naam": "Zegersloot",
 "slug": "zegersloot"
 },
