@@ -45,8 +45,8 @@ export function AiPrijzen() {
         </div>
         {AI_PRIJZEN.map((r) => {
           const [lo, hi] = r.ai[actief];
-          const max = Math.max(hi, r.ons);
-          const pct = (v: number) => `${(v / max) * 100}%`;
+          // De balk is het bereik (laagste tot hoogste prijs); onze stip staat op onze prijs daarbinnen.
+          const plek = Math.min(100, Math.max(0, ((r.ons - lo) / (hi - lo)) * 100));
           return (
             <div key={r.woning} className="border-t border-slate-200 px-4 py-4 sm:px-5">
               <div className="flex items-baseline justify-between gap-4">
@@ -58,19 +58,20 @@ export function AiPrijzen() {
                 </p>
                 <p className="shrink-0 text-lg font-bold text-[#166534]">{euro(r.ons)}</p>
               </div>
-              <div className="relative mt-8 h-2 rounded-full bg-slate-100">
+              <div className="relative mt-9 h-2.5 rounded-full bg-slate-300">
                 <div
-                  className="absolute inset-y-0 rounded-full bg-slate-300"
-                  style={{ left: pct(lo), width: `calc(${pct(hi)} - ${pct(lo)})` }}
-                />
-                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: pct(r.ons) }} aria-hidden="true">
+                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+                  style={{ left: `${plek}%` }}
+                  aria-hidden="true"
+                >
                   <Truck className="absolute bottom-full left-1/2 mb-1.5 size-6 -translate-x-1/2 text-[#166534]" strokeWidth={2} />
                   <div className="size-4 rounded-full border-2 border-white bg-[#166534] shadow" />
                 </div>
               </div>
-              <p className="mt-2 text-sm text-slate-600">
-                {tab.label}: {euro(lo)} – {euro(hi)}
-              </p>
+              <div className="mt-2 flex justify-between text-sm text-slate-600">
+                <span>{euro(lo)}</span>
+                <span>{euro(hi)}</span>
+              </div>
             </div>
           );
         })}
