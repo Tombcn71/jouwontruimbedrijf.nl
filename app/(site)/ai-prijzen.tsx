@@ -19,6 +19,11 @@ export function AiPrijzen() {
         gezet en er onze eigen prijs naast gelegd. Wij rekenen een vaste prijs op basis van je foto&apos;s, inclusief btw.
       </p>
 
+      <p className="mx-auto mt-4 max-w-xl rounded-xl bg-slate-50 px-4 py-3 text-center text-sm text-slate-600">
+        <strong className="font-semibold text-slate-800">m²</strong> is hoe groot de woning is.{" "}
+        <strong className="font-semibold text-slate-800">m³</strong> is hoeveel spullen er weg moeten. Dat bepaalt vooral de prijs.
+      </p>
+
       <div role="tablist" aria-label="Kies een AI-assistent" className="mx-auto mt-8 flex w-fit gap-1 rounded-full bg-slate-100 p-1">
         {AI_TABS.map((t) => (
           <button
@@ -50,7 +55,10 @@ export function AiPrijzen() {
             <div key={r.woning} className="border-t border-slate-200 px-4 py-4 sm:px-5">
               <div className="flex items-baseline justify-between gap-4">
                 <p className="font-semibold">
-                  {r.woning} <span className="font-normal text-slate-500">· {r.m2} m² · {r.m3} m³</span>
+                  {r.woning}
+                  <span className="block text-sm font-normal text-slate-500">
+                    {r.m2} m² woning · {r.m3} m³ spullen
+                  </span>
                 </p>
                 <p className="shrink-0 text-lg font-bold text-[#166534]">{euro(r.ons)}</p>
               </div>
