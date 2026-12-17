@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PROVINCIES, STEDEN, provincieSlug } from "../steden";
 import { SiteFooter, SiteHeader, Knop } from "../chrome";
 import { Breadcrumbs } from "../breadcrumbs";
-import { wijkenMetPagina } from "../wijk-logica";
 import { JsonLd, BEDRIJF_LD } from "../json-ld";
 
 export const metadata: Metadata = {
@@ -33,7 +32,6 @@ export default function Werkgebied() {
                 {lijst.map((s) => (
                   <li key={s.slug}>
                     <a className="font-semibold underline" href={`/woningontruiming/${s.slug}`}>Woningontruiming {s.naam}</a>
-                    <span className="text-sm text-slate-500"> · {wijkenMetPagina(s.slug).length} wijken</span>
                   </li>
                 ))}
               </ul>

@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { PROVINCIES, provincieBySlug, provincieSlug, stedenIn } from "../../steden";
 import { SiteFooter, SiteHeader, Knop } from "../../chrome";
 import { Breadcrumbs } from "../../breadcrumbs";
-import { wijkenMetPagina } from "../../wijk-logica";
-import { CBS } from "../../cbs-data";
 import { JsonLd, BEDRIJF_LD } from "../../json-ld";
 
 export const dynamicParams = false;
@@ -39,24 +37,11 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
           In {p} halen we woningen leeg in {steden.length} steden. Maak een paar foto&apos;s van de kamers die leeg moeten, zie binnen 1 minuut je richtprijs en boek direct. Kies hieronder je stad voor de woningcijfers en de wijken.
         </p>
         <Knop />
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200">
-          <table className="w-full text-left text-[15px]">
-            <caption className="sr-only">Steden in {p}</caption>
-            <thead className="bg-slate-50 text-slate-600">
-              <tr><th className="px-4 py-3">Stad</th><th className="px-4 py-3 text-right">Flats en appartementen</th><th className="px-4 py-3 text-right">Wijken</th></tr>
-            </thead>
-            <tbody>
-              {steden.map((s) => (
-                <tr key={s.slug} className="border-t border-slate-200">
-                  <th scope="row" className="px-4 py-3 font-medium"><a className="underline" href={`/woningontruiming/${s.slug}`}>{s.naam}</a></th>
-                  <td className="px-4 py-3 text-right">{CBS[s.slug]?.type.totaal && CBS[s.slug].type.meergezins ? `${Math.round((CBS[s.slug].type.meergezins!.aantal / CBS[s.slug].type.totaal!.aantal) * 100)}%` : "–"}</td>
-                  <td className="px-4 py-3 text-right">{wijkenMetPagina(s.slug).length}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-sm text-slate-500">Aandeel van alle woningen. Bron: CBS, Woningvoorraad, peildatum 1 januari 2026.</p>
+        <ul className="mt-10 grid gap-2 sm:grid-cols-2">
+          {steden.map((s) => (
+            <li key={s.slug}><a className="font-semibold underline" href={`/woningontruiming/${s.slug}`}>Woningontruiming {s.naam}</a></li>
+          ))}
+        </ul>
       </main>
       <SiteFooter />
     </>
