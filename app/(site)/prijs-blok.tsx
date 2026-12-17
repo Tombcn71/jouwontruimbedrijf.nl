@@ -28,7 +28,7 @@ export function PrijsBlok({ naam }: { naam?: string }) {
     <section className="faq" aria-labelledby="prijs-kop">
       <h2 id="prijs-kop">Prijzen{naam ? ` voor een ontruiming in ${naam}` : ""}</h2>
       <p style={{ marginTop: 12 }}>
-        Alle bedragen zijn inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd, voor een woning met een gemiddelde inboedel. Wat het bij jou wordt, hangt af van wat er in jouw woning staat.
+        Alle bedragen zijn inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd, voor een woning met een gemiddelde inboedel. Jouw eigen prijs zie je na je foto's, en die staat vast.
       </p>
 
       <div role="img" aria-label="Staafdiagram: prijs per woningtype" style={{ marginTop: 14 }}>
@@ -49,7 +49,7 @@ export function PrijsBlok({ naam }: { naam?: string }) {
           Hoeveelheid inboedel: <strong>{m3} m³</strong>
         </label>
         <input id="m3" type="range" min={min} max={max} value={m3} onChange={(e) => setM3(Number(e.target.value))} style={{ width: "100%", accentColor: "#166534", marginTop: 6 }} />
-        <p style={{ marginTop: 8, fontSize: 22, fontWeight: 800, color: "#166534" }}>circa {euro(prijsBij(m3))}</p>
+        <p style={{ marginTop: 8, fontSize: 22, fontWeight: 800, color: "#166534" }}>{euro(prijsBij(m3))}</p>
         <p style={{ fontSize: 13, color: "#64748b" }}>
           Een indicatie, berekend tussen de woningtypes in. Met foto&apos;s van jouw woning zie je je eigen prijs.
         </p>

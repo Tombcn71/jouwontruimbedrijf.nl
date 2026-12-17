@@ -31,7 +31,7 @@ const FAQ = [
   { q: "Waar hangt de prijs van af?", a: "Vooral van hoeveel spullen er staan. Ook de verdieping en de bereikbaarheid van de woning spelen mee. Met je foto's zie je daar direct een prijs voor." },
   { q: "Kan ik dit ook regelen na een overlijden?", a: "Ja. We gaan er respectvol en discreet mee om, en je hoeft er niet veel voor te doen. Maak foto's en je ziet wat het ongeveer kost." },
   { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd: 06 84 16 82 27." },
-  { q: "Wat kost een woningontruiming?", a: `Dat hangt af van de hoeveelheid spullen. Bij ons ligt een ontruiming rond ${euro(KOSTEN[0].prijs)} voor een zorgkamer, rond ${euro(KOSTEN[3].prijs)} voor een appartement, rond ${euro(KOSTEN[4].prijs)} voor een tussenwoning en rond ${euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer. Met foto's zie je je eigen prijs.` },
+  { q: "Wat kost een woningontruiming?", a: `Dat hangt af van de hoeveelheid spullen. Bij ons kost een ontruiming ${euro(KOSTEN[0].prijs)} voor een zorgkamer, ${euro(KOSTEN[3].prijs)} voor een appartement, ${euro(KOSTEN[4].prijs)} voor een tussenwoning en ${euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer. Met foto's zie je je eigen prijs.` },
   { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs." },
   { q: "Kunnen jullie ook de vloer verwijderen, behang eraf halen of gaatjes stoppen?", a: "Ja. Vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk en gordijnen verwijderen kies je als extra bij je prijsindicatie. Je ziet de prijs per onderdeel." },
   { q: "In welke provincies werken jullie?", a: "In Zuid-Holland, Noord-Holland en Utrecht. Typ je stad, wijk of dorp bij 'Zoek uw plaats', of vul je adres in bij de aanvraag." },
@@ -62,7 +62,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
         ? [
           {
             q: `Wat kost een woningontruiming in ${stad.naam}?`,
-            a: `Dat hangt af van de hoeveelheid spullen. Bij ons: een appartement rond ${euro(KOSTEN[3].prijs)}, een tussenwoning rond ${euro(KOSTEN[4].prijs)} en een vrijstaande woning rond ${euro(KOSTEN[6].prijs)}, inclusief btw en bezemschoon opgeleverd. Met foto's zie je je eigen prijs binnen 1 minuut.`,
+            a: `Dat hangt af van de hoeveelheid spullen. Bij ons kost een appartement ${euro(KOSTEN[3].prijs)}, een tussenwoning ${euro(KOSTEN[4].prijs)} en een vrijstaande woning ${euro(KOSTEN[6].prijs)}, inclusief btw en bezemschoon opgeleverd. Met foto's zie je je eigen prijs binnen 1 minuut.`,
           },
           ...(tekst?.faq ?? []),
           ...FAQ,
@@ -247,6 +247,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
           <p style={{ fontWeight: 700, color: "#14532d" }}>In het kort: woningontruiming met een prijs vooraf</p>
           <ul style={{ marginTop: 8, paddingLeft: 20, display: "grid", gap: 4 }}>
             <li>Maak een paar foto&apos;s en zie binnen 1 minuut je prijs. Er hoeft niemand langs te komen.</li>
+            <li>Je prijs staat vast, na een controle van je foto&apos;s.</li>
             <li>Prijs van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
             <li>De woning wordt bezemschoon opgeleverd. Je kiest zelf de datum.</li>
           </ul>
