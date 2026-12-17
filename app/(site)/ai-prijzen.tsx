@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Truck } from "lucide-react";
 import { AI_PRIJZEN, AI_TABS, type AiNaam } from "./ai-prijzen-data";
 
 const euro = (n: number) => "€" + n.toLocaleString("nl-NL", { maximumFractionDigits: 0 });
@@ -57,16 +58,15 @@ export function AiPrijzen() {
                 </p>
                 <p className="shrink-0 text-lg font-bold text-[#166534]">{euro(r.ons)}</p>
               </div>
-              <div className="relative mt-3 h-2 rounded-full bg-slate-100">
+              <div className="relative mt-8 h-2 rounded-full bg-slate-100">
                 <div
                   className="absolute inset-y-0 rounded-full bg-slate-300"
                   style={{ left: pct(lo), width: `calc(${pct(hi)} - ${pct(lo)})` }}
                 />
-                <div
-                  className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#166534] shadow"
-                  style={{ left: pct(r.ons) }}
-                  aria-hidden="true"
-                />
+                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: pct(r.ons) }} aria-hidden="true">
+                  <Truck className="absolute bottom-full left-1/2 mb-1.5 size-6 -translate-x-1/2 text-[#166534]" strokeWidth={2} />
+                  <div className="size-4 rounded-full border-2 border-white bg-[#166534] shadow" />
+                </div>
               </div>
               <p className="mt-2 text-sm text-slate-600">
                 {tab.label}: {euro(lo)} – {euro(hi)}
