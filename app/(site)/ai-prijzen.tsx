@@ -59,6 +59,7 @@ export function AiPrijzen() {
                 <p className="shrink-0 text-lg font-bold text-[#166534]">{euro(r.ons)}</p>
               </div>
               <div className="relative mt-9 h-2.5 rounded-full bg-slate-300">
+                <div className="absolute top-1/2 h-5 w-0.5 -translate-x-1/2 -translate-y-1/2 bg-slate-500/70" style={{ left: "50%" }} aria-hidden="true" />
                 <div
                   className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
                   style={{ left: `${plek}%` }}
@@ -68,15 +69,17 @@ export function AiPrijzen() {
                   <div className="size-4 rounded-full border-2 border-white bg-[#166534] shadow" />
                 </div>
               </div>
-              <div className="mt-2 flex justify-between text-sm text-slate-600">
-                <span>{euro(lo)}</span>
-                <span>{euro(hi)}</span>
+              <div className="relative mt-1 h-4 text-xs text-slate-500">
+                <span className="absolute left-1/2 -translate-x-1/2">gemiddeld</span>
               </div>
+              <p className="mt-1 text-sm text-slate-600">
+                {tab.label}: {euro(lo)} – {euro(hi)}
+              </p>
             </div>
           );
         })}
       </div>
-      <p className="mt-3 text-center text-xs text-slate-500">Alle bedragen zijn richtprijzen, inclusief btw.</p>
+      <p className="mx-auto mt-3 max-w-xl text-center text-sm text-slate-600">Lage bedragen zijn vaak zonder btw, voorrijkosten of afvoer. Bij ons zit dat in de prijs. Alle bedragen zijn richtprijzen, inclusief btw.</p>
     </section>
   );
 }
