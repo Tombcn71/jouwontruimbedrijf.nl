@@ -1,4 +1,5 @@
-import { STEDEN, provincieSlug } from "./steden";
+import { STEDEN, provincieSlug, type Stad } from "./steden";
+import { WIJKEN } from "./wijken";
 import { SITUATIES } from "./situaties";
 
 export const DIENSTEN: { href: string; titel: string; sub: string }[] = [
@@ -53,3 +54,27 @@ export function OokActiefBlok({ huidig }: { huidig?: string }) {
 }
 
 export { provincieSlug };
+
+/** Wijken van een stad als klikbare knoppen naar de wijkpagina's. */
+export function WijkKnoppen({ stad, huidig, titel, uitleg }: { stad: Stad; huidig?: string; titel: string; uitleg?: boolean }) {
+  const lijst = (WIJKEN[stad.slug] ?? []).filter((w) => w.slug !== huidig);
+  if (!lijst.length) return null;
+  return (
+    <section className="faq" aria-labelledby={`wijken-${stad.slug}`}>
+      <h2 id={`wijken-${stad.slug}`}>{titel}</h2>
+      {uitleg && <p style={{ marginTop: 12 }}>We halen woningen leeg in heel {stad.naam}, dus ook in jouw wijk. Kies je wijk:</p>}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 16 }}>
+        {lijst.map((w) => (
+          <a
+            key={w.slug}
+            href={`/woningontruiming/${stad.slug}/${w.slug}`}
+            style={{ border: "1px solid #bbf7d0", background: "#f0fdf4", color: "#14532d", borderRadius: 999, padding: "8px 16px", textDecoration: "none", fontSize: 15, fontWeight: 500 }}
+          >
+            {w.naam}
+          </a>
+        ))}
+      </div>
+      {uitleg && <p style={{ marginTop: 14 }}>Staat jouw wijk er niet bij? Vul je adres in bij de aanvraag, dan zie je meteen of het kan.</p>}
+    </section>
+  );
+}

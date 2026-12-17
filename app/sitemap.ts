@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITUATIES } from "@/app/(site)/situaties";
 import { STEDEN } from "@/app/(site)/steden";
 import { PROVINCIES, provincieSlug, stedenIn } from "@/app/(site)/steden";
+import { WIJKEN } from "@/app/(site)/wijken";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,5 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...STEDEN.map((s) => ({ url: `${SITE_URL}/woningontruiming/${s.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${SITE_URL}/werkgebied`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
     ...PROVINCIES.filter((p) => stedenIn(p).length).map((p) => ({ url: `${SITE_URL}/werkgebied/${provincieSlug(p)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...STEDEN.flatMap((s) => (WIJKEN[s.slug] ?? []).map((w) => ({ url: `${SITE_URL}/woningontruiming/${s.slug}/${w.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 }))),
   ];
 }
