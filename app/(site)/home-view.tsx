@@ -8,6 +8,7 @@ import { provincieSlug, type Stad } from "./steden";
 import { Breadcrumbs } from "./breadcrumbs";
 import { DienstenBlok, OokActiefBlok, WijkKnoppen } from "./blokken";
 import { WIJKEN, type WijkLink } from "./wijken";
+import { PlaatsZoekerBlok } from "./plaats-zoeker-data";
 import { wijkTekst } from "./wijk-tekst";
 import type { ReactNode } from "react";
 import type { Situatie } from "./situaties";
@@ -234,7 +235,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
   )}
 
   <DienstenBlok plaats={wijk ? wijk.naam : stad?.naam} />
-  <OokActiefBlok huidig={stad?.slug} />
+  {!stad && !dienst ? <PlaatsZoekerBlok /> : <OokActiefBlok huidig={stad?.slug} />}
 
   <section className="faq" id="faq">
     <h2>Veelgestelde vragen</h2>
