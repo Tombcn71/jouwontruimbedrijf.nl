@@ -60,7 +60,7 @@ export function SiteFooter() {
       </div>
       <div className="voet-onder">
         <span>© Jouw Ontruimbedrijf</span>
-        <a href="/werkgebied">Alle steden en wijken</a>
+        <span style={{ display: "inline-flex", gap: 20 }}><a href="/werkwijze">Onze werkwijze</a><a href="/werkgebied">Alle steden en wijken</a></span>
       </div>
     </footer>
   );

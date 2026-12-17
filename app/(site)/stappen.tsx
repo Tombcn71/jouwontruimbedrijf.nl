@@ -18,6 +18,9 @@ export function Stappen({ naam }: { naam?: string }) {
           </li>
         ))}
       </ol>
+      <p style={{ marginTop: 16 }}>
+        Meer weten? Lees onze <a href="/werkwijze" style={{ textDecoration: "underline", fontWeight: 600 }}>werkwijze</a>.
+      </p>
     </section>
   );
 }

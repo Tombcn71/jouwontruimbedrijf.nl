@@ -187,7 +187,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
               </ul>
             </section>
           )}
-          <Stappen />
+          {dienst.situatie.slug !== "werkwijze" && <Stappen />}
         </>
       )}
     </>
