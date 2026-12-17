@@ -1,4 +1,5 @@
 import { TextSlider } from "./text-slider";
+import { AiPrijzen } from "./ai-prijzen";
 
 // De widget draait op dit domein zelf (zie /widget). Zonder bedrijf-id blijft de knop een anker.
 const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
@@ -9,7 +10,7 @@ export default function Home() {
 <header>
   <a className="logo" href="#"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Jouw Ontruimbedrijf</span></a>
   <div className="nav">
-    <a className="link" href="#zo-werkt-het">Zo werkt het</a>
+    <a className="link" href="#prijzen">Prijzen</a>
     <a className="link" href="#faq">FAQ</a>
     <a className="tel" href="tel:+31684168227"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>06 84 16 82 27</a>
   </div>
@@ -55,14 +56,7 @@ export default function Home() {
     </div>
   </section>
 
-  <section className="stappen" id="zo-werkt-het">
-    <h2>Zo werkt het</h2>
-    <div className="grid">
-      <div className="kaart"><b>1</b><h3>Maak een paar foto's</h3><p>Van elke kamer die leeg moet. Dat kan met je telefoon.</p></div>
-      <div className="kaart"><b>2</b><h3>Zie direct je richtprijs</h3><p>Onze AI herkent de inboedel en rekent de prijs voor je uit, binnen 1 minuut.</p></div>
-      <div className="kaart"><b>3</b><h3>Wij nemen contact op</h3><p>Past de prijs? Dan maken we samen een afspraak voor de ontruiming.</p></div>
-    </div>
-  </section>
+  <AiPrijzen />
   <section className="faq" id="faq">
     <h2>Veelgestelde vragen</h2>
     <details>
