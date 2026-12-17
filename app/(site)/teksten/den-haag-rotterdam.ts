@@ -21,7 +21,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Den Haag een ontruimer in?",
         p: [
-          "De meeste ontruimingen in Den Haag komen voort uit een van deze situaties. Een overlijden is de eerste: de woning van een ouder of familielid moet leeg, vaak terwijl je nog bezig bent met alles eromheen. Een tweede is een verhuizing naar een kleinere woning of een zorginstelling, waarbij een groot deel van de inboedel niet mee kan. Een derde is een huurwoning die leeg terug moet naar de verhuurder, bijvoorbeeld naar Staedion of Haag Wonen. En een vierde is een koopwoning die leeg opgeleverd moet worden aan een nieuwe eigenaar.",
+          "De meeste ontruimingen in Den Haag komen voort uit een van deze situaties. Een overlijden is de eerste: de woning van een ouder of familielid moet leeg, vaak terwijl je nog bezig bent met alles eromheen. Een tweede is een huurwoning die leeg terug moet naar de verhuurder, bijvoorbeeld naar Staedion of Haag Wonen. En een derde is een koopwoning die leeg opgeleverd moet worden aan een nieuwe eigenaar.",
           "In al die gevallen geldt hetzelfde: er is een datum en de woning moet dan leeg zijn. Daarom plannen we de ontruiming op een datum die jij kiest, ruim voor de opleverdatum. Dan is er nog tijd om iets bij te werken als dat nodig is.",
           "Bij een overlijden zetten we de dingen die je wilt bewaren apart voordat het werk begint. Overleg dus eerst met de andere erfgenamen wat blijft, wat verdeeld wordt en wat weg kan. Pas daarna halen wij de rest weg.",
         ],
@@ -78,7 +78,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Rotterdam een ontruimer in?",
         p: [
-          "Een overlijden is de meest voorkomende reden: de woning van een ouder moet leeg, vaak terwijl je zelf ver weg woont. Daarnaast verhuizen veel senioren in Rotterdam naar een kleinere woning of een zorginstelling, en wat dan niet mee kan, moet weg. Ook huurwoningen die leeg terug moeten naar de corporatie, zoals Woonstad Rotterdam of Havensteder, zijn een vaste reden. En soms moet een koopwoning leeg opgeleverd worden aan een nieuwe eigenaar.",
+          "Een overlijden is de meest voorkomende reden: de woning van een ouder moet leeg, vaak terwijl je zelf ver weg woont. Ook huurwoningen die leeg terug moeten naar de corporatie, zoals Woonstad Rotterdam of Havensteder, zijn een vaste reden. En soms moet een koopwoning leeg opgeleverd worden aan een nieuwe eigenaar.",
           "In elk van die gevallen staat er een datum vast. Plan daarom ruim voor de opleverdatum, zodat er tijd over is om de woning nog bij te werken.",
         ],
       },

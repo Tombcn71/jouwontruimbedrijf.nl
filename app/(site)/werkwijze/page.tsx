@@ -49,7 +49,7 @@ const WERKWIJZE: Situatie = {
       h2: "Wat je van ons mag verwachten",
       lijst: [
         "Een duidelijke prijs vooraf. Je weet wat het kost voordat je boekt, en je prijs staat vast na onze controle.",
-        "Discreet en respectvol. Zeker na een overlijden of bij een verhuizing naar een zorginstelling gaan wij zorgvuldig met de woning en de spullen om.",
+        "Discreet en respectvol. Zeker na een overlijden gaan wij zorgvuldig met de woning en de spullen om.",
         "Jij houdt de regie. Jij kiest de datum en jij bepaalt wat blijft en wat weg moet.",
         "Bereikbaar. Heb je een vraag, bel ons gerust: 06 84 16 82 27.",
       ],

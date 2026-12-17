@@ -20,8 +20,8 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Delft een ontruimer in?",
         p: [
-          "De meest voorkomende reden is een kamer of klein appartement dat een student leeg moet opleveren. Daarnaast gaat het om woningen van senioren die verhuizen naar een kleinere woning of een zorginstelling, om huizen na een overlijden en om huurwoningen die leeg terug moeten naar de verhuurder.",
-          "Bij een overlijden of een verhuizing van een senior woont de familie vaak niet in Delft. Zij kunnen de foto's door iemand ter plaatse laten maken en de prijsindicatie zelf aanvragen.",
+          "De meest voorkomende reden is een kamer of klein appartement dat een student leeg moet opleveren. Daarnaast gaat het om huizen na een overlijden en om huurwoningen die leeg terug moeten naar de verhuurder.",
+          "Bij een overlijden woont de familie vaak niet in Delft. Zij kunnen de foto's door iemand ter plaatse laten maken en de prijsindicatie zelf aanvragen.",
         ],
       },
       {
@@ -79,7 +79,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Gouda een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, om een senior die naar een kleinere woning of een zorginstelling verhuist, of om een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of om een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg.",
         ],
       },
@@ -138,7 +138,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Alphen aan den Rijn een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, om een senior die naar een kleinere woning of een zorginstelling verhuist, of om een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of om een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg.",
         ],
       },
@@ -197,7 +197,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Schiedam een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, om een senior die naar een kleinere woning of een zorginstelling verhuist, of om een huurwoning die leeg terug moet naar de verhuurder, zoals Woonplus. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of om een huurwoning die leeg terug moet naar de verhuurder, zoals Woonplus. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg.",
         ],
       },
@@ -256,7 +256,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Vlaardingen een ontruimer in?",
         p: [
-          "Doordat er veel huurwoningen zijn, gaat het in Vlaardingen vaak om een woning die leeg terug moet naar de verhuurder, zoals Waterweg Wonen. Daarnaast gaat het om woningen na een overlijden en om senioren die naar een kleinere woning of een zorginstelling verhuizen.",
+          "Doordat er veel huurwoningen zijn, gaat het in Vlaardingen vaak om een woning die leeg terug moet naar de verhuurder, zoals Waterweg Wonen. Daarnaast gaat het om woningen na een overlijden.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg.",
         ],
       },

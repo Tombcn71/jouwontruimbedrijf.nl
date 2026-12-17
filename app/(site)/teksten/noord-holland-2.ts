@@ -21,7 +21,7 @@ export const NOORD_HOLLAND_2: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Hilversum een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder, zoals Dudok Wonen of De Alliantie. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder, zoals Dudok Wonen of De Alliantie. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },
@@ -80,7 +80,7 @@ export const NOORD_HOLLAND_2: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Purmerend een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder, zoals Intermaris. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder, zoals Intermaris. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },
@@ -138,7 +138,7 @@ export const NOORD_HOLLAND_2: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Haarlemmermeer een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },
@@ -196,7 +196,7 @@ export const NOORD_HOLLAND_2: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Den Helder een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder, zoals de Woningstichting Den Helder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder, zoals de Woningstichting Den Helder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },
@@ -254,7 +254,7 @@ export const NOORD_HOLLAND_2: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Hoorn een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder, zoals Intermaris. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder, zoals Intermaris. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },

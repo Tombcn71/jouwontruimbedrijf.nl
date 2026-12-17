@@ -20,7 +20,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Veenendaal een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Veenendaal gaat het vaak om een woning na een overlijden, een senior die verhuist, of een huurwoning die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Veenendaal gaat het vaak om een woning na een overlijden of een huurwoning die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
@@ -92,7 +92,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Soest een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Soest en Soesterberg gaat het vaak om een huurwoning van Portaal of De Alliantie die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Soest en Soesterberg gaat het vaak om een huurwoning van Portaal of De Alliantie die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
@@ -168,7 +168,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Woerden een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Woerden gaat het vaak om een woning na een overlijden, een senior die verhuist, of een huurwoning van GroenWest of Woningstichting Kamerik die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Woerden gaat het vaak om een woning na een overlijden of een huurwoning van GroenWest of Woningstichting Kamerik die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
@@ -244,7 +244,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in IJsselstein een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In IJsselstein gaat het vaak om een woning na een overlijden, een senior die verhuist, of een huurwoning van Provides die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In IJsselstein gaat het vaak om een woning na een overlijden of een huurwoning van Provides die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
@@ -316,7 +316,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Vijfheerenlanden een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Vijfheerenlanden gaat het vaak om een woning na een overlijden, een senior die verhuist, of een huurwoning die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Vijfheerenlanden gaat het vaak om een woning na een overlijden of een huurwoning die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },

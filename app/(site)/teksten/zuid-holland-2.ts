@@ -21,8 +21,8 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Leiden een ontruimer in?",
         p: [
-          "De meest voorkomende reden is een kamer of klein appartement dat een student of jonge huurder leeg moet opleveren. Daarnaast gaat het om woningen van senioren die naar een kleinere woning of een zorginstelling verhuizen, en om huizen na een overlijden. Ook huurwoningen van de drie corporaties in Leiden, Portaal, De Sleutels en Ons Doel, moeten leeg worden teruggegeven.",
-          "Bij een overlijden of een verhuizing van een senior is de familie vaak niet in Leiden. Zij kunnen de foto's door iemand ter plaatse laten maken en de prijsindicatie zelf aanvragen. Spullen die je wilt bewaren, zet je vooraf apart.",
+          "De meest voorkomende reden is een kamer of klein appartement dat een student of jonge huurder leeg moet opleveren. Daarnaast gaat het om huizen na een overlijden. Ook huurwoningen van de drie corporaties in Leiden, Portaal, De Sleutels en Ons Doel, moeten leeg worden teruggegeven.",
+          "Bij een overlijden is de familie vaak niet in Leiden. Zij kunnen de foto's door iemand ter plaatse laten maken en de prijsindicatie zelf aanvragen. Spullen die je wilt bewaren, zet je vooraf apart.",
         ],
       },
       {
@@ -81,7 +81,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Dordrecht een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, om een senior die naar een kleinere woning of een zorginstelling verhuist, of om een huurwoning die leeg terug moet naar Woonbron, Trivire of een andere verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of om een huurwoning die leeg terug moet naar Woonbron, Trivire of een andere verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden is overleg met de andere erfgenamen het eerste wat je regelt. Zoek daarna papieren, sieraden en foto's op en zet apart wat je wilt bewaren. Dan halen wij de rest weg, op een datum die jij kiest.",
         ],
       },
@@ -140,7 +140,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Zoetermeer een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, om een senior die naar een kleinere woning of een zorginstelling verhuist, of om een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of om een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Doordat veel woningen in Zoetermeer van dezelfde soort zijn, weten we goed wat we aantreffen. De prijs per woningtype komt daardoor dicht bij wat het echt wordt.",
         ],
       },

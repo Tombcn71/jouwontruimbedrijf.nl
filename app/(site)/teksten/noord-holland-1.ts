@@ -21,7 +21,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Amsterdam een ontruimer in?",
         p: [
-          "De meest voorkomende situaties zijn een woning na een overlijden, een senior die naar een kleinere woning of zorginstelling verhuist, een huurwoning die leeg terug moet naar de corporatie of een particuliere verhuurder, en een koopwoning die leeg wordt opgeleverd. Doordat de woningmarkt in Amsterdam krap is, staat er bij een opzegging of verkoop meestal een vaste datum vast.",
+          "De meest voorkomende situaties zijn een woning na een overlijden, een huurwoning die leeg terug moet naar de corporatie of een particuliere verhuurder, en een koopwoning die leeg wordt opgeleverd. Doordat de woningmarkt in Amsterdam krap is, staat er bij een opzegging of verkoop meestal een vaste datum vast.",
           "Plan de ontruiming daarom ruim voor die datum. Dan is er nog tijd voor een controle en eventueel bijwerken. Bij een overlijden bepaal je eerst met de andere erfgenamen wat er met de spullen gebeurt. Wat je wilt bewaren, zet je vooraf apart.",
         ],
       },
@@ -82,7 +82,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Haarlem een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },
@@ -142,7 +142,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Zaanstad een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder, zoals Parteon of Rochdale. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder, zoals Parteon of Rochdale. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },
@@ -201,7 +201,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Alkmaar een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder, zoals Woonwaard. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder, zoals Woonwaard. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },
@@ -260,7 +260,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Wanneer schakel je in Amstelveen een ontruimer in?",
         p: [
-          "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
+          "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd.",
           "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren. Daarna halen wij de rest weg, op een datum die jij kiest.",
         ],
       },

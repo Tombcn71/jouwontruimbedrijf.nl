@@ -21,7 +21,7 @@ export const UTRECHT_1: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Utrecht een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Utrecht gaat het vaak om een kamer of klein appartement van een student, of om een huurwoning van Woonin, Portaal, Bo-Ex, SSH of GroenWest die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Utrecht gaat het vaak om een kamer of klein appartement van een student, of om een huurwoning van Woonin, Portaal, Bo-Ex, SSH of GroenWest die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
@@ -102,7 +102,7 @@ export const UTRECHT_1: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Amersfoort een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Amersfoort gaat het vaak om een huurwoning van De Alliantie, Portaal of Omnia Wonen die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Amersfoort gaat het vaak om een huurwoning van De Alliantie, Portaal of Omnia Wonen die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
@@ -179,7 +179,7 @@ export const UTRECHT_1: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Houten een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Houten gaat het vaak om een koopwoning die leeg moet voor verkoop, een woning na een overlijden of een senior die verhuist.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Houten gaat het vaak om een koopwoning die leeg moet voor verkoop, een woning na een overlijden.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
@@ -252,7 +252,7 @@ export const UTRECHT_1: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Nieuwegein een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Nieuwegein gaat het vaak om een huurwoning van Woonin, Portaal of Jutphaas Wonen die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Nieuwegein gaat het vaak om een huurwoning van Woonin, Portaal of Jutphaas Wonen die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
@@ -324,7 +324,7 @@ export const UTRECHT_1: Record<string, StadTekst> = {
     {
       "h2": "Wanneer schakel je in Zeist een ontruimer in?",
       "p": [
-        "Meestal gaat het om een woning na een overlijden, een senior die naar een kleinere woning of een zorginstelling verhuist, of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Zeist gaat het vaak om een woning na een overlijden, een senior die verhuist, of een huurwoning van Woongoed Zeist die leeg terug moet.",
+        "Meestal gaat het om een woning na een overlijden of een huurwoning die leeg terug moet naar de verhuurder. Ook bij de verkoop van een woning moet die soms leeg worden opgeleverd. In Zeist gaat het vaak om een woning na een overlijden of een huurwoning van Woongoed Zeist die leeg terug moet.",
         "Bij een overlijden bespreek je eerst met de andere erfgenamen wat er met de spullen gebeurt. Zet apart wat je wilt bewaren, zoals papieren, sieraden en foto's. Daarna halen wij de rest weg, op een datum die jij kiest."
       ]
     },
