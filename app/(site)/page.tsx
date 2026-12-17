@@ -86,12 +86,7 @@ export default function Home() {
     <div className="teamgrid">
       <figure className="lid">
         <div className="pasfoto" style={{ backgroundImage: 'url(/tom.png)' }}></div>
-        <blockquote>
-          Een woning leegmaken is al zwaar genoeg. Daarom maken we het zo makkelijk mogelijk: een paar foto&apos;s, binnen een minuut je prijs, zonder dat er iemand langs hoeft te komen.
-          <br />
-          <br />
-          Past de prijs? Dan regelen wij de rest. Daarna kun jij verder.
-        </blockquote>
+        <blockquote>&ldquo;We zijn blij met de reacties. Het wordt zo snel geregeld, en dankzij AI kan alles veel sneller en goedkoper.&rdquo;</blockquote>
         <figcaption>Tom</figcaption>
       </figure>
     </div>
