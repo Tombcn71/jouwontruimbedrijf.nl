@@ -43,8 +43,8 @@ export function DienstenBlok({ plaats }: { plaats?: string }) {
       <Kaarten lijst={DIENSTEN} />
       {EXTRA_DIENSTEN.length > 0 && (
         <>
-          <h3 style={{ marginTop: 28, fontSize: 18, fontWeight: 700 }}>Extra werkzaamheden</h3>
-          <p style={{ marginTop: 6, fontSize: 14, color: "#64748b" }}>Kies ze erbij bij je prijsindicatie.</p>
+          <h3 style={{ marginTop: 40, fontSize: 22, fontWeight: 700, textAlign: "center" }}>Extra werkzaamheden</h3>
+          <p style={{ marginTop: 6, fontSize: 15, color: "#64748b", textAlign: "center" }}>Kies ze erbij bij je prijsindicatie.</p>
           <Kaarten lijst={EXTRA_DIENSTEN} />
         </>
       )}
@@ -72,15 +72,15 @@ export function OokActiefBlok({ huidig }: { huidig?: string }) {
   return (
     <section className="faq" aria-labelledby="actief-kop">
       <h2 id="actief-kop">{stad ? `Ook actief in de buurt van ${stad.naam}` : "Ook actief in"}</h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 10, marginTop: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 10, marginTop: 16 }}>
         {lijst.map((s) => (
-          <a key={s.slug} href={`/woningontruiming/${s.slug}`} style={{ display: "block", textAlign: "center", border: "1px solid #e2e8f0", borderRadius: 999, padding: "9px 14px", textDecoration: "none", color: "inherit", fontSize: 15 }}>
+          <a key={s.slug} href={`/woningontruiming/${s.slug}`} style={{ display: "block", textAlign: "center", border: "1px solid #e2e8f0", borderRadius: 999, padding: "9px 14px", textDecoration: "none", color: "inherit", fontSize: 15, whiteSpace: "nowrap" }}>
             Woningontruiming {s.naam}
           </a>
         ))}
       </div>
-      <p style={{ marginTop: 14, fontSize: 14 }}>
-        Bekijk <a href="/werkgebied">alle steden en wijken</a>.
+      <p style={{ marginTop: 16, fontSize: 15, textAlign: "center" }}>
+        Bekijk <a href="/werkgebied" style={{ textDecoration: "underline" }}>alle steden en wijken</a>.
       </p>
     </section>
   );

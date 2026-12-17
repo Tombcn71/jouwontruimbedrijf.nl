@@ -3,7 +3,7 @@ import type { Situatie } from "./situaties";
 /** Prijstabel voor een extra werkzaamheid. */
 export function TariefTabel({ tarief }: { tarief: NonNullable<Situatie["tarief"]> }) {
   return (
-    <section className="faq" aria-label={tarief.titel}>
+    <section className="faq" aria-label={tarief.titel} style={{ marginTop: -36, paddingBottom: 28 }}>
       <div style={{ border: "1px solid #e2e8f0", borderRadius: 14, overflow: "hidden" }}>
         <table style={{ width: "100%", fontSize: 15, borderCollapse: "collapse" }}>
           <caption style={{ textAlign: "left", fontWeight: 700, padding: "14px 18px", background: "#f0fdf4", color: "#14532d" }}>{tarief.titel}</caption>
