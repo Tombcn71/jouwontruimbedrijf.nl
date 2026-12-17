@@ -675,19 +675,18 @@ export function TariffForm({
         )}
       </div>
 
-      {/* Opslaan zwevend rechtsonder (waar de WhatsApp-knop stond), altijd in beeld. */}
-      <div className="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-2 print:hidden">
+      {/* Opslaan blijft onderin in beeld, net als bij Bedrijf. */}
+      <div className="sticky bottom-0 -mx-4 flex items-center gap-4 border-t bg-background/95 px-4 py-3 backdrop-blur md:-mx-8 md:px-8 print:hidden">
+        <Button type="submit" disabled={pending}>
+          {pending ? "Opslaan…" : "Opslaan"}
+        </Button>
         {state.status === "success" && (
-          <span className="rounded-lg bg-background px-3 py-1.5 text-sm font-medium text-emerald-600 shadow-md">{state.message}</span>
+          <span className="text-sm font-medium text-emerald-600">{state.message}</span>
         )}
         {state.status === "error" && (
-          <span className="rounded-lg bg-background px-3 py-1.5 text-sm font-medium text-destructive shadow-md">{state.message}</span>
+          <span className="text-sm font-medium text-destructive">{state.message}</span>
         )}
-        <Button type="submit" size="lg" disabled={pending} className="h-12 rounded-full px-6 text-base shadow-lg">
-          {pending ? "Opslaan…" : "Tarieven opslaan"}
-        </Button>
       </div>
-      <div className="h-16" aria-hidden />
     </form>
     </FactorContext.Provider>
   );
