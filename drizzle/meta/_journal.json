@@ -15,6 +15,13 @@
       "when": 1797509928954,
       "tag": "0001_uitvoerend_bedrijf",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797510129442,
+      "tag": "0002_uitvoerende_bedrijven",
+      "breakpoints": true
     }
   ]
 }

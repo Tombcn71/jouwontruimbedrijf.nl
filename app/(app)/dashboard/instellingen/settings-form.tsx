@@ -77,13 +77,6 @@ export function SettingsForm({ company }: { company: Company }) {
         </CardHeader>
         <CardContent className="grid gap-5 sm:grid-cols-2">
           <Field label="Bedrijfsnaam" name="name" defaultValue={company.name} error={e.name} />
-          <Field
-            label="Uitvoerend bedrijf"
-            name="executingCompany"
-            defaultValue={company.executingCompany ?? ""}
-            error={e.executingCompany}
-            hint="Het bedrijf dat de ontruiming uitvoert, bijv. Jansen Ontruimingen BV. Komt onderaan offerte en factuur."
-          />
           <input type="hidden" name="serviceType" value="ontruimen" />
           <Field
             label="Contact-e-mail"
@@ -112,6 +105,42 @@ export function SettingsForm({ company }: { company: Company }) {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
+          <div className="space-y-4">
+            <div>
+              <p className="text-sm font-semibold">Uitvoerend bedrijf</p>
+              <p className="text-sm text-muted-foreground">
+                Het bedrijf dat de ontruiming uitvoert en factureert. Het staat onder &ldquo;{company.name}&rdquo; op offerte en
+                factuur, met zijn eigen KvK, btw en IBAN. Je kunt er twee invullen en aanvinken welke standaard geldt; per aanvraag
+                kun je dat wijzigen.
+              </p>
+            </div>
+            {[0, 1].map((i) => {
+              const ex = company.executors?.[i];
+              return (
+                <div key={i} className="space-y-4 rounded-lg border p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm font-medium">Bedrijf {i + 1}</p>
+                    <label className="flex cursor-pointer items-center gap-2 text-sm">
+                      <input
+                        type="radio"
+                        name="defaultExecutor"
+                        value={i}
+                        defaultChecked={(company.defaultExecutor ?? 0) === i}
+                      />
+                      Voert standaard uit
+                    </label>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Naam" name={`ex${i}Name`} defaultValue={ex?.name ?? ""} error={e[`ex${i}Name`]} hint="Bijv. Jansen Ontruimingen BV" />
+                    <Field label="KvK-nummer" name={`ex${i}Kvk`} defaultValue={ex?.kvkNumber ?? ""} error={e[`ex${i}Kvk`]} />
+                    <Field label="Btw-nummer" name={`ex${i}Vat`} defaultValue={ex?.vatNumber ?? ""} error={e[`ex${i}Vat`]} hint="Bijv. NL123456789B01" />
+                    <Field label="IBAN" name={`ex${i}Iban`} defaultValue={ex?.iban ?? ""} error={e[`ex${i}Iban`]} hint="Bijv. NL91 ABNA 0417 1643 00" />
+                  </div>
+                </div>
+              );
+            })}
+            <p className="text-sm font-medium">Zonder uitvoerend bedrijf (reserve)</p>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="KvK-nummer" name="kvkNumber" defaultValue={company.kvkNumber ?? ""} error={e.kvkNumber} />
             <Field label="Btw-nummer" name="vatNumber" defaultValue={company.vatNumber ?? ""} error={e.vatNumber} hint="Bijv. NL123456789B01" />

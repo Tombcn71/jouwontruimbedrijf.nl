@@ -1,5 +1,6 @@
 import { formatDate, formatEuroCents } from "@/lib/format";
 import type { Invoice, InvoiceSeller } from "@/lib/invoices";
+import { executorOf } from "@/lib/executors";
 
 export const invoiceColor = (c: string) => (/^#[0-9a-fA-F]{6}$/.test(c) ? c : "#2563eb");
 export const formatIban = (iban: string) => iban.replace(/(.{4})/g, "$1 ").trim();
@@ -16,6 +17,7 @@ export function InvoiceView({
   forCustomer?: boolean;
 }) {
   const kleur = invoiceColor(seller.primaryColor);
+  const ex = executorOf(seller, invoice.executorIdx);
   const ontbreekt = (v: string | null, wat = "nog invullen") =>
     v || (forCustomer ? "—" : <span className="text-amber-600">{wat}</span>);
 
@@ -28,6 +30,7 @@ export function InvoiceView({
             <p className="text-2xl font-bold" style={{ color: kleur }}>
               {seller.name}
             </p>
+            {ex && <p className="mt-0.5 font-semibold text-slate-800">{ex.name}</p>}
             <div className="mt-2 space-y-0.5 text-sm text-slate-600">
               <p>{ontbreekt(seller.baseAddress, "Vestigingsadres nog invullen")}</p>
               {seller.phone && <p>{seller.phone}</p>}
@@ -41,8 +44,8 @@ export function InvoiceView({
               <div>Factuurnummer: {invoice.number}</div>
               <div>Datum: {formatDate(invoice.date)}</div>
               {invoice.moveDate && <div>Verhuisdatum: {formatDate(invoice.moveDate)}</div>}
-              <div>KvK: {ontbreekt(seller.kvkNumber)}</div>
-              <div>Btw: {ontbreekt(seller.vatNumber)}</div>
+              <div>KvK: {ontbreekt(ex?.kvkNumber || seller.kvkNumber)}</div>
+              <div>Btw: {ontbreekt(ex?.vatNumber || seller.vatNumber)}</div>
             </dl>
           </div>
         </div>
@@ -93,8 +96,8 @@ export function InvoiceView({
         <div className="rounded-lg bg-slate-50 p-4 text-sm text-slate-700">
           Betaal {formatEuroCents(invoice.totalCents)} op de verhuisdag, als de verhuizing klaar is. Met de Tikkie die je van ons
           krijgt, of maak het over naar{" "}
-          <strong>{seller.iban ? formatIban(seller.iban) : ontbreekt(null, "IBAN nog invullen")}</strong>{" "}
-          t.n.v. {seller.name} onder vermelding van factuurnummer {invoice.number}.
+          <strong>{ex?.iban || seller.iban ? formatIban((ex?.iban || seller.iban) as string) : ontbreekt(null, "IBAN nog invullen")}</strong>{" "}
+          t.n.v. {ex?.name ?? seller.name} onder vermelding van factuurnummer {invoice.number}.
         </div>
       </div>
     </div>

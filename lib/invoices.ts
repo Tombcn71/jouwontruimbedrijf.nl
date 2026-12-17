@@ -4,6 +4,8 @@ import { companies, db, leads, type Company, type Lead, type PriceLine } from "@
 /** Gegevens van één factuur, voor het scherm en de pdf. */
 export type Invoice = {
   number: string;
+  /** Welk uitvoerend bedrijf (index); null = standaard. */
+  executorIdx: number | null;
   date: Date;
   customer: { name: string; email: string; phone: string | null };
   title: string;
@@ -16,7 +18,7 @@ export type Invoice = {
 
 export type InvoiceSeller = Pick<
   Company,
-  "name" | "executingCompany" | "email" | "phone" | "website" | "baseAddress" | "primaryColor" | "kvkNumber" | "vatNumber" | "iban"
+  "name" | "executors" | "defaultExecutor" | "email" | "phone" | "website" | "baseAddress" | "primaryColor" | "kvkNumber" | "vatNumber" | "iban"
 >;
 
 /**
@@ -44,6 +46,7 @@ export function invoiceFromLead(lead: Lead): Invoice | null {
   const route = [lead.fromAddress, lead.toAddress].filter(Boolean).join(" → ");
   return {
     number: lead.invoiceNumber,
+    executorIdx: lead.executorIdx ?? null,
     date: lead.invoicedAt ?? lead.createdAt,
     customer: { name: lead.customerName, email: lead.customerEmail, phone: lead.customerPhone },
     title: `${lead.moveType === "ontruiming" ? "Ontruiming" : "Verhuizing"}${route ? ` ${route}` : ""} · ${Number(lead.totalVolumeM3).toFixed(1).replace(".", ",")} m³ inboedel`,

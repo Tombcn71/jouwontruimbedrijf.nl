@@ -1,4 +1,3 @@
-import { BRAND_NAME } from "@/lib/brand";
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import type { Company, Lead } from "@/lib/db";
 import { formatDate, formatEuroCents } from "@/lib/format";
@@ -86,11 +85,6 @@ function OffertePdf({ company, lead }: { company: Company; lead: Lead }) {
           definitieve prijs met u. Vragen? Neem contact op via {company.phone ? `${company.phone} of ` : ""}
           {company.email}.
         </Text>
-        {company.executingCompany ? (
-          <Text style={[s.grijs, { marginTop: 18, fontSize: 8 }]}>
-            {BRAND_NAME} is een platform. De ontruiming wordt uitgevoerd door {company.executingCompany}.
-          </Text>
-        ) : null}
       </Page>
     </Document>
   );

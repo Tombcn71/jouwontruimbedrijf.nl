@@ -19,6 +19,7 @@ export default async function InvoicePreviewPage() {
     options: { packing: false, assembly: false, boxes: false, storageMonths: 0 },
   });
   const invoice: Invoice = {
+    executorIdx: null,
     number: `${new Date().getFullYear()}-0001`,
     date: new Date(),
     customer: { name: "Jan de Vries", email: "jan@voorbeeld.nl", phone: "06 12345678" },

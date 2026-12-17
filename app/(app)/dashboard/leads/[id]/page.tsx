@@ -5,6 +5,7 @@ import { requireCompany } from "@/lib/current-company";
 import { LEAD_SOURCE_LABEL, getLeadForCompany, normalizeLeadSource } from "@/lib/leads";
 import { formatEuroCents, formatDate, formatDateTime } from "@/lib/format";
 import { isLeadLocked } from "@/lib/plans";
+import { executorOf } from "@/lib/executors";
 import { planningRows } from "@/lib/planning";
 import { ArrowLeft, FileText, Lock, PartyPopper, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,7 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { PageHeader } from "../../page-header";
-import { setLeadStatus, saveLeadNotes } from "./actions";
+import { setLeadStatus, saveLeadNotes, setLeadExecutor } from "./actions";
 
 export const metadata: Metadata = { title: "Boeking" };
 
@@ -180,6 +181,35 @@ export default async function LeadDetailPage({
           {lead.followUpSentAt && <>Herinnering verstuurd op {formatDateTime(lead.followUpSentAt)}. </>}
           {lead.reviewRequestSentAt && <>Reviewverzoek verstuurd op {formatDateTime(lead.reviewRequestSentAt)}.</>}
         </p>
+      )}
+
+      {(company.executors ?? []).length > 0 && (
+        <Card className="mb-4">
+          <CardHeader>
+            <CardTitle>Uitvoerend bedrijf</CardTitle>
+            <CardDescription>Welk bedrijf voert deze ontruiming uit en factureert? Komt op de offerte en factuur.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form action={setLeadExecutor} className="flex flex-wrap items-center gap-3">
+              <input type="hidden" name="leadId" value={lead.id} />
+              <select
+                name="executorIdx"
+                defaultValue={lead.executorIdx ?? ""}
+                className="cursor-pointer rounded-lg border px-3 py-2 text-sm"
+              >
+                <option value="">Standaard ({executorOf(company)?.name})</option>
+                {(company.executors ?? []).map((ex, i) => (
+                  <option key={i} value={i}>
+                    {ex.name}
+                  </option>
+                ))}
+              </select>
+              <Button type="submit" size="sm">
+                Opslaan
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
       )}
 
       {lead.planning && (

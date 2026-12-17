@@ -19,6 +19,9 @@ import {
  * `companies.ontruimen_tariffs`. De basisprijs (inboedelvolume m³, verdieping,
  * lift, inpakservice) deelt de ontruiming met de verhuistarieven.
  */
+/** Een bedrijf dat ontruimingen uitvoert en factureert (naam + factuurgegevens). */
+export type Executor = { name: string; kvkNumber: string; vatNumber: string; iban: string };
+
 export type ClearanceTariffs = {
   wallpaperPerM2Cents: number; // behang verwijderen
   holesPerUnitCents: number; // gaatjes stoppen (per stuk)
@@ -106,8 +109,11 @@ export const companies = pgTable("companies", {
   googlePlaceId: text("google_place_id"),
   primaryColor: text("primary_color").notNull().default("#2563eb"),
   // Factuurgegevens (op de factuur aan de klant).
-  // Het bedrijf dat de ontruiming uitvoert (op offerte en factuur), bijv. een BV.
+  // Niet meer in gebruik (vervangen door `executors`).
   executingCompany: text("executing_company"),
+  // Uitvoerende bedrijven (max. 2): onder het merk op offerte en factuur. `defaultExecutor` = index.
+  executors: jsonb("executors").$type<Executor[]>().notNull().default([]),
+  defaultExecutor: integer("default_executor").notNull().default(0),
   kvkNumber: text("kvk_number"),
   vatNumber: text("vat_number"),
   iban: text("iban"),
@@ -265,6 +271,8 @@ export const leads = pgTable(
     followUpSentAt: timestamp("follow_up_sent_at", { withTimezone: true }),
     reviewRequestSentAt: timestamp("review_request_sent_at", { withTimezone: true }),
     // Factuur (marketplace-boeking): vast nummer, toegekend bij het boeken.
+    // Welk uitvoerend bedrijf (index in companies.executors); null = het standaardbedrijf.
+    executorIdx: integer("executor_idx"),
     invoiceNumber: text("invoice_number"),
     invoicedAt: timestamp("invoiced_at", { withTimezone: true }),
     // Commissiefactuur van ontruimAI aan de verhuizer, op de verhuisdag (marketplace).

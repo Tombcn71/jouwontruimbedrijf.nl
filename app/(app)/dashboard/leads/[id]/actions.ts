@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireCompany } from "@/lib/current-company";
-import { getLeadForCompany, updateLeadStatus, updateLeadNotes } from "@/lib/leads";
+import { getLeadForCompany, updateLeadStatus, updateLeadNotes, updateLeadExecutor } from "@/lib/leads";
 import { isLeadLocked } from "@/lib/plans";
 import type { Company } from "@/lib/db";
 
@@ -35,5 +35,19 @@ export async function saveLeadNotes(formData: FormData) {
   if (!(await canEdit(company, leadId))) return;
 
   await updateLeadNotes(company.id, leadId, notes);
+  revalidatePath(`/dashboard/leads/${leadId}`);
+}
+
+export async function setLeadExecutor(formData: FormData) {
+  const company = await requireCompany();
+  const leadId = String(formData.get("leadId") ?? "");
+  const raw = String(formData.get("executorIdx") ?? "");
+  if (!leadId) return;
+  const idx = raw === "" ? null : Number(raw);
+  const max = (company.executors ?? []).length;
+  if (idx !== null && (!Number.isInteger(idx) || idx < 0 || idx >= max)) return;
+  if (!(await canEdit(company, leadId))) return;
+
+  await updateLeadExecutor(company.id, leadId, idx);
   revalidatePath(`/dashboard/leads/${leadId}`);
 }

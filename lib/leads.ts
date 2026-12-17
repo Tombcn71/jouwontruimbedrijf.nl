@@ -101,6 +101,17 @@ export async function updateLeadStatus(
     .where(and(eq(leads.companyId, companyId), eq(leads.id, leadId)));
 }
 
+export async function updateLeadExecutor(
+  companyId: string,
+  leadId: string,
+  executorIdx: number | null,
+): Promise<void> {
+  await db
+    .update(leads)
+    .set({ executorIdx })
+    .where(and(eq(leads.companyId, companyId), eq(leads.id, leadId)));
+}
+
 export async function updateLeadNotes(
   companyId: string,
   leadId: string,

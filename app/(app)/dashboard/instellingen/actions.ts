@@ -1,5 +1,6 @@
 "use server";
 
+import type { Executor } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdminCompany } from "@/lib/current-company";
@@ -8,7 +9,6 @@ import { lookupAddress, normalizePostcode } from "@/lib/geo";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Bedrijfsnaam is verplicht").max(120),
-  executingCompany: z.string().trim().max(120).optional().or(z.literal("")),
   serviceType: z.enum(["verhuizen", "ontruimen", "beide"]),
   email: z.email("Ongeldig e-mailadres"),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
@@ -56,6 +56,27 @@ export async function updateCompany(
 
   const d = parsed.data;
 
+  // Uitvoerende bedrijven (max. 2): naam verplicht om mee te tellen; gegevens worden gecontroleerd.
+  const executors: Executor[] = [];
+  const exErrors: Record<string, string> = {};
+  const wanted = Number(formData.get("defaultExecutor") ?? 0);
+  let defaultExecutor = 0;
+  for (const i of [0, 1]) {
+    const name = String(formData.get(`ex${i}Name`) ?? "").trim().slice(0, 120);
+    if (!name) continue;
+    const kvk = String(formData.get(`ex${i}Kvk`) ?? "").replace(/\s/g, "");
+    const vat = String(formData.get(`ex${i}Vat`) ?? "").replace(/[\s.]/g, "").toUpperCase();
+    const iban = String(formData.get(`ex${i}Iban`) ?? "").replace(/\s/g, "").toUpperCase();
+    if (kvk && !/^\d{8}$/.test(kvk)) exErrors[`ex${i}Kvk`] = "Een KvK-nummer heeft 8 cijfers";
+    if (vat && !/^[A-Z]{2}[0-9A-Z]{8,12}$/.test(vat)) exErrors[`ex${i}Vat`] = "Bijv. NL123456789B01";
+    if (iban && !/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(iban)) exErrors[`ex${i}Iban`] = "Bijv. NL91 ABNA 0417 1643 00";
+    if (i === wanted) defaultExecutor = executors.length;
+    executors.push({ name, kvkNumber: kvk, vatNumber: vat, iban });
+  }
+  if (Object.keys(exErrors).length > 0) {
+    return { status: "error", message: "Controleer de gemarkeerde velden.", errors: exErrors };
+  }
+
   // Vestigingsadres: leeg = geen aanrijkilometers; anders moet het bestaan.
   let base = { basePostcode: null, baseHouseNumber: null, baseAddress: null, baseLat: null, baseLon: null } as {
     basePostcode: string | null;
@@ -93,7 +114,8 @@ export async function updateCompany(
     phone: d.phone || null,
     website: d.website || null,
     primaryColor: d.primaryColor,
-    executingCompany: d.executingCompany || null,
+    executors,
+    defaultExecutor,
     kvkNumber: d.kvkNumber || null,
     vatNumber: d.vatNumber || null,
     iban: d.iban || null,

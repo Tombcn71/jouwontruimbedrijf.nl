@@ -1,4 +1,4 @@
-import { BRAND_NAME } from "@/lib/brand";
+import { executorOf } from "@/lib/executors";
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { formatDate, formatEuroCents } from "@/lib/format";
 import type { Invoice, InvoiceSeller } from "@/lib/invoices";
@@ -24,7 +24,11 @@ const s = StyleSheet.create({
 
 function InvoicePdf({ seller, invoice }: { seller: InvoiceSeller; invoice: Invoice }) {
   const kleur = kleurVan(seller.primaryColor);
-  const iban = seller.iban ? seller.iban.replace(/(.{4})/g, "$1 ").trim() : "—";
+  const ex = executorOf(seller, invoice.executorIdx);
+  const kvk = ex?.kvkNumber || seller.kvkNumber;
+  const btw = ex?.vatNumber || seller.vatNumber;
+  const ibanRaw = ex?.iban || seller.iban;
+  const iban = ibanRaw ? ibanRaw.replace(/(.{4})/g, "$1 ").trim() : "—";
   return (
     <Document title={`Factuur ${invoice.number}`} author={seller.name}>
       <Page size="A4" style={s.page}>
@@ -32,6 +36,7 @@ function InvoicePdf({ seller, invoice }: { seller: InvoiceSeller; invoice: Invoi
         <View style={s.rij}>
           <View>
             <Text style={[s.naam, { color: kleur }]}>{seller.name}</Text>
+            {ex && <Text style={s.vet}>{ex.name}</Text>}
             {seller.baseAddress && <Text style={s.grijs}>{seller.baseAddress}</Text>}
             {seller.phone && <Text style={s.grijs}>{seller.phone}</Text>}
             <Text style={s.grijs}>{seller.email}</Text>
@@ -42,8 +47,8 @@ function InvoicePdf({ seller, invoice }: { seller: InvoiceSeller; invoice: Invoi
             <Text style={[s.grijs, s.rechts]}>Factuurnummer: {invoice.number}</Text>
             <Text style={[s.grijs, s.rechts]}>Datum: {formatDate(invoice.date)}</Text>
             {invoice.moveDate && <Text style={[s.grijs, s.rechts]}>Datum ontruiming: {formatDate(invoice.moveDate)}</Text>}
-            {seller.kvkNumber && <Text style={[s.grijs, s.rechts]}>KvK: {seller.kvkNumber}</Text>}
-            {seller.vatNumber && <Text style={[s.grijs, s.rechts]}>Btw: {seller.vatNumber}</Text>}
+            {kvk && <Text style={[s.grijs, s.rechts]}>KvK: {kvk}</Text>}
+            {btw && <Text style={[s.grijs, s.rechts]}>Btw: {btw}</Text>}
           </View>
         </View>
 
@@ -78,13 +83,8 @@ function InvoicePdf({ seller, invoice }: { seller: InvoiceSeller; invoice: Invoi
 
         <Text style={s.betaal}>
           Betaal {formatEuroCents(invoice.totalCents)} op de dag van de ontruiming, zodra die klaar is, of maak het over naar {iban}
-          t.n.v. {seller.name} onder vermelding van factuurnummer {invoice.number}.
+          t.n.v. {ex?.name ?? seller.name} onder vermelding van factuurnummer {invoice.number}.
         </Text>
-        {seller.executingCompany ? (
-          <Text style={[s.grijs, { marginTop: 18, fontSize: 8 }]}>
-            {BRAND_NAME} is een platform. De ontruiming wordt uitgevoerd door {seller.executingCompany}.
-          </Text>
-        ) : null}
       </Page>
     </Document>
   );
