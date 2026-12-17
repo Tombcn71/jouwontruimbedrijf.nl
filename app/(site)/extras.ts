@@ -10,6 +10,8 @@ const T = {
 };
 const incl = (c: number) => "€" + ((c * 1.21) / 100).toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+const ex = (label: string, cents: number) => ({ label, prijs: `ongeveer ${incl(cents)}` });
+
 const BTW = "Alle bedragen zijn inclusief 21% btw en komen bij de prijs voor het ontruimen van de woning.";
 export const EXTRAS: Situatie[] = [
   {
@@ -62,6 +64,13 @@ export const EXTRAS: Situatie[] = [
         { label: "Tegelvloer", prijs: `${incl(T.floor.tegel)} per m²` },
       ],
       noot: `${BTW} Voorbeeld: 40 m² laminaat kost 40 × ${incl(T.floor.laminaat)} = ${incl(T.floor.laminaat * 40)}.`,
+      voorbeelden: [
+        ex("Slaapkamer van 15 m² met laminaat", T.floor.laminaat * 15),
+        ex("Woonkamer van 25 m² met laminaat", T.floor.laminaat * 25),
+        ex("Woonkamer van 30 m² met tapijt", T.floor.tapijt * 30),
+        ex("Keuken van 10 m² met tegels", T.floor.tegel * 10),
+        ex("Hal en woonkamer van 20 m² met gelijmde PVC", T.floor.pvcGelijmd * 20),
+      ],
     },
     woningen: [],
     faq: [
@@ -97,6 +106,10 @@ export const EXTRAS: Situatie[] = [
       titel: "Prijs behang verwijderen",
       rijen: [{ label: "Behang verwijderen", prijs: `${incl(T.wallpaperPerM2)} per m²` }],
       noot: `${BTW} Voorbeeld: 30 m² behang kost 30 × ${incl(T.wallpaperPerM2)} = ${incl(T.wallpaperPerM2 * 30)}.`,
+      voorbeelden: [
+        ex("Slaapkamer, ongeveer 25 m² wand", T.wallpaperPerM2 * 25),
+        ex("Woonkamer, ongeveer 40 m² wand", T.wallpaperPerM2 * 40),
+      ],
     },
     woningen: [],
     faq: [
@@ -127,7 +140,12 @@ export const EXTRAS: Situatie[] = [
     tarief: {
       titel: "Prijs gaatjes stoppen",
       rijen: [{ label: "Gaatjes stoppen", prijs: `${incl(T.holesPerUnit)} per gaatje` }],
-      noot: `${BTW} Voorbeeld: 25 gaatjes kosten 25 × ${incl(T.holesPerUnit)} = ${incl(T.holesPerUnit * 25)}.`,
+      noot: `${BTW} Voorbeeld: 25 gaatjes kost ongeveer ${incl(T.holesPerUnit * 25)}.`,
+      voorbeelden: [
+        ex("10 gaatjes (een paar schilderijen en planken)", T.holesPerUnit * 10),
+        ex("30 gaatjes (een kamer met tv-beugel en planken)", T.holesPerUnit * 30),
+        ex("60 gaatjes (een hele woning)", T.holesPerUnit * 60),
+      ],
     },
     woningen: [],
     faq: [
@@ -159,6 +177,10 @@ export const EXTRAS: Situatie[] = [
       titel: "Prijs schilderwerk",
       rijen: [{ label: "Schilderwerk", prijs: `${incl(T.paintPerM2)} per m²` }],
       noot: `${BTW} Voorbeeld: 50 m² schilderwerk kost 50 × ${incl(T.paintPerM2)} = ${incl(T.paintPerM2 * 50)}.`,
+      voorbeelden: [
+        ex("Slaapkamer, ongeveer 25 m² wand", T.paintPerM2 * 25),
+        ex("Woonkamer, ongeveer 40 m² wand", T.paintPerM2 * 40),
+      ],
     },
     woningen: [],
     faq: [

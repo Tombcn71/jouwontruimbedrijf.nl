@@ -16,7 +16,7 @@ export type Situatie = {
   /** Korte regel voor in het dienstenblok. */
   kaartSub?: string;
   /** Prijstabel voor een extra werkzaamheid, in plaats van de prijs per woningtype. */
-  tarief?: { titel: string; rijen: { label: string; prijs: string }[]; noot?: string };
+  tarief?: { titel: string; rijen: { label: string; prijs: string }[]; noot?: string; voorbeelden?: { label: string; prijs: string }[] };
   /** Bronnen die onder de pagina worden getoond. */
   bronnen?: { naam: string; url: string }[];
   woningen: number[]; // indexen in KOSTEN
