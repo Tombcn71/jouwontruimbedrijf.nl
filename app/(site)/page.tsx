@@ -86,7 +86,12 @@ export default function Home() {
     <div className="teamgrid">
       <figure className="lid">
         <div className="pasfoto" style={{ backgroundImage: 'url(/tom.png)' }}></div>
-        <blockquote>&ldquo;We zijn blij met de reacties. Het wordt zo snel geregeld, en dankzij AI kan alles veel sneller en goedkoper.&rdquo;</blockquote>
+        <blockquote>
+          Het afgelopen jaar overleed mijn moeder. Er kwamen verschillende bedrijven langs, elk met een andere offerte. Uiteindelijk hebben we het zelf gedaan. Daar heb ik enorm veel spijt van: de spullen van mijn moeder weggooien was verschrikkelijk. Dat moet je niet zelf doen. Laat het door professionals doen.
+          <br />
+          <br />
+          Maar het belangrijkste is dat jij het zelf kunt regelen, zonder gedoe en zonder dat er mensen over de vloer komen.
+        </blockquote>
         <figcaption>Tom</figcaption>
       </figure>
     </div>

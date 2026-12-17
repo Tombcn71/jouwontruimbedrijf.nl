@@ -43,7 +43,7 @@ section.stappen h2{font-size:28px;text-align:center;letter-spacing:-.01em}
 .faq details p{padding:0 0 16px;color:var(--grijs);font-size:16px}
 .team{max-width:900px;margin:0 auto;padding:8px 20px 64px}
 .team h2{font-size:28px;text-align:center;letter-spacing:-.01em}
-.teamgrid{display:grid;gap:22px;margin:26px auto 0;grid-template-columns:1fr;max-width:420px}
+.teamgrid{display:grid;gap:22px;margin:26px auto 0;grid-template-columns:1fr;max-width:560px}
 .lid{margin:0;border:1px solid #e2e8f0;border-radius:20px;padding:26px 22px;text-align:center}
 .pasfoto{position:relative;width:110px;height:110px;margin:0 auto;border-radius:50%;background:#dcfce7 center/cover;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--blauw)}
 .pasfoto span{position:relative;z-index:0}
