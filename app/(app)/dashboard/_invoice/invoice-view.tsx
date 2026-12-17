@@ -30,7 +30,7 @@ export function InvoiceView({
             <p className="text-2xl font-bold" style={{ color: kleur }}>
               {seller.name}
             </p>
-            {ex && <p className="mt-0.5 font-semibold text-slate-800">{ex.name}</p>}
+            {ex && <p className="mt-0.5 text-xs text-slate-500">{ex.name}</p>}
             <div className="mt-2 space-y-0.5 text-sm text-slate-600">
               <p>{ontbreekt(seller.baseAddress, "Vestigingsadres nog invullen")}</p>
               {seller.phone && <p>{seller.phone}</p>}

@@ -36,7 +36,7 @@ function InvoicePdf({ seller, invoice }: { seller: InvoiceSeller; invoice: Invoi
         <View style={s.rij}>
           <View>
             <Text style={[s.naam, { color: kleur }]}>{seller.name}</Text>
-            {ex && <Text style={s.vet}>{ex.name}</Text>}
+            {ex && <Text style={[s.grijs, { fontSize: 8 }]}>{ex.name}</Text>}
             {seller.baseAddress && <Text style={s.grijs}>{seller.baseAddress}</Text>}
             {seller.phone && <Text style={s.grijs}>{seller.phone}</Text>}
             <Text style={s.grijs}>{seller.email}</Text>
