@@ -46,16 +46,25 @@ export function PriceLevel({
         <p className="text-3xl font-bold">
           {pct === 0 ? "Gemiddelde prijs in Nederland" : pct < 0 ? `${-pct}% onder het gemiddelde` : `${pct}% boven het gemiddelde`}
         </p>
-        <input
-          type="range"
-          min={-50}
-          max={50}
-          step={1}
-          value={pct}
-          aria-label="Onder of boven de gemiddelde prijs, in procenten"
-          onChange={(e) => setPct(Number(e.target.value))}
-          className="block h-3 w-full cursor-pointer appearance-none rounded-full bg-[#166534] outline-none [&::-moz-range-thumb]:size-7 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-[#166534] [&::-webkit-slider-thumb]:size-7 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#166534] [&::-webkit-slider-thumb]:shadow-md hover:[&::-webkit-slider-thumb]:bg-[#14532d]"
-        />
+        <div className="relative h-9 w-full">
+          {/* Eigen balk en bol (groen), zodat het in elke browser hetzelfde is; de echte schuif ligt er onzichtbaar op. */}
+          <div className="absolute top-1/2 h-3 w-full -translate-y-1/2 rounded-full bg-[#166534]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 size-7 -translate-y-1/2 rounded-full border-[3px] border-white bg-[#166534] shadow-md"
+            style={{ left: `calc(${pct + 50}% - ${(pct + 50) * 0.0175}rem)` }}
+          />
+          <input
+            type="range"
+            min={-50}
+            max={50}
+            step={1}
+            value={pct}
+            aria-label="Onder of boven de gemiddelde prijs, in procenten"
+            onChange={(e) => setPct(Number(e.target.value))}
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          />
+        </div>
         <div className="flex justify-between text-sm text-muted-foreground">
           <span>50% eronder</span>
           <span>gemiddeld</span>
