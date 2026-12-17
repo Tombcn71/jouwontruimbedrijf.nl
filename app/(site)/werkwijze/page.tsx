@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { HomeView } from "../home-view";
+import { JsonLd, BEDRIJF_LD, faqLd } from "../json-ld";
+import { Knop, SiteFooter, SiteHeader } from "../chrome";
+import { Breadcrumbs } from "../breadcrumbs";
+import { DienstenBlok } from "../blokken";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import type { Situatie } from "../situaties";
 
 const WERKWIJZE: Situatie = {
@@ -71,16 +75,71 @@ export const metadata: Metadata = {
 };
 
 export default function WerkwijzePagina() {
+  const W = WERKWIJZE;
   return (
-    <HomeView
-      dienst={{
-        h1: WERKWIJZE.h1,
-        h1Exact: true,
-        sub: WERKWIJZE.sub,
-        crumb: { naam: "Werkwijze", href: "/werkwijze" },
-        faq: WERKWIJZE.faq,
-        situatie: WERKWIJZE,
-      }}
-    />
+    <>
+      <JsonLd data={BEDRIJF_LD} />
+      <JsonLd data={faqLd(W.faq)} />
+      <SiteHeader />
+      <Breadcrumbs items={[{ naam: "Werkwijze", href: "/werkwijze" }]} />
+
+      <main className="mx-auto max-w-3xl px-5 py-10">
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{W.h1}</h1>
+        <p className="mt-5 text-lg text-slate-600">{W.intro}</p>
+        <Knop />
+        <p className="mt-4 text-slate-600">
+          Liever meteen bellen? <a className="font-semibold underline" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
+        </p>
+      </main>
+
+      {W.secties.map((sec) => (
+        <section className="faq" key={sec.h2}>
+          <h2>{sec.h2}</h2>
+          {sec.p && <p style={{ marginTop: 12 }}>{sec.p}</p>}
+          {sec.lijst &&
+            (sec.genummerd ? (
+              <ol style={{ marginTop: 14, paddingLeft: 0, listStyle: "none", display: "grid", gap: 14 }}>
+                {sec.lijst.map((l, i) => {
+                  const punt = l.indexOf(". ");
+                  return (
+                    <li key={l} style={{ display: "grid", gridTemplateColumns: "34px 1fr", gap: 12, alignItems: "start" }}>
+                      <span style={{ width: 34, height: 34, borderRadius: 999, background: "#166534", color: "#fff", display: "grid", placeItems: "center", fontWeight: 700 }}>{i + 1}</span>
+                      <span><strong>{l.slice(0, punt + 1)}</strong> {l.slice(punt + 2)}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : (
+              <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 8 }}>
+                {sec.lijst.map((l) => {
+                  const punt = l.indexOf(". ");
+                  return punt > 0 && punt < 48 ? (
+                    <li key={l}><strong>{l.slice(0, punt + 1)}</strong> {l.slice(punt + 2)}</li>
+                  ) : (
+                    <li key={l}>{l}</li>
+                  );
+                })}
+              </ul>
+            ))}
+        </section>
+      ))}
+
+      <section className="faq" id="faq">
+        <h2>Veelgestelde vragen</h2>
+        {W.faq.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+
+      <main className="mx-auto max-w-3xl px-5 pb-6">
+        <Knop />
+      </main>
+
+      <DienstenBlok />
+      <SiteFooter />
+    </>
   );
 }

@@ -14,6 +14,7 @@ export function SiteHeader() {
       </a>
       <div className="nav">
         <WerkgebiedMenu />
+        <a className="link" href="/werkwijze">Werkwijze</a>
         <a className="tel" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
       </div>
     </header>
