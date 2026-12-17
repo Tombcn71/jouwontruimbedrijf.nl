@@ -6,7 +6,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Woningontruiming in Veenendaal: zo regel je het",
       "p": [
-        "Een woning in Veenendaal leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
+        "Een woning in Veenendaal leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
         "Veel mensen die in Veenendaal een woning moeten leegmaken, wonen er zelf niet meer. Iemand ter plaatse maakt de foto's, de rest regel je online."
       ]
     },
@@ -28,7 +28,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in Veenendaal?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een flat tellen de verdieping en de lift, bij een eengezinswoning de zolder en de berging.",
-        "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
       ]
     },
     {
@@ -57,7 +57,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Wat kost een woningontruiming in Veenendaal?",
-      "a": "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
+      "a": "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in Veenendaal woon?",
@@ -78,7 +78,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Woningontruiming in Soest: zo regel je het",
       "p": [
-        "Een woning in Soest leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
+        "Een woning in Soest leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
         "Veel mensen die in Soest een woning moeten leegmaken, wonen er zelf niet meer. Iemand ter plaatse maakt de foto's, de rest regel je online."
       ]
     },
@@ -100,7 +100,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in Soest?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een flat tellen de verdieping en de lift, bij een ruimere woning de zolder, de berging en de tuin.",
-        "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
       ]
     },
     {
@@ -133,7 +133,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Wat kost een woningontruiming in Soest?",
-      "a": "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
+      "a": "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in Soest woon?",
@@ -154,7 +154,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Woningontruiming in Woerden: zo regel je het",
       "p": [
-        "Een woning in Woerden leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
+        "Een woning in Woerden leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
         "Veel mensen die in Woerden een woning moeten leegmaken, wonen er zelf niet meer. Iemand ter plaatse maakt de foto's, de rest regel je online."
       ]
     },
@@ -176,7 +176,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in Woerden?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. In de dorpen tellen schuren en tuinberging mee, bij een flat de verdieping en de lift.",
-        "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
       ]
     },
     {
@@ -209,7 +209,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Wat kost een woningontruiming in Woerden?",
-      "a": "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
+      "a": "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in Woerden woon?",
@@ -230,7 +230,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Woningontruiming in IJsselstein: zo regel je het",
       "p": [
-        "Een woning in IJsselstein leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
+        "Een woning in IJsselstein leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
         "Veel mensen die in IJsselstein een woning moeten leegmaken, wonen er zelf niet meer. Iemand ter plaatse maakt de foto's, de rest regel je online."
       ]
     },
@@ -252,7 +252,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in IJsselstein?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een flat tellen de verdieping en de lift, bij een eengezinswoning de zolder en de berging.",
-        "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
       ]
     },
     {
@@ -281,7 +281,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Wat kost een woningontruiming in IJsselstein?",
-      "a": "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
+      "a": "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in IJsselstein woon?",
@@ -302,7 +302,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     {
       "h2": "Woningontruiming in Vijfheerenlanden: zo regel je het",
       "p": [
-        "Een woning in Vijfheerenlanden leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
+        "Een woning in Vijfheerenlanden leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
         "Veel mensen die in Vijfheerenlanden een woning moeten leegmaken, wonen er zelf niet meer. Iemand ter plaatse maakt de foto's, de rest regel je online."
       ]
     },
@@ -324,7 +324,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in Vijfheerenlanden?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. In de dorpen tellen schuren en tuinberging mee, in de steden bij een flat de verdieping en de lift.",
-        "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
       ]
     },
     {
@@ -353,7 +353,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Wat kost een woningontruiming in Vijfheerenlanden?",
-      "a": "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
+      "a": "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs."
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in Vijfheerenlanden woon?",

@@ -11,17 +11,17 @@ import { SITE_URL } from "@/lib/site";
 const URL_PAGINA = "/kosten-woningontruiming";
 
 export const metadata: Metadata = {
-  title: "Wat kost een woningontruiming in 2026? Richtprijzen per type woning",
+  title: "Wat kost een woningontruiming in 2026? Prijzen per type woning",
   description:
     "Wat kost een woningontruiming? Bij ons van circa €460 voor een zorgkamer tot circa €2.118 voor een vrijstaande woning, inclusief btw en afvoer. Zie per woningtype wat de prijs bepaalt, of bereken je eigen prijs.",
   alternates: { canonical: URL_PAGINA },
-  openGraph: { url: URL_PAGINA, title: "Wat kost een woningontruiming in 2026? Richtprijzen per type woning", type: "article" },
+  openGraph: { url: URL_PAGINA, title: "Wat kost een woningontruiming in 2026? Prijzen per type woning", type: "article" },
 };
 
 const FAQ = [
   {
     q: "Wat kost een woningontruiming gemiddeld?",
-    a: `Bij ons ligt een ontruiming van een zorgkamer rond ${euro(KOSTEN[0].prijs)} en van een appartement rond ${euro(KOSTEN[3].prijs)}. Een tussenwoning kost rond ${euro(KOSTEN[4].prijs)} en een vrijstaande woning rond ${euro(KOSTEN[6].prijs)}. Dit zijn richtprijzen inclusief btw. Je eigen prijs zie je binnen 1 minuut met een paar foto's.`,
+    a: `Bij ons ligt een ontruiming van een zorgkamer rond ${euro(KOSTEN[0].prijs)} en van een appartement rond ${euro(KOSTEN[3].prijs)}. Een tussenwoning kost rond ${euro(KOSTEN[4].prijs)} en een vrijstaande woning rond ${euro(KOSTEN[6].prijs)}. Alle bedragen zijn inclusief btw. Je eigen prijs zie je binnen 1 minuut met een paar foto's.`,
   },
   {
     q: "Waar hangt de prijs van een ontruiming van af?",
@@ -41,11 +41,11 @@ const FAQ = [
   },
   {
     q: "Krijg ik de prijs ook zonder huisbezoek?",
-    a: "Ja. Je maakt een paar foto's van de kamers, onze AI herkent de spullen en rekent meteen een richtprijs uit. Dat is gratis en vrijblijvend.",
+    a: "Ja. Je maakt een paar foto's van de kamers, onze AI herkent de spullen en rekent meteen een prijs uit. Dat is gratis en vrijblijvend.",
   },
   {
-    q: "Is de richtprijs ook de definitieve prijs?",
-    a: "Het is een richtprijs op basis van je foto's. Hoe completer de foto's, hoe dichter de prijs bij de uiteindelijke prijs komt. Bij je offerte zie je precies wat erin zit.",
+    q: "Is dit ook de definitieve prijs?",
+    a: "Het is een indicatie op basis van je foto's. Hoe completer de foto's, hoe dichter de prijs bij de uiteindelijke prijs komt. Bij je offerte zie je precies wat erin zit.",
   },
 ];
 
@@ -62,7 +62,7 @@ const artikelLd = {
     name: k.woning,
     price: k.prijs,
     priceCurrency: "EUR",
-    description: `Richtprijs inclusief btw voor een ontruiming van circa ${k.m3} m³ inboedel.`,
+    description: `Prijs inclusief btw voor een ontruiming van circa ${k.m3} m³ inboedel.`,
   })),
 };
 
@@ -77,7 +77,7 @@ export default function KostenPagina() {
       <main className="mx-auto max-w-3xl px-5 py-10">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Wat kost een woningontruiming?</h1>
         <p className="mt-5 text-lg text-slate-600">
-          Bij ons kost een woningontruiming in 2026 van circa {euro(KOSTEN[0].prijs)} voor een zorgkamer tot circa {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw, voorrijkosten en afvoer. De prijs hangt vooral af van hoeveel spullen er staan. Hieronder zie je de richtprijzen per woningtype, wat de prijs bepaalt en wat erin zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
+          Bij ons kost een woningontruiming in 2026 van circa {euro(KOSTEN[0].prijs)} voor een zorgkamer tot circa {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw, voorrijkosten en afvoer. De prijs hangt vooral af van hoeveel spullen er staan. Hieronder zie je de prijzen per woningtype, wat de prijs bepaalt en wat erin zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
         </p>
         <Knop href="/" />
       </main>

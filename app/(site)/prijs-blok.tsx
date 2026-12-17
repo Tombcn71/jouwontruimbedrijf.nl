@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { KOSTEN, euro } from "./kosten-data";
 
-/** Richtprijs bij een aantal m³: lineair tussen de woningtypes in de tabel. Alleen een indicatie. */
+/** Prijs bij een aantal m³: lineair tussen de woningtypes in de tabel. Alleen een indicatie. */
 function prijsBij(m3: number): number {
   const pts = KOSTEN.map((k) => [k.m3, k.prijs] as const);
   if (m3 <= pts[0][0]) return pts[0][1];
@@ -17,7 +17,7 @@ function prijsBij(m3: number): number {
   return pts[pts.length - 1][1];
 }
 
-/** Staafdiagram met de richtprijs per woningtype, en een rekenhulp per m³. */
+/** Staafdiagram met de prijs per woningtype, en een rekenhulp per m³. */
 export function PrijsBlok({ naam }: { naam?: string }) {
   const min = KOSTEN[0].m3;
   const max = KOSTEN[KOSTEN.length - 1].m3;
@@ -26,12 +26,12 @@ export function PrijsBlok({ naam }: { naam?: string }) {
 
   return (
     <section className="faq" aria-labelledby="prijs-kop">
-      <h2 id="prijs-kop">Richtprijzen{naam ? ` voor een ontruiming in ${naam}` : ""}</h2>
+      <h2 id="prijs-kop">Prijzen{naam ? ` voor een ontruiming in ${naam}` : ""}</h2>
       <p style={{ marginTop: 12 }}>
-        Alle bedragen zijn richtprijzen, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd, voor een woning met een gemiddelde inboedel.
+        Alle bedragen zijn inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd, voor een woning met een gemiddelde inboedel. Wat het bij jou wordt, hangt af van wat er in jouw woning staat.
       </p>
 
-      <div role="img" aria-label="Staafdiagram: richtprijs per woningtype" style={{ marginTop: 14 }}>
+      <div role="img" aria-label="Staafdiagram: prijs per woningtype" style={{ marginTop: 14 }}>
         {KOSTEN.map((k) => (
           <div key={k.woning} style={{ display: "grid", gridTemplateColumns: "minmax(120px,210px) 1fr", gap: 10, alignItems: "center", margin: "7px 0" }}>
             <span style={{ fontSize: 14 }}>{k.woning}</span>
@@ -58,9 +58,9 @@ export function PrijsBlok({ naam }: { naam?: string }) {
       <details style={{ marginTop: 16 }}>
         <summary>Bekijk de prijzen als tabel</summary>
         <table style={{ width: "100%", marginTop: 10, fontSize: 14, borderCollapse: "collapse" }}>
-          <caption style={{ textAlign: "left", fontWeight: 600, paddingBottom: 6 }}>Richtprijs woningontruiming per woningtype (incl. btw)</caption>
+          <caption style={{ textAlign: "left", fontWeight: 600, paddingBottom: 6 }}>Prijs woningontruiming per woningtype (incl. btw)</caption>
           <thead>
-            <tr><th style={{ textAlign: "left" }}>Woningtype</th><th style={{ textAlign: "right" }}>Oppervlakte</th><th style={{ textAlign: "right" }}>Inboedel</th><th style={{ textAlign: "right" }}>Richtprijs</th></tr>
+            <tr><th style={{ textAlign: "left" }}>Woningtype</th><th style={{ textAlign: "right" }}>Oppervlakte</th><th style={{ textAlign: "right" }}>Inboedel</th><th style={{ textAlign: "right" }}>Prijs</th></tr>
           </thead>
           <tbody>
             {KOSTEN.map((k) => (

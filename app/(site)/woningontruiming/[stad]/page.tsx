@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ stad: str
   const title = `Woningontruiming ${s.naam}: kosten en direct je prijs`;
   return {
     title,
-    description: `Woning ontruimen in ${s.naam}? Maak een paar foto's en zie binnen 1 minuut je richtprijs. Boek direct, bezemschoon opgeleverd.`,
+    description: `Woning ontruimen in ${s.naam}? Maak een paar foto's en zie binnen 1 minuut je prijs. Boek direct, bezemschoon opgeleverd.`,
     alternates: { canonical: url },
     openGraph: { url, title, type: "article" },
   };

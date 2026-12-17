@@ -6,7 +6,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Den Haag: zo regel je het",
         p: [
-          "Een woning in Den Haag leeg laten halen kost je met ons geen dagen wachten op een offerte en geen huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die prijs bij je, dan kies je direct een datum. Dat werkt voor een zorgkamer in Loosduinen net zo goed als voor een herenhuis in het Statenkwartier.",
+          "Een woning in Den Haag leeg laten halen kost je met ons geen dagen wachten op een offerte en geen huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die prijs bij je, dan kies je direct een datum. Dat werkt voor een zorgkamer in Loosduinen net zo goed als voor een herenhuis in het Statenkwartier.",
           "Je hoeft er zelf niet bij te zijn om de aanvraag te doen. Veel mensen die een woning in Den Haag moeten leegmaken, wonen zelf in een andere stad: kinderen die een ouderlijk huis regelen, erfgenamen, of mensen die een huurwoning moeten opleveren terwijl ze al verhuisd zijn. Iemand die ter plaatse is, maakt de foto's, de rest gaat online.",
         ],
       },
@@ -30,7 +30,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Den Haag?",
         p: [
           "De prijs van een ontruiming hangt vooral af van de hoeveelheid spullen, gemeten in kubieke meters. Daarna spelen een paar dingen mee die in Den Haag extra zwaar wegen. Een flat zonder lift is duurder dan een flat met een lift, omdat alles via het trappenhuis naar beneden moet. Een herenhuis met drie verdiepingen kost meer tijd dan een gelijkvloerse woning. En waar de bus kan staan, bepaalt hoe ver er gedragen moet worden.",
-          "Hieronder zie je de richtprijzen per woningtype. Ze zijn inclusief btw, voorrijkosten en afvoer, en de woning wordt bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs, en die is het enige getal dat telt.",
+          "Hieronder zie je de prijzen per woningtype. Ze zijn inclusief btw, voorrijkosten en afvoer, en de woning wordt bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs, en die is het enige getal dat telt.",
         ],
       },
       {
@@ -48,7 +48,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
       },
     ],
     faq: [
-      { q: "Wat kost een woningontruiming in Den Haag?", a: "Dat hangt af van de hoeveelheid spullen. De richtprijzen per woningtype zie je op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs." },
+      { q: "Wat kost een woningontruiming in Den Haag?", a: "Dat hangt af van de hoeveelheid spullen. De prijzen per woningtype zie je op deze pagina. Met foto's van jouw woning zie je binnen 1 minuut je eigen prijs." },
       { q: "Kunnen jullie ook een woning in Scheveningen of Ypenburg leeghalen?", a: "Ja. We werken in alle Haagse wijken, van Scheveningen en Loosduinen tot Ypenburg en Leidschenveen." },
       { q: "Maakt een lift in de flat uit voor de prijs?", a: "Ja. Met een lift gaat het sneller dan met alleen een trap. Je geeft dat aan bij je foto's, en de prijs houdt er rekening mee." },
       { q: "Moet ik zelf aanwezig zijn bij de ontruiming in Den Haag?", a: "Dat spreken we af bij de boeking. Veel mensen komen bij de start of bij de oplevering, maar het hoeft niet." },
@@ -63,7 +63,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Rotterdam: foto's, prijs, klaar",
         p: [
-          "Een woning in Rotterdam leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten en er hoeft niemand langs te komen.",
+          "Een woning in Rotterdam leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten en er hoeft niemand langs te komen.",
           "Dat werkt voor een kamer in een flat aan de Maas net zo goed als voor een eengezinswoning in Prins Alexander. Bovendien kan iedereen de foto's maken en de aanvraag doen, ook als je zelf niet in Rotterdam woont. Veel mensen die een woning in Rotterdam moeten leegmaken, wonen elders.",
         ],
       },
@@ -86,7 +86,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Rotterdam?",
         p: [
           "De prijs hangt vooral af van het volume aan spullen, gemeten in kubieke meters. In Rotterdam wegen daarnaast drie dingen zwaar: de verdieping, het wel of niet hebben van een lift, en de afstand van de voordeur naar de plek waar de bus kan staan. Een flat op de vierde zonder lift kost meer dan een gelijkvloerse woning met dezelfde inboedel.",
-          "Hieronder staan de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's zie je je eigen prijs.",
+          "Hieronder staan de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's zie je je eigen prijs.",
         ],
       },
       {
@@ -104,7 +104,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
       },
     ],
     faq: [
-      { q: "Wat kost het om een portiekflat in Rotterdam leeg te halen?", a: "Dat hangt af van de hoeveelheid spullen en of er een lift is. Op deze pagina zie je de richtprijzen per woningtype, en met foto's zie je je eigen prijs." },
+      { q: "Wat kost het om een portiekflat in Rotterdam leeg te halen?", a: "Dat hangt af van de hoeveelheid spullen en of er een lift is. Op deze pagina zie je de prijzen per woningtype, en met foto's zie je je eigen prijs." },
       { q: "Werken jullie ook op Rotterdam-Zuid?", a: "Ja, in alle Rotterdamse wijken, van Charlois en IJsselmonde tot Kralingen en Prins Alexander." },
       { q: "Moet ik de berging in de kelder ook laten zien?", a: "Ja. Bergingen en kelderboxen worden vaak vergeten. Neem ze mee in je foto's, dan klopt de prijs." },
       { q: "Wat als mijn flat in Rotterdam geen lift heeft?", a: "Dan kost het meer tijd, omdat alles via de trap naar beneden moet. Geef het aan in je foto's, en de prijs houdt er rekening mee." },

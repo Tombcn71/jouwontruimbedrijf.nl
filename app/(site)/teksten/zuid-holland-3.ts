@@ -6,14 +6,14 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Delft: zo regel je het",
         p: [
-          "Een woning of kamer in Delft leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de ruimtes die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum.",
+          "Een woning of kamer in Delft leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de ruimtes die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum.",
           "Veel mensen die in Delft een woning leeg moeten opleveren, wonen niet meer in de stad: studenten die na hun studie zijn verhuisd, of familie die het huis van een ouder regelt. Daarom kun je alles online doen. Iemand ter plaatse maakt de foto's, de rest regel je zelf.",
         ],
       },
       {
         h2: "Woningen in Delft: studenten, grachten en wijken uit verschillende tijden",
         p: [
-          "Delft is een studentenstad, met de TU Delft in het hart. Er staan veel studentenkamers en kleine appartementen, onder andere van DUWO. Aan het einde van het studiejaar worden die leeg opgeleverd. Voor zo'n kleine ontruiming zie je met een paar foto's meteen je richtprijs.",
+          "Delft is een studentenstad, met de TU Delft in het hart. Er staan veel studentenkamers en kleine appartementen, onder andere van DUWO. Aan het einde van het studiejaar worden die leeg opgeleverd. Voor zo'n kleine ontruiming zie je met een paar foto's meteen je prijs.",
           "In het centrum staan oude panden langs de grachten, met smalle trappen. De bus kan daar niet altijd voor de deur staan. Buiten het centrum liggen Voorhof, Buitenhof en Tanthof-West, die samen het programma Wij West vormen. Daar staan veel flats en rijtjeshuizen, en de huurwoningen zijn vooral van Vidomes, Woonbron en Stedelink. Harnaschpolder is nieuwbouw, waar bij de bouw 30 procent in de sociale sector moest komen.",
         ],
       },
@@ -28,7 +28,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Delft?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In het centrum kan een steile trap of een grotere afstand tot de bus meer tijd kosten. In de wijken buiten het centrum is de bereikbaarheid meestal beter.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -51,10 +51,10 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       },
     ],
     faq: [
-      { q: "Kunnen jullie een studentenkamer in Delft leeghalen?", a: "Ja. Voor een kamer of klein appartement zie je met een paar foto's binnen 1 minuut je richtprijs." },
+      { q: "Kunnen jullie een studentenkamer in Delft leeghalen?", a: "Ja. Voor een kamer of klein appartement zie je met een paar foto's binnen 1 minuut je prijs." },
       { q: "Wat als de bus niet voor de deur kan staan?", a: "Dat bespreken we vooraf. We kijken hoe ver er gedragen moet worden en nemen dat mee in de planning." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Delft woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
-      { q: "Wat kost het om een flat in Delft leeg te halen?", a: "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
+      { q: "Wat kost het om een flat in Delft leeg te halen?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Kunnen jullie de woning bezemschoon opleveren?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
       { q: "Halen jullie ook de berging leeg?", a: "Ja, als je die laat zien in je foto's." },
     ],
@@ -65,7 +65,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Gouda: zo regel je het",
         p: [
-          "Een woning in Gouda leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
+          "Een woning in Gouda leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
           "De aanvraag kan door iedereen worden gedaan, ook door iemand die niet in Gouda woont. Dat is handig als je een huis van een ouder of familielid moet regelen vanuit een andere plaats.",
         ],
       },
@@ -87,7 +87,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Gouda?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In de binnenstad kan een steile trap of een grotere afstand tot de bus meer tijd kosten dan een gelijkvloerse woning in een nieuwere wijk.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -111,7 +111,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
     ],
     faq: [
       { q: "Kan de bus voor de deur staan in het centrum van Gouda?", a: "Niet altijd. We bespreken vooraf waar we kunnen staan en hoe ver er gedragen moet worden." },
-      { q: "Wat kost een woningontruiming in Gouda?", a: "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
+      { q: "Wat kost een woningontruiming in Gouda?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Gouda woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
       { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs." },
       { q: "Halen jullie ook de zolder en de berging leeg?", a: "Ja, als je die laat zien in je foto's." },
@@ -124,7 +124,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Alphen aan den Rijn: zo regel je het",
         p: [
-          "Een woning in Alphen aan den Rijn leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum.",
+          "Een woning in Alphen aan den Rijn leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum.",
           "Iedereen kan de aanvraag doen, ook als je zelf niet in de gemeente woont. Iemand ter plaatse maakt de foto's, de rest regel je online.",
         ],
       },
@@ -146,7 +146,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Alphen aan den Rijn?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij woningen in de dorpen tellen schuren, kassen en tuinberging mee. Bij een flat spelen de verdieping en de lift mee.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -171,7 +171,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
     faq: [
       { q: "Moet ik de schuur en de tuin ook laten zien?", a: "Ja. Schuren, kassen en tuinberging tellen mee. Neem ze mee in je foto's, dan klopt de prijs." },
       { q: "Werken jullie ook in Boskoop en Hazerswoude?", a: "Ja, in alle kernen van de gemeente Alphen aan den Rijn." },
-      { q: "Wat kost een woningontruiming in Alphen aan den Rijn?", a: "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
+      { q: "Wat kost een woningontruiming in Alphen aan den Rijn?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Alphen woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
       { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs." },
       { q: "Moet ik zelf aanwezig zijn?", a: "Dat spreken we af bij de boeking. Veel mensen komen bij de start of bij de oplevering, maar het hoeft niet." },
@@ -183,7 +183,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Schiedam: zo regel je het",
         p: [
-          "Een woning in Schiedam leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum.",
+          "Een woning in Schiedam leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum.",
           "Je hoeft de aanvraag niet zelf in Schiedam te doen. Iemand ter plaatse maakt de foto's, en de rest regel je online.",
         ],
       },
@@ -205,7 +205,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Schiedam?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij de flats in Groenoord en Nieuwland tellen de verdieping en de lift mee, bij een laagbouwwoning in Kethel of Woudhoek vooral de zolder en de berging.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -228,7 +228,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       },
     ],
     faq: [
-      { q: "Wat kost het om een flat in Schiedam leeg te halen?", a: "Dat hangt af van de hoeveelheid spullen en de lift. Op deze pagina zie je de richtprijzen per woningtype." },
+      { q: "Wat kost het om een flat in Schiedam leeg te halen?", a: "Dat hangt af van de hoeveelheid spullen en de lift. Op deze pagina zie je de prijzen per woningtype." },
       { q: "Werken jullie ook in Groenoord en Nieuwland?", a: "Ja, in alle wijken van Schiedam." },
       { q: "Kunnen jullie de woning bezemschoon opleveren aan Woonplus?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Schiedam woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
@@ -242,7 +242,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Vlaardingen: zo regel je het",
         p: [
-          "Een woning in Vlaardingen leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum.",
+          "Een woning in Vlaardingen leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum.",
           "Je hoeft de aanvraag niet zelf in Vlaardingen te doen. Iemand ter plaatse maakt de foto's, en de rest regel je online.",
         ],
       },
@@ -264,7 +264,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Vlaardingen?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een flat tellen de verdieping en de lift mee, bij een rijtjeshuis vooral de zolder en de berging.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -288,7 +288,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
     ],
     faq: [
       { q: "Kunnen jullie de woning bezemschoon opleveren aan Waterweg Wonen?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
-      { q: "Wat kost het om een rijtjeshuis in Vlaardingen leeg te halen?", a: "De richtprijzen per woningtype staan op deze pagina. Met foto's zie je de prijs voor jouw woning." },
+      { q: "Wat kost het om een rijtjeshuis in Vlaardingen leeg te halen?", a: "De prijzen per woningtype staan op deze pagina. Met foto's zie je de prijs voor jouw woning." },
       { q: "Werken jullie ook in de Westwijk en Holy?", a: "Ja, in alle wijken van Vlaardingen." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Vlaardingen woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
       { q: "Moet ik de berging ook laten zien?", a: "Ja. Bergingen worden vaak vergeten. Neem ze mee in je foto's, dan klopt de prijs." },

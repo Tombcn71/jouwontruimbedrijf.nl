@@ -38,7 +38,7 @@ const ALLE_STEDEN: Stad[] = [
     kenmerk: "een historische binnenstad en veel studentenkamers",
     wijken: ["Binnenstad", "Merenwijk", "Stevenshof", "Roomburg", "Zuid-West"],
     corporaties: ["Portaal", "De Sleutels", "Ons Doel"],
-    bijzonder: "In de Leidse binnenstad zijn de straten smal en de trappen steil, en de bus kan niet altijd voor de deur staan. Dat bekijken we vooraf met je. Leiden is ook een studentenstad: voor het leeghalen van een kamer of klein appartement zie je de richtprijs binnen een minuut.",
+    bijzonder: "In de Leidse binnenstad zijn de straten smal en de trappen steil, en de bus kan niet altijd voor de deur staan. Dat bekijken we vooraf met je. Leiden is ook een studentenstad: voor het leeghalen van een kamer of klein appartement zie je de prijs binnen een minuut.",
     buren: ["den-haag", "alphen-aan-den-rijn", "delft"],
   },
   {

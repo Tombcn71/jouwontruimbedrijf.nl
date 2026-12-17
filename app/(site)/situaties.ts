@@ -48,7 +48,7 @@ const BASIS: Situatie[] = [
           "Zet apart wat je wilt bewaren. Foto's, sieraden, brieven en spullen met een herinnering. Doe dit voordat het ontruimen begint, zonder haast.",
           "Laat waardevolle spullen bekijken. Zijn er schilderijen, antiek of sieraden, laat die dan eerst taxeren of verkopen, voordat de rest wordt weggehaald.",
           "Kijk hoe het zit met huur of koop. Is het een huurwoning, dan is er een termijn waarop de huur eindigt en moet de woning leeg worden opgeleverd. Is het een koopwoning, dan bepalen de erfgenamen wanneer de woning leeg moet voor verkoop.",
-          "Plan de ontruiming. Je maakt een paar foto's van de kamers, ziet binnen 1 minuut je richtprijs en kiest een datum. Wij halen weg wat jij aangeeft en leveren de woning bezemschoon op.",
+          "Plan de ontruiming. Je maakt een paar foto's van de kamers, ziet binnen 1 minuut je prijs en kiest een datum. Wij halen weg wat jij aangeeft en leveren de woning bezemschoon op.",
           "Rond af. Meld de woning af bij de verhuurder of de koper, regel de post (PostNL heeft een nabestaandenservice) en bewaar alle facturen.",
         ],
       },
@@ -117,7 +117,7 @@ const BASIS: Situatie[] = [
     kort: "Senioren: woning leeghalen",
     title: "Seniorenverhuizing: woning ontruimen bij de overstap naar zorg of kleiner wonen",
     description:
-      "Naar een kleinere woning of een zorginstelling? We halen de woning leeg wanneer het jou uitkomt, met een duidelijke prijs vooraf. Bekijk de richtprijzen.",
+      "Naar een kleinere woning of een zorginstelling? We halen de woning leeg wanneer het jou uitkomt, met een duidelijke prijs vooraf. Bekijk de prijzen.",
     sub: ["Verhuis je naar een kleinere woning of een zorginstelling?", "Wij halen de woning leeg, op een moment dat jou uitkomt."],
     h1: "Woning ontruimen bij een seniorenverhuizing",
     intro:
@@ -133,7 +133,7 @@ const BASIS: Situatie[] = [
       },
       {
         h2: "Wat kost het?",
-        p: "De richtprijzen hieronder zijn voor een gemiddelde woning. Met een paar foto's zie je binnen 1 minuut je eigen prijs. Familie of een kennis kan die foto's ook voor je maken.",
+        p: "De prijzen hieronder zijn voor een gemiddelde woning. Met een paar foto's zie je binnen 1 minuut je eigen prijs. Familie of een kennis kan die foto's ook voor je maken.",
       },
     ],
     woningen: [0, 2, 3, 4],
@@ -144,7 +144,7 @@ const BASIS: Situatie[] = [
       },
       {
         q: "Wat kost het leeghalen van een seniorenflat?",
-        a: "Zie de tabel op deze pagina voor de richtprijs. Met foto's van jouw woning zie je de prijs die erbij hoort.",
+        a: "Zie de tabel op deze pagina voor de prijs. Met foto's van jouw woning zie je de prijs die erbij hoort.",
       },
       {
         q: "Kunnen mijn kinderen dit voor mij regelen?",
@@ -157,7 +157,7 @@ const BASIS: Situatie[] = [
     kort: "Huurwoning opleveren",
     title: "Huurwoning leeg opleveren: ontruimen zonder gedoe",
     description:
-      "Je huurwoning moet leeg terug naar de verhuurder? Wij halen alles weg, zodat je op tijd oplevert. Bekijk de richtprijzen en zie meteen je eigen prijs.",
+      "Je huurwoning moet leeg terug naar de verhuurder? Wij halen alles weg, zodat je op tijd oplevert. Bekijk de prijzen en zie meteen je eigen prijs.",
     sub: ["Je huurwoning moet leeg terug naar de verhuurder.", "Wij halen alles weg en leveren hem bezemschoon op."],
     h1: "Huurwoning leeg opleveren",
     intro:
@@ -173,7 +173,7 @@ const BASIS: Situatie[] = [
       },
       {
         h2: "Wat kost het?",
-        p: "De richtprijzen hieronder zijn voor een gemiddelde woning. Met een paar foto's zie je je eigen prijs binnen 1 minuut.",
+        p: "De prijzen hieronder zijn voor een gemiddelde woning. Met een paar foto's zie je je eigen prijs binnen 1 minuut.",
       },
     ],
     woningen: [1, 3, 4, 5],
@@ -184,7 +184,7 @@ const BASIS: Situatie[] = [
       },
       {
         q: "Wat kost het ontruimen van een appartement?",
-        a: "Zie de tabel op deze pagina voor een richtprijs. Met foto's van jouw woning zie je je eigen prijs.",
+        a: "Zie de tabel op deze pagina voor een prijs. Met foto's van jouw woning zie je je eigen prijs.",
       },
       {
         q: "Halen jullie alles weg?",
@@ -197,7 +197,7 @@ const BASIS: Situatie[] = [
     kort: "Snel ontruimen",
     title: "Woning snel ontruimen: haast? Zie meteen je prijs",
     description:
-      "Moet een woning snel leeg? Zie binnen 1 minuut je richtprijs, boek direct en bel ons voor de eerstvolgende beschikbare datum.",
+      "Moet een woning snel leeg? Zie binnen 1 minuut je prijs, boek direct en bel ons voor de eerstvolgende beschikbare datum.",
     sub: ["Moet de woning snel leeg? Zie binnen 1 minuut je prijs.", "Boek direct, of bel ons voor de eerstvolgende datum."],
     h1: "Woning snel ontruimen",
     intro:
@@ -207,7 +207,7 @@ const BASIS: Situatie[] = [
         h2: "Zo ga je snel",
         lijst: [
           "Maak een paar foto's van de kamers die leeg moeten.",
-          "Zie binnen 1 minuut je richtprijs.",
+          "Zie binnen 1 minuut je prijs.",
           "Boek direct, of bel ons als je haast hebt en liever eerst overlegt.",
         ],
       },
@@ -217,7 +217,7 @@ const BASIS: Situatie[] = [
       },
       {
         h2: "Wat kost het?",
-        p: "De richtprijzen hieronder zijn voor een gemiddelde woning. Met foto's zie je je eigen prijs.",
+        p: "De prijzen hieronder zijn voor een gemiddelde woning. Met foto's zie je je eigen prijs.",
       },
     ],
     woningen: [1, 3, 4, 5],
@@ -228,7 +228,7 @@ const BASIS: Situatie[] = [
       },
       {
         q: "Hoeveel kost een snelle ontruiming?",
-        a: "De richtprijzen staan op deze pagina. Zie je eigen prijs met foto's van de woning.",
+        a: "De prijzen staan op deze pagina. Zie je eigen prijs met foto's van de woning.",
       },
     ],
   },
@@ -237,7 +237,7 @@ const BASIS: Situatie[] = [
     kort: "Vervuilde woning ontruimen",
     title: "Vervuilde woning ontruimen: kosten en aanpak",
     description:
-      "Een sterk vervuilde of volgestapelde woning leeghalen? Wij ruimen op zonder oordeel. Bekijk de richtprijzen en stuur foto's voor je eigen prijs.",
+      "Een sterk vervuilde of volgestapelde woning leeghalen? Wij ruimen op zonder oordeel. Bekijk de prijzen en stuur foto's voor je eigen prijs.",
     sub: ["Een volle of vervuilde woning, daar hoef je je niet voor te schamen.", "Wij ruimen op, zonder oordeel."],
     h1: "Vervuilde woning ontruimen",
     intro:
@@ -253,7 +253,7 @@ const BASIS: Situatie[] = [
       },
       {
         h2: "Wat kost het?",
-        p: "De richtprijzen hieronder gelden voor een woning met een gemiddelde inboedel. Bij een sterke vervuiling kan er meer afval zijn, en dan ligt de prijs hoger. Met je foto's zie je wat het voor jouw woning wordt.",
+        p: "De prijzen hieronder gelden voor een woning met een gemiddelde inboedel. Bij een sterke vervuiling kan er meer afval zijn, en dan ligt de prijs hoger. Met je foto's zie je wat het voor jouw woning wordt.",
       },
     ],
     woningen: [1, 3, 4, 5],
@@ -264,7 +264,7 @@ const BASIS: Situatie[] = [
       },
       {
         q: "Is een vervuilde woning duurder om te ontruimen?",
-        a: "Vaak wel, omdat er meer afval is en het werk meer tijd kost. Met je foto's zie je de richtprijs voor jouw situatie.",
+        a: "Vaak wel, omdat er meer afval is en het werk meer tijd kost. Met je foto's zie je de prijs voor jouw situatie.",
       },
       {
         q: "Hoe gaan jullie met de bewoner om?",

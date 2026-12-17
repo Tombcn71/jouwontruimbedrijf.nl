@@ -6,7 +6,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Amsterdam: zo regel je het",
         p: [
-          "Een woning in Amsterdam leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
+          "Een woning in Amsterdam leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum. Je hoeft geen offerte af te wachten.",
           "Veel Amsterdamse woningen worden leeggehaald door mensen die er zelf niet meer wonen: kinderen die het huis van een ouder regelen, erfgenamen uit een andere stad, of huurders die al verhuisd zijn en de sleutel nog moeten inleveren. Iemand ter plaatse maakt de foto's, de rest regel je online.",
         ],
       },
@@ -29,7 +29,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Amsterdam?",
         p: [
           "De prijs hangt vooral af van de hoeveelheid spullen in kubieke meters. In Amsterdam spelen daarnaast de verdieping, het wel of niet hebben van een lift en de bereikbaarheid mee. Een bovenwoning in een grachtenpand zonder lift, waarvan alles via het raam naar beneden moet, kost meer dan een gelijkvloers appartement.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -53,7 +53,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
     ],
     faq: [
       { q: "Kunnen jullie een grachtenpand in Amsterdam leeghalen?", a: "Ja. Bij een oud pand bekijken we de trap en de ingang, en of er een hijsbalk is, zodat de prijs klopt." },
-      { q: "Wat kost het om een appartement in Amsterdam leeg te halen?", a: "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
+      { q: "Wat kost het om een appartement in Amsterdam leeg te halen?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Werken jullie ook in Nieuw-West, Noord en Zuidoost?", a: "Ja, in alle stadsdelen van Amsterdam." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Amsterdam woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
       { q: "Kunnen jullie de woning bezemschoon opleveren aan de corporatie?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
@@ -67,7 +67,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Haarlem: zo regel je het",
         p: [
-          "Een woning in Haarlem leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum.",
+          "Een woning in Haarlem leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum.",
           "Je hoeft de aanvraag niet zelf in Haarlem te doen. Als jij of je familie ergens anders woont, maakt iemand ter plaatse de foto's en regel je de rest online.",
         ],
       },
@@ -90,7 +90,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Haarlem?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In de binnenstad kost een steile trap meer tijd, bij een flat in Schalkwijk speelt de lift mee.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -114,7 +114,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
     ],
     faq: [
       { q: "Kan de bus voor de deur staan in het centrum van Haarlem?", a: "Niet altijd. We bespreken vooraf waar we kunnen staan en hoe ver er gedragen moet worden." },
-      { q: "Wat kost een woningontruiming in Haarlem?", a: "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
+      { q: "Wat kost een woningontruiming in Haarlem?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Werken jullie ook in Heemstede?", a: "Ja, ook in de omgeving van Haarlem. Vul je adres in bij de aanvraag." },
       { q: "Kunnen jullie de woning bezemschoon opleveren aan Elan Wonen, Pré Wonen of Ymere?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Haarlem woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
@@ -127,7 +127,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Zaanstad: zo regel je het",
         p: [
-          "Een woning in Zaanstad leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum.",
+          "Een woning in Zaanstad leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum.",
           "Iemand ter plaatse maakt de foto's, en de rest regel je online. Dat is handig als je het huis van een ouder of familielid vanuit een andere plaats moet regelen.",
         ],
       },
@@ -150,7 +150,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Zaanstad?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In een flat in Zaandam tellen de verdieping en de lift mee, in een oud Zaans huis vooral de trap.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -174,7 +174,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
     ],
     faq: [
       { q: "Werken jullie in alle Zaanse kernen?", a: "Ja, van Zaandam tot Krommenie en Assendelft." },
-      { q: "Wat kost een woningontruiming in Zaandam?", a: "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
+      { q: "Wat kost een woningontruiming in Zaandam?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Kunnen jullie de woning bezemschoon opleveren aan Parteon of Rochdale?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Zaanstad woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
       { q: "Maakt een lift uit voor de prijs?", a: "Ja. Met een lift gaat het sneller dan met alleen een trap. Je geeft dat aan bij je foto's." },
@@ -187,7 +187,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Alkmaar: zo regel je het",
         p: [
-          "Een woning in Alkmaar leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum.",
+          "Een woning in Alkmaar leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum.",
           "Iemand ter plaatse maakt de foto's, en de rest regel je online. Zo kun je het huis van een ouder of familielid regelen, ook als je in een andere plaats woont.",
         ],
       },
@@ -209,7 +209,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Alkmaar?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In de binnenstad kost een steile trap meer tijd, bij een flat speelt de lift mee.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -233,7 +233,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
     ],
     faq: [
       { q: "Kan de bus voor de deur staan in de binnenstad van Alkmaar?", a: "Niet altijd. We bespreken vooraf waar we kunnen staan en hoe ver er gedragen moet worden." },
-      { q: "Wat kost een woningontruiming in Alkmaar?", a: "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
+      { q: "Wat kost een woningontruiming in Alkmaar?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Kunnen jullie de woning bezemschoon opleveren aan Woonwaard?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Alkmaar woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
       { q: "Werken jullie ook in Heiloo en Bergen?", a: "Ja, ook in de omgeving van Alkmaar. Vul je adres in bij de aanvraag." },
@@ -246,7 +246,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       {
         h2: "Woningontruiming in Amstelveen: zo regel je het",
         p: [
-          "Een woning in Amstelveen leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je richtprijs. Past die bij je, dan kies je direct een datum.",
+          "Een woning in Amstelveen leeg laten halen gaat bij ons zonder huisbezoek. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent het volume uit, en binnen 1 minuut zie je je prijs. Past die bij je, dan kies je direct een datum.",
           "Iemand ter plaatse maakt de foto's, en de rest regel je online. Zo kun je het huis van een ouder of familielid regelen, ook als je in een andere plaats of een ander land woont.",
         ],
       },
@@ -268,7 +268,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Amstelveen?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een appartement tellen de verdieping en de lift mee, bij een ruimere woning vooral de zolder, garage en tuinberging.",
-          "Hieronder zie je de richtprijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
         ],
       },
       {
@@ -292,7 +292,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
     ],
     faq: [
       { q: "Moet ik de berging ook laten zien?", a: "Ja. Bergingen worden vaak vergeten. Neem ze mee in je foto's, dan klopt de prijs." },
-      { q: "Wat kost een woningontruiming in Amstelveen?", a: "Zie de richtprijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
+      { q: "Wat kost een woningontruiming in Amstelveen?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Amstelveen woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
       { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs." },
       { q: "Maakt een lift uit voor de prijs?", a: "Ja. Met een lift gaat het sneller dan met alleen een trap. Je geeft dat aan bij je foto's." },

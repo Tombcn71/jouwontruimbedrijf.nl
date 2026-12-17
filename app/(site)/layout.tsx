@@ -5,9 +5,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.jouwontruimbedrijf.nl"),
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "nl_NL", siteName: "Jouw Ontruimbedrijf", url: "/" },
-  title: "Jouw Ontruimbedrijf | Woning ontruimen, direct een richtprijs",
+  title: "Jouw Ontruimbedrijf | Woning ontruimen, direct een prijs",
   description:
-    "Woning leeghalen na verhuizing of overlijden? Respectvol en discreet, met een duidelijke prijs vooraf. Zie binnen 1 minuut je richtprijs.",
+    "Woning leeghalen na verhuizing of overlijden? Respectvol en discreet, met een duidelijke prijs vooraf. Zie binnen 1 minuut je prijs.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

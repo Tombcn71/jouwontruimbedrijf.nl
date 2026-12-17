@@ -79,7 +79,7 @@ export function AiPrijzen() {
           );
         })}
       </div>
-      <p className="mx-auto mt-3 max-w-xl text-center text-sm text-slate-600">Lage bedragen zijn vaak zonder btw, voorrijkosten of afvoer. Bij ons zit dat in de prijs. Alle bedragen zijn richtprijzen, inclusief btw.</p>
+      <p className="mx-auto mt-3 max-w-xl text-center text-sm text-slate-600">Lage bedragen zijn vaak zonder btw, voorrijkosten of afvoer. Bij ons zit dat in de prijs. Alle bedragen zijn prijzen, inclusief btw.</p>
     </section>
   );
 }

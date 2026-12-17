@@ -26,9 +26,9 @@ const TOON_AI_PRIJZEN = false;
 const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
 
 const FAQ = [
-  { q: "Hoe werkt de AI-prijsindicatie?", a: "Je maakt een paar foto's van de kamers die leeg moeten. Onze AI herkent de spullen en rekent binnen 1 minuut een richtprijs voor je uit." },
+  { q: "Hoe werkt de AI-prijsindicatie?", a: "Je maakt een paar foto's van de kamers die leeg moeten. Onze AI herkent de spullen en rekent binnen 1 minuut een prijs voor je uit." },
   { q: "Kost de prijsindicatie iets?", a: "Nee, de prijsindicatie is gratis en vrijblijvend." },
-  { q: "Waar hangt de prijs van af?", a: "Vooral van hoeveel spullen er staan. Ook de verdieping en de bereikbaarheid van de woning spelen mee. Met je foto's zie je daar direct een richtprijs voor." },
+  { q: "Waar hangt de prijs van af?", a: "Vooral van hoeveel spullen er staan. Ook de verdieping en de bereikbaarheid van de woning spelen mee. Met je foto's zie je daar direct een prijs voor." },
   { q: "Kan ik dit ook regelen na een overlijden?", a: "Ja. We gaan er respectvol en discreet mee om, en je hoeft er niet veel voor te doen. Maak foto's en je ziet wat het ongeveer kost." },
   { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd: 06 84 16 82 27." },
   { q: "Wat kost een woningontruiming?", a: `Dat hangt af van de hoeveelheid spullen. Bij ons ligt een ontruiming rond ${euro(KOSTEN[0].prijs)} voor een zorgkamer, rond ${euro(KOSTEN[3].prijs)} voor een appartement, rond ${euro(KOSTEN[4].prijs)} voor een tussenwoning en rond ${euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer. Met foto's zie je je eigen prijs.` },
@@ -62,7 +62,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
         ? [
           {
             q: `Wat kost een woningontruiming in ${stad.naam}?`,
-            a: `Dat hangt af van de hoeveelheid spullen. Als richtprijs: een appartement rond ${euro(KOSTEN[3].prijs)}, een tussenwoning rond ${euro(KOSTEN[4].prijs)} en een vrijstaande woning rond ${euro(KOSTEN[6].prijs)}, inclusief btw en bezemschoon opgeleverd. Met foto's zie je je eigen prijs binnen 1 minuut.`,
+            a: `Dat hangt af van de hoeveelheid spullen. Bij ons: een appartement rond ${euro(KOSTEN[3].prijs)}, een tussenwoning rond ${euro(KOSTEN[4].prijs)} en een vrijstaande woning rond ${euro(KOSTEN[6].prijs)}, inclusief btw en bezemschoon opgeleverd. Met foto's zie je je eigen prijs binnen 1 minuut.`,
           },
           ...(tekst?.faq ?? []),
           ...FAQ,
@@ -213,7 +213,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
         <div style={{ border: "1px solid #bbf7d0", background: "#f0fdf4", borderRadius: 14, padding: "16px 18px" }}>
           <p style={{ fontWeight: 700, color: "#14532d" }}>In het kort: woningontruiming in {stad.naam}</p>
           <ul style={{ marginTop: 8, paddingLeft: 20, display: "grid", gap: 4 }}>
-            <li>Richtprijs: van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
+            <li>Prijs: van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
             <li>Maak een paar foto&apos;s en zie binnen 1 minuut je eigen prijs. Er hoeft niemand langs te komen.</li>
             <li>De woning wordt bezemschoon opgeleverd. Je kiest zelf de datum.</li>
           </ul>
@@ -246,8 +246,8 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
         <div style={{ border: "1px solid #bbf7d0", background: "#f0fdf4", borderRadius: 14, padding: "16px 18px" }}>
           <p style={{ fontWeight: 700, color: "#14532d" }}>In het kort: woningontruiming met een prijs vooraf</p>
           <ul style={{ marginTop: 8, paddingLeft: 20, display: "grid", gap: 4 }}>
-            <li>Maak een paar foto&apos;s en zie binnen 1 minuut je richtprijs. Er hoeft niemand langs te komen.</li>
-            <li>Richtprijs van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
+            <li>Maak een paar foto&apos;s en zie binnen 1 minuut je prijs. Er hoeft niemand langs te komen.</li>
+            <li>Prijs van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
             <li>De woning wordt bezemschoon opgeleverd. Je kiest zelf de datum.</li>
           </ul>
         </div>
@@ -273,7 +273,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
       <section className="faq">
         <h2>Wat kost het?</h2>
         <p style={{ marginTop: 12 }}>
-          De prijs hangt vooral af van de hoeveelheid spullen, gemeten in kubieke meters, en van hoe moeilijk de woning bereikbaar is. Alle prijzen op deze pagina zijn richtprijzen inclusief btw. Lees op de pagina <a href="/kosten-woningontruiming" style={{ textDecoration: "underline", fontWeight: 600 }}>wat een woningontruiming kost</a> waar de prijs van afhangt en wat erin zit.
+          De prijs hangt vooral af van de hoeveelheid spullen, gemeten in kubieke meters, en van hoe moeilijk de woning bereikbaar is. Alle prijzen op deze pagina zijn inclusief btw. Lees op de pagina <a href="/kosten-woningontruiming" style={{ textDecoration: "underline", fontWeight: 600 }}>wat een woningontruiming kost</a> waar de prijs van afhangt en wat erin zit.
         </p>
       </section>
     </>

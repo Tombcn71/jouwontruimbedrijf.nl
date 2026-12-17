@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ provincie
   if (!p) return {};
   return {
     title: `Woningontruiming in ${p}: steden, wijken en kosten`,
-    description: `Woning ontruimen in ${p}? Bekijk de steden en wijken waar we werken, met de richtprijzen en woningcijfers per stad.`,
+    description: `Woning ontruimen in ${p}? Bekijk de steden en wijken waar we werken, met de prijzen en woningcijfers per stad.`,
     alternates: { canonical: `/werkgebied/${provincieSlug(p)}` },
   };
 }
@@ -34,7 +34,7 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
       <main className="mx-auto max-w-3xl px-5 py-10">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Woningontruiming in {p}</h1>
         <p className="mt-5 text-lg text-slate-600">
-          In {p} halen we woningen leeg in {steden.length} steden. Maak een paar foto&apos;s van de kamers die leeg moeten, zie binnen 1 minuut je richtprijs en boek direct. Kies hieronder je stad voor de woningcijfers en de wijken.
+          In {p} halen we woningen leeg in {steden.length} steden. Maak een paar foto&apos;s van de kamers die leeg moeten, zie binnen 1 minuut je prijs en boek direct. Kies hieronder je stad voor de woningcijfers en de wijken.
         </p>
         <Knop />
         <ul className="mt-10 grid gap-2 sm:grid-cols-2">

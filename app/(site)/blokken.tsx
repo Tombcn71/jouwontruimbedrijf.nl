@@ -3,7 +3,7 @@ import { WIJKEN } from "./wijken";
 import { SITUATIES } from "./situaties";
 
 export const DIENSTEN: { href: string; titel: string; sub: string }[] = [
-  { href: "/kosten-woningontruiming", titel: "Kosten woningontruiming", sub: "Richtprijzen en wat de prijs bepaalt" },
+  { href: "/kosten-woningontruiming", titel: "Kosten woningontruiming", sub: "Prijzen en wat de prijs bepaalt" },
   { href: "/ontruimen/na-overlijden", titel: "Huis ontruimen na overlijden", sub: "Stappen, kosten en wie wat regelt" },
   { href: "/ontruimen/senioren-verhuizing", titel: "Seniorenverhuizing", sub: "Woning leeghalen bij de overstap naar zorg" },
   { href: "/ontruimen/huurwoning-opleveren", titel: "Huurwoning opleveren", sub: "Leeg en bezemschoon terug naar de verhuurder" },

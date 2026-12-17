@@ -1,4 +1,4 @@
-/** Richtprijzen per woningtype, inclusief btw. Komen uit de tarieven in het dashboard; pas ze hier aan als die veranderen. */
+/** Prijzen per woningtype, inclusief btw. Komen uit de tarieven in het dashboard; pas ze hier aan als die veranderen. */
 export const KOSTEN: { woning: string; m2: number; m3: number; prijs: number }[] = [
   { woning: "Zorgkamer of kamer in verzorgingshuis", m2: 25, m3: 10, prijs: 460 },
   { woning: "Studio", m2: 35, m3: 14, prijs: 569 },

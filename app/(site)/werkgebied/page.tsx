@@ -6,7 +6,7 @@ import { JsonLd, BEDRIJF_LD } from "../json-ld";
 
 export const metadata: Metadata = {
   title: "Werkgebied: woningontruiming in jouw stad of wijk",
-  description: "Bekijk in welke provincies, steden en wijken we woningen leeghalen. Kies je stad en zie meteen de richtprijzen en de woningcijfers.",
+  description: "Bekijk in welke provincies, steden en wijken we woningen leeghalen. Kies je stad en zie meteen de prijzen en de woningcijfers.",
   alternates: { canonical: "/werkgebied" },
 };
 
@@ -19,7 +19,7 @@ export default function Werkgebied() {
       <main className="mx-auto max-w-3xl px-5 py-10">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Werkgebied</h1>
         <p className="mt-5 text-lg text-slate-600">
-          Kies je provincie of stad. Overal maak je een paar foto&apos;s, zie je binnen 1 minuut je richtprijs en boek je direct.
+          Kies je provincie of stad. Overal maak je een paar foto&apos;s, zie je binnen 1 minuut je prijs en boek je direct.
         </p>
         <Knop />
         {PROVINCIES.map((p) => {

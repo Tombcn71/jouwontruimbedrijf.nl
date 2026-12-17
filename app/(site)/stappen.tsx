@@ -1,6 +1,6 @@
 export const STAPPEN = [
   { naam: "Maak foto's", tekst: "Maak een paar foto's van elke kamer die leeg moet, ook van de zolder, de berging en de schuur." },
-  { naam: "Zie je richtprijs", tekst: "Onze AI herkent de spullen, rekent het volume uit en toont binnen 1 minuut je richtprijs." },
+  { naam: "Zie je prijs", tekst: "Onze AI herkent de spullen, rekent het volume uit en toont binnen 1 minuut je prijs." },
   { naam: "Boek een datum", tekst: "Past de prijs bij je, dan kies je direct een datum en ontvang je een bevestiging per mail." },
   { naam: "Wij halen alles weg", tekst: "Op de afgesproken dag halen we de woning leeg en voeren we af wat weg moet." },
   { naam: "Bezemschone oplevering", tekst: "We leveren de woning bezemschoon op, klaar voor de verhuurder, koper of nieuwe bewoner." },
