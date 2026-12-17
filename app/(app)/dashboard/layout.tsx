@@ -18,7 +18,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <GreenTheme />
       <SidebarProvider>
         <AppSidebar admin={admin} />
-        <SidebarInset className="bg-muted/40">
+        <SidebarInset className="bg-white">
           <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-background px-4">
             <SidebarTrigger className="-ml-1" />
             <Separator orientation="vertical" className="mr-1 h-4!" />

@@ -12,8 +12,8 @@ export default async function InloggenPage({
   if (await isLoggedIn()) redirect("/dashboard");
   const { fout } = await searchParams;
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/40 p-6">
-      <form action={inloggen} className="w-full max-w-sm space-y-4 rounded-2xl border bg-background p-8 shadow-sm">
+    <main className="flex min-h-screen items-center justify-center bg-white p-6">
+      <form action={inloggen} className="w-full max-w-sm space-y-4 rounded-2xl border bg-background p-8">
         <h1 className="text-2xl font-bold">Inloggen</h1>
         <label className="block text-sm font-medium" htmlFor="wachtwoord">
           Wachtwoord
