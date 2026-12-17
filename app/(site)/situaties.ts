@@ -4,8 +4,12 @@ export type Situatie = {
   title: string;
   description: string;
   h1: string;
+  /** De kop precies zo tonen, zonder vraagteken en zonder extra regel. */
+  h1Exact?: boolean;
   intro: string;
-  secties: { h2: string; p?: string; lijst?: string[] }[];
+  secties: { h2: string; p?: string; lijst?: string[]; genummerd?: boolean }[];
+  /** Bronnen die onder de pagina worden getoond. */
+  bronnen?: { naam: string; url: string }[];
   woningen: number[]; // indexen in KOSTEN
   faq: { q: string; a: string }[];
 };
@@ -14,49 +18,88 @@ export const SITUATIES: Situatie[] = [
   {
     slug: "na-overlijden",
     kort: "Ontruimen na overlijden",
-    title: "Huis ontruimen na overlijden: stappen en kosten",
+    title: "Huis ontruimen na overlijden: het stappenplan en wat je moet weten",
     description:
-      "Een huis leeghalen na een overlijden: wat regel je eerst, wat doe je met de spullen en wat kost het? Respectvol en discreet, met meteen je richtprijs.",
+      "Een huis leeghalen na een overlijden: het stappenplan, wat je wettelijk moet weten (aanvaarden van de erfenis), wie de kosten betaalt en wat het kost. Met rust en respect.",
     h1: "Huis ontruimen na overlijden",
+    h1Exact: true,
     intro:
-      "Na een overlijden moet er vaak ook een woning leeg. Dat is zwaar, en je weet niet waar je moet beginnen. Hier lees je wat je kunt regelen, en hoe je zonder huisbezoek meteen ziet wat het ongeveer kost.",
+      "Na een overlijden komt er veel op je af, en de woning is er één van. Je hoeft niet alles tegelijk te doen en je hoeft het niet alleen te doen. Hier lees je welke stappen je kunt nemen, wat je moet weten voordat je iets weggooit, en hoe wij helpen.",
     secties: [
       {
-        h2: "Waar begin je?",
+        h2: "Stappenplan: een huis ontruimen na overlijden",
+        genummerd: true,
         lijst: [
-          "Overleg met de andere erfgenamen wat er met de woning en de spullen gebeurt. Is er een notaris betrokken, vraag dan wanneer de woning leeg mag.",
-          "Zoek eerst de belangrijke dingen: papieren, sieraden, foto's, en alles wat je wilt bewaren. Zet dat apart voordat de ontruiming begint.",
-          "Bepaal wat er met de rest gebeurt: wat verdeeld wordt, wat naar een goed doel gaat en wat weg kan.",
-          "Plan daarna de ontruiming. Dan hoef je zelf niets meer te sjouwen of af te voeren.",
+          "Neem de tijd. Er is geen haast om de woning in de eerste dagen leeg te maken. Regel eerst de dingen die vastliggen, zoals de uitvaart en de melding van het overlijden. De woning kan wachten tot je er klaar voor bent.",
+          "Zoek het testament en regel de notaris. Of er een testament is, kan de notaris opzoeken in het Centraal Testamentenregister. De notaris stelt ook de verklaring van erfrecht op. Die heb je nodig voor de rekeningen van de overledene. Volgens de overheid kost die verklaring tussen de € 298 en € 700, afhankelijk van de notaris en de nalatenschap.",
+          "Bepaal eerst hoe je met de erfenis omgaat. Dit is de stap die mensen vaak overslaan. Opruimen en weggooien geldt volgens de Rechtspraak in principe als het zuiver aanvaarden van de erfenis. Lees hieronder wat dat betekent, voordat je iets weghaalt.",
+          "Overleg met de andere erfgenamen. Wat wil iedereen bewaren, wat wordt verdeeld en wat mag weg? Spreek af wie de sleutel heeft en wie de beslissingen neemt. Is er een executeur, dan beslist die.",
+          "Zoek de belangrijke papieren. Denk aan het testament, polissen, bankafschriften, het trouwboekje en een samenlevingscontract. Bewaar ze bij elkaar in één map. Op bankafschriften zie je waar de overledene verzekerd was.",
+          "Zet apart wat je wilt bewaren. Foto's, sieraden, brieven en spullen met een herinnering. Doe dit voordat het ontruimen begint, zonder haast.",
+          "Laat waardevolle spullen bekijken. Zijn er schilderijen, antiek of sieraden, laat die dan eerst taxeren of verkopen, voordat de rest wordt weggehaald.",
+          "Kijk hoe het zit met huur of koop. Is het een huurwoning, dan is er een termijn waarop de huur eindigt en moet de woning leeg worden opgeleverd. Is het een koopwoning, dan bepalen de erfgenamen wanneer de woning leeg moet voor verkoop.",
+          "Plan de ontruiming. Je maakt een paar foto's van de kamers, ziet binnen 1 minuut je richtprijs en kiest een datum. Wij halen weg wat jij aangeeft en leveren de woning bezemschoon op.",
+          "Rond af. Meld de woning af bij de verhuurder of de koper, regel de post (PostNL heeft een nabestaandenservice) en bewaar alle facturen.",
         ],
       },
       {
-        h2: "Hoe wij ermee omgaan",
-        p: "Een woning na een overlijden is geen gewone klus. We gaan zorgvuldig en discreet met de spullen om. Jij bepaalt wat blijft en wat weg moet, en wij voeren dat uit.",
+        h2: "Let op: opruimen kan betekenen dat je de erfenis aanvaardt",
+        p: "Dit is het belangrijkste om te weten voordat je een huis leeghaalt. Volgens de Rechtspraak geldt het opruimen of weggooien van bezittingen van de overledene in principe als het zuiver aanvaarden van de erfenis. Ook het betalen van openstaande rekeningen valt daaronder.",
+      },
+      {
+        h2: "Zuiver aanvaarden, beneficiair aanvaarden of verwerpen",
+        lijst: [
+          "Zuiver aanvaarden. Je krijgt alle bezittingen, maar je bent ook aansprakelijk voor alle schulden, ook als die groter zijn dan het vermogen. Een verklaring bij de rechtbank is niet verplicht.",
+          "Beneficiair aanvaarden. Je bent niet aansprakelijk voor schulden die groter zijn dan de bezittingen. Je moet eerst de schulden betalen en de rest verdelen. Je mag niets van de bezittingen houden totdat alle schulden zijn betaald. Hiervoor is een verklaring bij de rechtbank nodig.",
+          "Verwerpen. Je doet afstand van de erfenis en hoeft geen schulden te betalen, maar je krijgt ook niets. Dit kun je niet terugdraaien. Heb je kinderen, dan kunnen zij erfgenaam worden als zij de erfenis niet ook verwerpen.",
+        ],
+      },
+      {
+        h2: "Wat als je niet zeker weet of er schulden zijn?",
+        p: "Wil je zeker weten dat je de erfenis niet zuiver aanvaardt, dan kun je spullen tijdelijk laten opslaan in plaats van weggooien. Opslaan om te bewaren geldt volgens de rechtspraak niet als zuiver aanvaarden. Twijfel je, vraag dan advies aan een notaris of erfrechtadvocaat voordat de ontruiming begint. Wij kunnen niet beoordelen wat in jouw situatie verstandig is. Dat is juridisch advies, en dat geven wij niet.",
+      },
+      {
+        h2: "Huurwoning na overlijden",
+        p: "Bij een huurwoning zijn de erfgenamen volgens artikel 7:268 van het Burgerlijk Wetboek bevoegd om de huur te beëindigen tegen het eind van de eerste maand na het overlijden. Iemand die samenwoonde met de overledene en een duurzame gezamenlijke huishouding had, kan binnen zes maanden voortzetting van de huur vorderen. Erfgenamen die de erfenis hebben aanvaard, moeten ook achterstallige huur betalen. Neem altijd contact op met de verhuurder, zoals de woningcorporatie, en bespreek de einddatum en de eisen voor de oplevering. Bij vragen helpt het Juridisch Loket.",
+      },
+      {
+        h2: "Wie betaalt de ontruiming?",
+        p: "Volgens de Rechtspraak zijn de kosten van de uitvaart, de verklaring van erfrecht, taxatie en de ontruiming van de woning schulden van de nalatenschap. Het geld uit de nalatenschap mag daarvoor worden gebruikt. Bewaar alle facturen. Het notariaat adviseert dat, omdat sommige kosten aftrekbaar zijn van de erfbelasting en andere later met de andere erfgenamen worden verrekend. Is er een executeur, dan regelt die de betaling.",
+      },
+      {
+        h2: "Persoonlijke spullen en papieren",
+        lijst: [
+          "Zet foto's, brieven, sieraden en spullen met een herinnering apart, voordat het ontruimen begint.",
+          "Bewaar belangrijke papieren bij elkaar in één map: testament, polissen, trouwboekje, samenlevingscontract.",
+          "Kijk op de bankafschriften naar verzekeringen en abonnementen die nog lopen.",
+          "Laat de post doorsturen via de nabestaandenservice van PostNL. Daarvoor heb je de overlijdensakte nodig.",
+        ],
       },
       {
         h2: "Wat kost het?",
-        p: "De prijs hangt af van de hoeveelheid spullen. Hieronder zie je wat een gemiddelde woning kost. Met een paar foto's zie je binnen 1 minuut wat het voor de woning in jouw situatie kost, zonder dat er iemand langs hoeft te komen.",
+        p: "De prijs hangt af van de hoeveelheid spullen en van hoe moeilijk de woning bereikbaar is. Hieronder zie je wat een gemiddelde woning kost. Met een paar foto's zie je binnen 1 minuut wat het voor de woning in jouw situatie kost, zonder dat iemand langs hoeft te komen.",
       },
+      {
+        h2: "Hoe wij het doen",
+        p: "Wij gaan zorgvuldig en discreet met de woning en de spullen om. Jij bepaalt wat blijft en wat weg moet, en wij nemen alleen weg wat jij aangeeft. De woning wordt bezemschoon opgeleverd. Je hoeft er zelf niet bij te zijn: de foto's kan iemand ter plaatse maken, en wil je erbij zijn bij de start of de oplevering, dan kan dat.",
+      },
+    ],
+    bronnen: [
+      { naam: "Rechtspraak.nl: erfenis aanvaarden of verwerpen", url: "https://www.rechtspraak.nl/Onderwerpen/Erfenis/Paginas/procedure-erfenis-aanvaarden-of-verwerpen.aspx" },
+      { naam: "Rijksoverheid: erfenis aanvaarden", url: "https://www.rijksoverheid.nl/onderwerpen/erven/vraag-en-antwoord/erfenis-aanvaarden" },
+      { naam: "Rijksoverheid: checklist bij overlijden", url: "https://www.rijksoverheid.nl/onderwerpen/overlijden/vraag-en-antwoord/checklist-bij-overlijden" },
+      { naam: "Notaris.nl: checklist wat moet ik regelen na een overlijden", url: "https://notaris.nl/stream/checklist-wat-moet-ik-regelen-na-een-overlijden" },
+      { naam: "PostNL: nabestaandenservice", url: "https://www.postnl.nl/ontvangen/post-doorsturen/nabestaandenservice/" },
     ],
     woningen: [2, 3, 4, 6],
     faq: [
-      {
-        q: "Hoe snel moet de woning na een overlijden leeg zijn?",
-        a: "Dat hangt af van de situatie. Bij een huurwoning heb je te maken met de opzegtermijn en de afspraken met de verhuurder. Bij een koopwoning bepalen de erfgenamen, eventueel samen met de notaris, wanneer de woning leeg moet.",
-      },
-      {
-        q: "Kan ik zelf eerst spullen uitzoeken?",
-        a: "Ja, en dat raden we aan. Zet apart wat je wilt bewaren. De rest halen wij weg op de afgesproken dag.",
-      },
-      {
-        q: "Hoeveel kost het om een huis na een overlijden te ontruimen?",
-        a: "Dat hangt af van de hoeveelheid inboedel. De richtprijzen per woningtype staan op deze pagina. Met foto's van de kamers zie je je eigen prijs.",
-      },
-      {
-        q: "Moet ik zelf aanwezig zijn?",
-        a: "Dat spreken we af bij de boeking. Veel mensen kiezen ervoor om er bij de start of bij de oplevering bij te zijn.",
-      },
+      { q: "Mag ik spullen weggooien voordat ik de erfenis heb aanvaard?", a: "Volgens de Rechtspraak geldt opruimen of weggooien van bezittingen van de overledene in principe als zuiver aanvaarden van de erfenis. Wil je dat voorkomen, laat spullen dan tijdelijk opslaan en vraag eerst advies aan een notaris of erfrechtadvocaat." },
+      { q: "Wat is het verschil tussen zuiver en beneficiair aanvaarden?", a: "Bij zuiver aanvaarden krijg je alle bezittingen maar ben je ook aansprakelijk voor alle schulden. Bij beneficiair aanvaarden ben je niet aansprakelijk voor schulden boven het vermogen, maar je mag niets houden totdat alle schulden zijn betaald." },
+      { q: "Wie betaalt de ontruiming van de woning na een overlijden?", a: "De kosten van de ontruiming zijn volgens de Rechtspraak schulden van de nalatenschap. Het geld uit de nalatenschap mag daarvoor worden gebruikt. Bewaar de facturen." },
+      { q: "Wat kost een verklaring van erfrecht?", a: "Volgens de overheid tussen de € 298 en € 700, afhankelijk van de notaris, het aantal erfgenamen en hoe ingewikkeld de nalatenschap is." },
+      { q: "Hoe snel moet de woning leeg zijn na een overlijden?", a: "Dat hangt af van de situatie. Bij een huurwoning zijn de erfgenamen volgens artikel 7:268 BW bevoegd de huur te beëindigen tegen het eind van de eerste maand na het overlijden. Bij een koopwoning bepalen de erfgenamen wanneer de woning leeg moet." },
+      { q: "Kan ik eerst spullen uitzoeken voordat de ontruiming begint?", a: "Ja, en dat raden we aan. Zet apart wat je wilt bewaren. Wij nemen alleen weg wat jij aangeeft." },
+      { q: "Moet ik er zelf bij zijn?", a: "Dat spreken we af bij de boeking. Veel mensen kiezen ervoor om er bij de start of bij de oplevering bij te zijn." },
     ],
   },
   {

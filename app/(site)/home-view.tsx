@@ -34,6 +34,7 @@ const FAQ = [
 /** Een dienstenpagina in dezelfde vorm als de homepage: eigen kop, eigen tekst en eigen veelgestelde vragen. */
 export type Dienst = {
   h1: string;
+  h1Exact?: boolean;
   crumb: { naam: string; href: string };
   faq: { q: string; a: string }[];
   ld?: Record<string, unknown>[];
@@ -87,7 +88,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
 <main>
   <div className="hero">
     <div>
-      <h1>{dienst ? `${dienst.h1}?` : stad && wijk ? `Woningontruiming ${wijk.naam}, ${stad.naam}` : stad ? `Woningontruiming ${stad.naam}` : "Woningontruiming?"}{!stad && <><br />Geregeld in minuten, niet in dagen.</>}</h1>
+      <h1>{dienst ? (dienst.h1Exact ? dienst.h1 : `${dienst.h1}?`) : stad && wijk ? `Woningontruiming ${wijk.naam}, ${stad.naam}` : stad ? `Woningontruiming ${stad.naam}` : "Woningontruiming?"}{!stad && !dienst?.h1Exact && <><br />Geregeld in minuten, niet in dagen.</>}</h1>
       <p className="sub">Niet wachten op offertes, geen huisbezoek meer nodig.<br />Een paar foto's, meteen je prijs, en je boekt direct.</p>
       <a className="knop glans" href={WIDGET}>
         <strong><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Gratis AI-prijsindicatie</strong>
@@ -138,15 +139,45 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
               <section className="faq">
                 <h2>{sec.h2}</h2>
                 {sec.p && <p style={{ marginTop: 12 }}>{sec.p}</p>}
-                {sec.lijst && (
-                  <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 6 }}>
-                    {sec.lijst.map((l) => <li key={l}>{l}</li>)}
+                {sec.lijst && (sec.genummerd ? (
+                  <ol style={{ marginTop: 14, paddingLeft: 0, listStyle: "none", display: "grid", gap: 14 }}>
+                    {sec.lijst.map((l, i) => {
+                      const punt = l.indexOf(". ");
+                      return (
+                        <li key={l} style={{ display: "grid", gridTemplateColumns: "34px 1fr", gap: 12, alignItems: "start" }}>
+                          <span style={{ width: 34, height: 34, borderRadius: 999, background: "#166534", color: "#fff", display: "grid", placeItems: "center", fontWeight: 700 }}>{i + 1}</span>
+                          <span><strong>{l.slice(0, punt + 1)}</strong> {l.slice(punt + 2)}</span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                ) : (
+                  <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 8 }}>
+                    {sec.lijst.map((l) => {
+                      const punt = l.indexOf(". ");
+                      return punt > 0 && punt < 48 ? (
+                        <li key={l}><strong>{l.slice(0, punt + 1)}</strong> {l.slice(punt + 2)}</li>
+                      ) : (
+                        <li key={l}>{l}</li>
+                      );
+                    })}
                   </ul>
-                )}
+                ))}
               </section>
               {sec.h2 === "Wat kost het?" && <PrijsBlok />}
             </div>
           ))}
+          {dienst.situatie.bronnen && (
+            <section className="faq">
+              <h2>Bronnen</h2>
+              <p style={{ marginTop: 12 }}>Dit is algemene informatie en geen juridisch advies. Voor jouw situatie kun je terecht bij een notaris of het Juridisch Loket. Bronnen:</p>
+              <ul style={{ marginTop: 10, paddingLeft: 20, display: "grid", gap: 6 }}>
+                {dienst.situatie.bronnen.map((b) => (
+                  <li key={b.url}><a href={b.url} rel="noopener" style={{ textDecoration: "underline" }}>{b.naam}</a></li>
+                ))}
+              </ul>
+            </section>
+          )}
           <Stappen />
         </>
       )}
