@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, scryptSync, timingSafeEqual } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 
 /**
@@ -18,8 +18,26 @@ function secret() {
   return new TextEncoder().encode(s);
 }
 
-/** Vergelijkt een wachtwoord met `salt:hash` (hex, scrypt) in constante tijd. */
+/** Vergelijkt twee teksten in constante tijd (ook bij verschillende lengte). */
+function safeEqual(a: string, b: string): boolean {
+  const ha = createHash("sha256").update(a).digest();
+  const hb = createHash("sha256").update(b).digest();
+  return timingSafeEqual(ha, hb);
+}
+
+/**
+ * Controleert het wachtwoord: `ADMIN_PASSWORD` (gewone tekst, min. 12 tekens) of anders
+ * `ADMIN_PASSWORD_HASH` (scrypt, `salt:hash`).
+ */
 export function verifyPassword(password: string): boolean {
+  const plain = process.env.ADMIN_PASSWORD;
+  if (plain) {
+    if (plain.length < 12) {
+      console.error("ADMIN_PASSWORD is korter dan 12 tekens: inloggen geweigerd.");
+      return false;
+    }
+    return safeEqual(password, plain);
+  }
   const stored = process.env.ADMIN_PASSWORD_HASH;
   if (!stored) return false;
   const [salt, hash] = stored.split(":");
