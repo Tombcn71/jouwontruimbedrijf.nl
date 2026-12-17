@@ -113,7 +113,6 @@ export function SiteNav({ diensten, extra, provincies, telefoon, telefoonTekst, 
           <a href="/werkgebied" onClick={() => setOpen(false)}>Alle steden en wijken</a>
           <p className="sn-kop">Meer</p>
           <a href="/werkwijze" onClick={() => setOpen(false)}>Werkwijze</a>
-          <a href="/kosten-woningontruiming" onClick={() => setOpen(false)}>Kosten woningontruiming</a>
           <a className="sn-paneel-tel" href={`tel:${telefoon}`}><Phone size={16} /> Bel {telefoonTekst}</a>
         </div>
       )}
