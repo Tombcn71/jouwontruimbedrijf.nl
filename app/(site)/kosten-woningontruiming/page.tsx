@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { KOSTEN, euro } from "../kosten-data";
-import { HomeView } from "../home-view";
+import { JsonLd, BEDRIJF_LD, faqLd } from "../json-ld";
+import { Knop, SiteFooter, SiteHeader } from "../chrome";
+import { Breadcrumbs } from "../breadcrumbs";
+import { DienstenBlok } from "../blokken";
 import { PrijsBlok } from "../prijs-blok";
 import { Stappen } from "../stappen";
 import { SITE_URL } from "@/lib/site";
@@ -61,46 +64,64 @@ const artikelLd = {
 
 export default function KostenPagina() {
   return (
-    <HomeView
-      dienst={{
-        h1: "Kosten woningontruiming",
-        crumb: { naam: "Kosten woningontruiming", href: URL_PAGINA },
-        faq: FAQ,
-        ld: [artikelLd],
-        kinderen: (
-          <>
-            <section className="faq">
-              <p>
-                Wat kost het om een huis leeg te halen? Dat hangt vooral af van hoeveel spullen er staan. Hieronder zie je de richtprijzen per woningtype, wat de prijs bepaalt en wat er in zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
-              </p>
-            </section>
-            <PrijsBlok />
-            <section className="faq">
-              <h2>Waar hangt de prijs van af?</h2>
-              <p style={{ marginTop: 12 }}>
-                De hoeveelheid spullen (m³) bepaalt de prijs meer dan de grootte van de woning (m²). Een ruim huis met weinig spullen is snel leeg, een kleine woning die vol staat kost meer tijd. Verder spelen deze dingen mee:
-              </p>
-              <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 6 }}>
-                <li><strong>Verdieping en lift.</strong> Alles via de trap naar beneden kost meer tijd dan met een lift.</li>
-                <li><strong>Afstand tot de auto.</strong> Hoe verder we moeten lopen, hoe meer tijd het kost.</li>
-                <li><strong>Hoeveelheid afval.</strong> Meer afval betekent meer ritten naar de afvoer.</li>
-                <li><strong>Zolder, berging en tuin.</strong> Ook de ruimtes buiten de woonkamer tellen mee.</li>
-              </ul>
-            </section>
-            <section className="faq">
-              <h2>Wat zit in de prijs?</h2>
-              <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 6 }}>
-                <li>Een team dat de woning leeghaalt, van groot meubilair tot kleine spullen</li>
-                <li>Voorrijkosten en transport</li>
-                <li>Afvoer van wat weg moet</li>
-                <li>Een bezemschone oplevering</li>
-                <li>21% btw</li>
-              </ul>
-            </section>
-            <Stappen />
-          </>
-        ),
-      }}
-    />
+    <>
+      <JsonLd data={BEDRIJF_LD} />
+      <JsonLd data={artikelLd} />
+      <JsonLd data={faqLd(FAQ)} />
+      <SiteHeader />
+      <Breadcrumbs items={[{ naam: "Kosten woningontruiming", href: URL_PAGINA }]} />
+      <main className="mx-auto max-w-3xl px-5 py-10">
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Kosten woningontruiming</h1>
+        <p className="mt-5 text-lg text-slate-600">
+          Wat kost het om een huis leeg te halen? Dat hangt vooral af van hoeveel spullen er staan. Hieronder zie je de richtprijzen per woningtype, wat de prijs bepaalt en wat erin zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
+        </p>
+        <Knop />
+      </main>
+
+      <PrijsBlok />
+
+      <section className="faq">
+        <h2>Waar hangt de prijs van af?</h2>
+        <p style={{ marginTop: 12 }}>
+          De hoeveelheid spullen (m³) bepaalt de prijs meer dan de grootte van de woning (m²). Een ruim huis met weinig spullen is snel leeg, een kleine woning die vol staat kost meer tijd. Verder spelen deze dingen mee:
+        </p>
+        <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 6 }}>
+          <li><strong>Verdieping en lift.</strong> Alles via de trap naar beneden kost meer tijd dan met een lift.</li>
+          <li><strong>Afstand tot de auto.</strong> Hoe verder we moeten lopen, hoe meer tijd het kost.</li>
+          <li><strong>Hoeveelheid afval.</strong> Meer afval betekent meer ritten naar de afvoer.</li>
+          <li><strong>Zolder, berging en tuin.</strong> Ook de ruimtes buiten de woonkamer tellen mee.</li>
+        </ul>
+      </section>
+
+      <section className="faq">
+        <h2>Wat zit in de prijs?</h2>
+        <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 6 }}>
+          <li>Een team dat de woning leeghaalt, van groot meubilair tot kleine spullen</li>
+          <li>Voorrijkosten en transport</li>
+          <li>Afvoer van wat weg moet</li>
+          <li>Een bezemschone oplevering</li>
+          <li>21% btw</li>
+        </ul>
+      </section>
+
+      <Stappen />
+
+      <section className="faq" id="faq">
+        <h2>Veelgestelde vragen over de kosten</h2>
+        {FAQ.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+
+      <main className="mx-auto max-w-3xl px-5 pb-6">
+        <Knop />
+      </main>
+
+      <DienstenBlok />
+      <SiteFooter />
+    </>
   );
 }
