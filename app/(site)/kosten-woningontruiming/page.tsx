@@ -11,16 +11,16 @@ import { SITE_URL } from "@/lib/site";
 const URL_PAGINA = "/kosten-woningontruiming";
 
 export const metadata: Metadata = {
-  title: "Kosten woningontruiming: wat kost het leeghalen van een huis?",
+  title: "Wat kost een woningontruiming in 2026? Richtprijzen per type woning",
   description:
-    "Wat kost een woningontruiming? Richtprijzen per woningtype, van zorgkamer tot vrijstaand huis, wat de prijs bepaalt en wat erin zit. Of zie binnen 1 minuut je eigen prijs.",
+    "Wat kost een woningontruiming? Bij ons van circa €460 voor een zorgkamer tot circa €2.118 voor een vrijstaande woning, inclusief btw en afvoer. Zie per woningtype wat de prijs bepaalt, of bereken je eigen prijs.",
   alternates: { canonical: URL_PAGINA },
-  openGraph: { url: URL_PAGINA, title: "Kosten woningontruiming: wat kost het leeghalen van een huis?", type: "article" },
+  openGraph: { url: URL_PAGINA, title: "Wat kost een woningontruiming in 2026? Richtprijzen per type woning", type: "article" },
 };
 
 const FAQ = [
   {
-    q: "Wat kost het ontruimen van een woning?",
+    q: "Wat kost een woningontruiming gemiddeld?",
     a: `Bij ons ligt een ontruiming van een zorgkamer rond ${euro(KOSTEN[0].prijs)} en van een appartement rond ${euro(KOSTEN[3].prijs)}. Een tussenwoning kost rond ${euro(KOSTEN[4].prijs)} en een vrijstaande woning rond ${euro(KOSTEN[6].prijs)}. Dit zijn richtprijzen inclusief btw. Je eigen prijs zie je binnen 1 minuut met een paar foto's.`,
   },
   {
@@ -34,6 +34,10 @@ const FAQ = [
   {
     q: "Zit btw in de prijs?",
     a: "Ja, alle bedragen op deze pagina zijn inclusief 21% btw. Voorrijkosten, afvoer en een bezemschone oplevering zitten ook in de prijs.",
+  },
+  {
+    q: "Wie betaalt de ontruiming na een overlijden?",
+    a: "Volgens de Rechtspraak zijn de kosten van de ontruiming van de woning schulden van de nalatenschap. Het geld uit de nalatenschap mag daarvoor worden gebruikt. Bewaar de facturen. Meer hierover lees je op de pagina over ontruimen na een overlijden.",
   },
   {
     q: "Krijg ik de prijs ook zonder huisbezoek?",
@@ -71,9 +75,9 @@ export default function KostenPagina() {
       <SiteHeader />
       <Breadcrumbs items={[{ naam: "Kosten woningontruiming", href: URL_PAGINA }]} />
       <main className="mx-auto max-w-3xl px-5 py-10">
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Kosten woningontruiming</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Wat kost een woningontruiming?</h1>
         <p className="mt-5 text-lg text-slate-600">
-          Wat kost het om een huis leeg te halen? Dat hangt vooral af van hoeveel spullen er staan. Hieronder zie je de richtprijzen per woningtype, wat de prijs bepaalt en wat erin zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
+          Bij ons kost een woningontruiming in 2026 van circa {euro(KOSTEN[0].prijs)} voor een zorgkamer tot circa {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw, voorrijkosten en afvoer. De prijs hangt vooral af van hoeveel spullen er staan. Hieronder zie je de richtprijzen per woningtype, wat de prijs bepaalt en wat erin zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
         </p>
         <Knop href="/" />
       </main>
