@@ -90,3 +90,9 @@ footer.voet{margin-top:72px;padding:52px 20px 22px;background:#14532d;border-top
 
 
 .hero h1.h1-home{font-size:clamp(28px,4.4vw,42px)}
+
+/* Telefoon: nette regels in de hero en een volledige naam in de header */
+.hero h1,.hero p.sub{text-wrap:balance}
+@media(max-width:899px){.hero p.sub br{display:none}}
+@media(max-width:560px){.nav .wg{display:none}.logo{white-space:nowrap}.logo span{font-size:15px}}
+@media(max-width:400px){.logo span{font-size:13px}.logo{gap:6px}.tel{font-size:12px;padding:7px 9px}}
