@@ -61,3 +61,13 @@ footer{padding:26px 20px;text-align:center;color:var(--grijs);font-size:13px;bor
 .glans::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.45) 50%,transparent 70%);transform:translateX(-120%);animation:glans 4s ease-in-out 1s infinite;pointer-events:none}
 @keyframes glans{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.glans::after{animation:none;display:none}}
+
+/* Uitklapmenu Werkgebied */
+.wg{position:relative}
+.wg-knop{display:inline-flex;align-items:center;gap:5px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:0}
+.wg-paneel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:36px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 20px 40px rgba(15,23,42,.14);padding:22px 28px;max-height:70vh;overflow:auto}
+.wg-kolom{display:flex;flex-direction:column;gap:2px;min-width:150px}
+.wg-kop{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#64748b;margin:0 0 8px}
+.wg-kolom a{color:#0f172a;text-decoration:none;font-size:15px;padding:5px 0}
+.wg-kolom a:hover{color:#166534;text-decoration:underline}
+@media (max-width:640px){.wg{position:static}.wg-paneel{position:fixed;left:12px;right:12px;top:64px;transform:none;flex-direction:column;gap:18px}}

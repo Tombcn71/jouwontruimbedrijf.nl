@@ -1,5 +1,7 @@
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import { SITUATIES } from "./situaties";
+import { PROVINCIES, STEDEN } from "./steden";
+import { WerkgebiedMenu } from "./werkgebied-menu";
 
 export const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
 
@@ -11,6 +13,7 @@ export function SiteHeader() {
         <span>Jouw Ontruimbedrijf</span>
       </a>
       <div className="nav">
+        <WerkgebiedMenu />
         <a className="link" href="/kosten-woningontruiming">Kosten</a>
         <a className="tel" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
       </div>
@@ -27,6 +30,23 @@ export function SiteFooter() {
           <a key={s.slug} href={`/ontruimen/${s.slug}`}>{s.kort}</a>
         ))}
       </nav>
+      <div style={{ maxWidth: 900, margin: "0 auto 12px", fontSize: 13 }}>
+        {PROVINCIES.map((p) => {
+          const lijst = STEDEN.filter((s) => s.provincie === p);
+          if (!lijst.length) return null;
+          return (
+            <p key={p} style={{ margin: "4px 0" }}>
+              <strong>{p}: </strong>
+              {lijst.map((s, i) => (
+                <span key={s.slug}>
+                  {i > 0 && " · "}
+                  <a href={`/woningontruiming/${s.slug}`}>{s.naam}</a>
+                </span>
+              ))}
+            </p>
+          );
+        })}
+      </div>
       © Jouw Ontruimbedrijf
     </footer>
   );

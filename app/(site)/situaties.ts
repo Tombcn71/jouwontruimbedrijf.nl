@@ -176,6 +176,45 @@ export const SITUATIES: Situatie[] = [
       },
     ],
   },
+  {
+    slug: "vervuilde-woning",
+    kort: "Vervuilde woning ontruimen",
+    title: "Vervuilde woning ontruimen: kosten en aanpak",
+    description:
+      "Een sterk vervuilde of volgestapelde woning leeghalen? Wij ruimen op zonder oordeel. Bekijk de richtprijzen en stuur foto's voor je eigen prijs.",
+    h1: "Vervuilde woning ontruimen",
+    intro:
+      "Een woning kan zo vol of vervuild raken dat je zelf niet meer weet waar je moet beginnen. Dat overkomt veel mensen, en je hoeft je er niet voor te schamen. Wij ruimen het op, zonder oordeel.",
+    secties: [
+      {
+        h2: "Hoe pakken we het aan?",
+        p: "Je stuurt foto's van de woning, ook van de ruimtes waar je je het meest voor schaamt. Zo zien we wat er speelt en kunnen we een goede inschatting maken. Daarna plannen we de ontruiming en halen we de woning leeg.",
+      },
+      {
+        h2: "Waarom foto's belangrijk zijn",
+        p: "Bij een vervuilde woning zit er vaak meer in dan je op het eerste gezicht ziet. Hoe completer de foto's, hoe beter de prijs klopt. Is er veel afval of is de situatie bijzonder, dan bespreken we dat voor de ontruiming met je.",
+      },
+      {
+        h2: "Wat kost het?",
+        p: "De richtprijzen hieronder gelden voor een woning met een gemiddelde inboedel. Bij een sterke vervuiling kan er meer afval zijn, en dan ligt de prijs hoger. Met je foto's zie je wat het voor jouw woning wordt.",
+      },
+    ],
+    woningen: [1, 3, 4, 5],
+    faq: [
+      {
+        q: "Kan ik foto's sturen van een erg vervuilde woning?",
+        a: "Ja. Hoe completer de foto's, hoe beter wij kunnen inschatten wat er moet gebeuren. Je hoeft je nergens voor te schamen.",
+      },
+      {
+        q: "Is een vervuilde woning duurder om te ontruimen?",
+        a: "Vaak wel, omdat er meer afval is en het werk meer tijd kost. Met je foto's zie je de richtprijs voor jouw situatie.",
+      },
+      {
+        q: "Hoe gaan jullie met de bewoner om?",
+        a: "Respectvol en zonder oordeel. We komen om te helpen en praten niemand aan.",
+      },
+    ],
+  },
 ];
 
 export const situatieBySlug = (slug: string) => SITUATIES.find((s) => s.slug === slug);
