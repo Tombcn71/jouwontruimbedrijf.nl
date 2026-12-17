@@ -1,5 +1,6 @@
 import { appUrl } from "@/lib/app-url";
 import { adminEmails } from "@/lib/admin";
+import { BRAND_NAME } from "@/lib/brand";
 import { mailer, sender } from "@/lib/mailer";
 import type { Company, InventoryItem, PriceLine } from "@/lib/db/schema";
 import { formatEuroCents, formatDate } from "@/lib/format";
@@ -357,7 +358,7 @@ export async function sendBookingNotification(input: {
 
   try {
     await mailer(apiKey).emails.send({
-      from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+      from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
       to: c.email,
       // Zonder plan geen klantgegevens: antwoorden gaan dan naar ontruimAI.
       replyTo: input.showDetails ? input.customerEmail : CONTACT_EMAIL,
@@ -496,13 +497,13 @@ export async function sendMarketBookingEmails(input: {
         ),
       }),
       resend.emails.send({
-        from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+        from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
         to: c.email,
         replyTo: input.customer.email,
         subject: `Nieuwe boeking, bel direct: ${input.customer.name}, ${formatEuroCents(input.totalCents)}`,
         html: baseLayout(
           c,
-          `<h1 style="font-size:20px">Nieuwe boeking via ontruimAI</h1>
+          `<h1 style="font-size:20px">Nieuwe boeking via Jouw Ontruimbedrijf</h1>
            ${
              input.customer.phone
                ? `<p style="font-size:16px;font-weight:700;margin:16px 0 8px">Bel de klant direct om de afspraak te bevestigen.</p>
@@ -525,7 +526,7 @@ export async function sendMarketBookingEmails(input: {
       ...(input.admin?.to.length
         ? [
             resend.emails.send({
-              from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+              from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
               to: input.admin.to,
               subject: `Boeking: ${input.customer.name} bij ${c.name}, ${formatEuroCents(input.totalCents)}`,
               html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #2563eb">
@@ -554,7 +555,7 @@ export async function sendNewCompanyNotice(company: Company): Promise<{ sent: bo
   const to = adminEmails();
   if (!apiKey || !from || to.length === 0) return { sent: false };
   const res = await mailer(apiKey).emails.send({
-    from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+    from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
     to,
     replyTo: company.email,
     subject: `Nieuwe aanmelding: ${company.name}`,
@@ -568,7 +569,7 @@ export async function sendNewCompanyNotice(company: Company): Promise<{ sent: bo
   return { sent: !res.error };
 }
 
-/** Commissiefactuur van ontruimAI aan de verhuizer: link naar de pdf, geen bijlage. */
+/** Commissiefactuur van het platform aan de ondernemer: link naar de pdf, geen bijlage. */
 export async function sendCommissionInvoiceEmail(input: {
   company: Company;
   invoice: { number: string; customerName: string; moveDate: string | null; bookingTotalCents: number; amountCents: number };
@@ -580,10 +581,10 @@ export async function sendCommissionInvoiceEmail(input: {
   const { company: c, invoice: f } = input;
   try {
     const res = await mailer(apiKey).emails.send({
-      from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+      from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
       to: c.email,
       replyTo: CONTACT_EMAIL,
-      subject: `Factuur ${f.number} van ontruimAI: ${formatEuroCents(f.amountCents)}`,
+      subject: `Factuur ${f.number} van Jouw Ontruimbedrijf: ${formatEuroCents(f.amountCents)}`,
       html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #2563eb">
         <h1 style="font-size:20px;margin:0 0 16px">Factuur ${esc(f.number)}</h1>
         <p style="font-size:14px">Beste ${esc(c.name)},</p>
@@ -726,7 +727,7 @@ export async function sendQuoteEmails(
       resend.emails.send({
         // Afzender ontruimAI: een mail "van" je eigen bedrijfsnaam aan jezelf lijkt
         // op vervalsing en belandt in de spam.
-        from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+        from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
         to: d.company.email,
         replyTo: d.customer.email,
         subject: `Nieuwe aanvraag van ${d.customer.name}: ${formatEuroCents(d.totalCents)}`,

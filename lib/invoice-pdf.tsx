@@ -1,3 +1,4 @@
+import { BRAND_NAME } from "@/lib/brand";
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { formatDate, formatEuroCents } from "@/lib/format";
 import type { Invoice, InvoiceSeller } from "@/lib/invoices";
@@ -40,7 +41,7 @@ function InvoicePdf({ seller, invoice }: { seller: InvoiceSeller; invoice: Invoi
             <Text style={s.titel}>Factuur</Text>
             <Text style={[s.grijs, s.rechts]}>Factuurnummer: {invoice.number}</Text>
             <Text style={[s.grijs, s.rechts]}>Datum: {formatDate(invoice.date)}</Text>
-            {invoice.moveDate && <Text style={[s.grijs, s.rechts]}>Verhuisdatum: {formatDate(invoice.moveDate)}</Text>}
+            {invoice.moveDate && <Text style={[s.grijs, s.rechts]}>Datum ontruiming: {formatDate(invoice.moveDate)}</Text>}
             {seller.kvkNumber && <Text style={[s.grijs, s.rechts]}>KvK: {seller.kvkNumber}</Text>}
             {seller.vatNumber && <Text style={[s.grijs, s.rechts]}>Btw: {seller.vatNumber}</Text>}
           </View>
@@ -76,8 +77,11 @@ function InvoicePdf({ seller, invoice }: { seller: InvoiceSeller; invoice: Invoi
         </View>
 
         <Text style={s.betaal}>
-          Betaal {formatEuroCents(invoice.totalCents)} op de verhuisdag, als de verhuizing klaar is. Met de Tikkie die je van ons
-          krijgt, of maak het over naar {iban} t.n.v. {seller.name} onder vermelding van factuurnummer {invoice.number}.
+          Betaal {formatEuroCents(invoice.totalCents)} op de dag van de ontruiming, zodra die klaar is, of maak het over naar {iban}
+          t.n.v. {seller.name} onder vermelding van factuurnummer {invoice.number}.
+        </Text>
+        <Text style={[s.grijs, { marginTop: 18, fontSize: 8 }]}>
+          {BRAND_NAME} is een platform. De ontruiming wordt uitgevoerd en gefactureerd door {seller.name}.
         </Text>
       </Page>
     </Document>

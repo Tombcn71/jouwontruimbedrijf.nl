@@ -1,5 +1,5 @@
 /** Vaste gegevens voor zoekmachines en AI-zoekdiensten. Eén plek, zodat de term overal gelijk is. */
-export const SITE_URL = "https://www.ontruimai.nl";
+export const SITE_URL = "https://www.jouwontruimbedrijf.nl";
 export const SITE_CATEGORY = "AI-software voor ontruimers";
 export const SITE_TITLE = `ontruimAI: ${SITE_CATEGORY}`;
 export const SITE_DESCRIPTION =

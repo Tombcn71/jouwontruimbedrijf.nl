@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BRAND_NAME } from "@/lib/brand";
 import { z } from "zod";
 import { getCompanyById } from "@/lib/companies";
 import { isDemoCompany } from "@/lib/demo";
@@ -86,7 +87,7 @@ export async function POST(request: Request) {
     ];
     await mailer(apiKey)
       .emails.send({
-        from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+        from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
         to: company.email,
         replyTo: c.email,
         subject: `Nieuwe aanvraag van ${c.name} (zonder prijs)`,

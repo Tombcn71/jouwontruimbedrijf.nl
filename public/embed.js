@@ -76,10 +76,10 @@
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", "Offerte aanvragen");
+    // Pop-up altijd van boven tot onder (ook op desktop); de rest van het scherm is vervaagd.
     overlay.style.cssText =
-      "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:flex-start;" +
-      "justify-content:center;overflow-y:auto;box-sizing:border-box;" +
-      (mobile ? "padding:0;" : "padding:24px;") +
+      "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:stretch;" +
+      "justify-content:center;overflow:hidden;box-sizing:border-box;padding:0;" +
       "background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);";
     overlay.addEventListener("click", function (e) {
       if (e.target === overlay) closeModal();
@@ -88,8 +88,8 @@
     var panel = document.createElement("div");
     panel.style.cssText = mobile
       ? "position:relative;width:100%;height:100dvh;background:#fff;"
-      : "position:relative;margin:auto;width:100%;max-width:520px;background:#fff;" +
-        "border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);";
+      : "position:relative;width:100%;max-width:520px;height:100dvh;background:#fff;" +
+        "box-shadow:0 0 60px rgba(0,0,0,.35);";
 
     var x = document.createElement("button");
     x.type = "button";
@@ -97,15 +97,13 @@
     x.innerHTML = "&times;";
     x.style.cssText =
       "position:absolute;width:34px;height:34px;border:0;cursor:pointer;z-index:1;" +
-      (mobile ? "top:14px;right:14px;" : "top:-14px;right:-14px;") +
+      "top:14px;right:14px;" +
       "border-radius:999px;background:#0f172a;color:#fff;font-size:20px;line-height:34px;" +
       "box-shadow:0 4px 12px rgba(0,0,0,.3);";
     x.addEventListener("click", closeModal);
 
     var scroller = document.createElement("div");
-    scroller.style.cssText = mobile
-      ? "height:100%;overflow:hidden;"
-      : "max-height:88vh;overflow-y:auto;border-radius:16px;-webkit-overflow-scrolling:touch;";
+    scroller.style.cssText = "height:100%;overflow:hidden;";
 
     var iframe = document.createElement("iframe");
     iframe.src = src;
@@ -113,13 +111,13 @@
     iframe.setAttribute("allow", "camera; clipboard-write");
     iframe.style.cssText =
       "width:100%;border:0;overflow:hidden;display:block;background:transparent;" +
-      (mobile ? "height:100%;" : "min-height:520px;");
+      "height:100%;";
 
     overlay._onMessage = function (event) {
       if (event.origin !== origin) return;
       var data = event.data || {};
       // Op de telefoon vult de widget het hele scherm en scrolt hij zelf.
-      if (!mobile && data.type === "ontruimai:height" && typeof data.height === "number") {
+      if (false && data.type === "ontruimai:height" && typeof data.height === "number") {
         iframe.style.height = Math.ceil(data.height) + "px";
       }
       // Nieuwe stap in de widget: pop-up terug naar boven.

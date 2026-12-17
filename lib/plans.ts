@@ -71,7 +71,7 @@ export const OP_MAAT_FROM_EUROS = 249;
 export const PLAN_ORDER: PlanId[] = ["basic", "pro"];
 
 /** Contact voor maatwerk (meer gebruikers of meer scans dan Pro). */
-export const CONTACT_EMAIL = "info@ontruimai.nl";
+export const CONTACT_EMAIL = "info@jouwontruimbedrijf.nl";
 export const MORE_SEATS_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
   "ontruimAI op maat",
 )}`;

@@ -169,7 +169,7 @@ async function InvoicesList({ company }: { company: Company }) {
       <Card className="py-0">
         <CardContent className="flex flex-col items-center gap-2 py-16 text-center text-sm text-muted-foreground">
           <FileText className="size-8" />
-          Nog geen facturen. Bij elke boeking via ontruimAI komt hier de factuur.
+          Nog geen facturen. Bij elke boeking via Jouw Ontruimbedrijf komt hier de factuur.
         </CardContent>
       </Card>
     );

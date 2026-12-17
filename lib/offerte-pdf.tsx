@@ -1,3 +1,4 @@
+import { BRAND_NAME } from "@/lib/brand";
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import type { Company, Lead } from "@/lib/db";
 import { formatDate, formatEuroCents } from "@/lib/format";
@@ -84,6 +85,9 @@ function OffertePdf({ company, lead }: { company: Company; lead: Lead }) {
           Deze prijsindicatie is automatisch berekend op basis van foto&apos;s van de woning. {company.name} bevestigt de
           definitieve prijs met u. Vragen? Neem contact op via {company.phone ? `${company.phone} of ` : ""}
           {company.email}.
+        </Text>
+        <Text style={[s.grijs, { marginTop: 18, fontSize: 8 }]}>
+          {BRAND_NAME} is een platform. De ontruiming wordt uitgevoerd en gefactureerd door {company.name}.
         </Text>
       </Page>
     </Document>

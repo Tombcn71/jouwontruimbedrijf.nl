@@ -46,7 +46,7 @@ export function invoiceFromLead(lead: Lead): Invoice | null {
     number: lead.invoiceNumber,
     date: lead.invoicedAt ?? lead.createdAt,
     customer: { name: lead.customerName, email: lead.customerEmail, phone: lead.customerPhone },
-    title: `Verhuizing${route ? ` ${route}` : ""} · ${Number(lead.totalVolumeM3).toFixed(1).replace(".", ",")} m³ inboedel`,
+    title: `${lead.moveType === "ontruiming" ? "Ontruiming" : "Verhuizing"}${route ? ` ${route}` : ""} · ${Number(lead.totalVolumeM3).toFixed(1).replace(".", ",")} m³ inboedel`,
     moveDate: lead.moveDate,
     lines: lead.priceBreakdown ?? [],
     subtotalCents: lead.subtotalCents,

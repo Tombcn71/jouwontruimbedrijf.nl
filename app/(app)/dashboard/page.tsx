@@ -150,7 +150,7 @@ export default async function DashboardOverviewPage() {
         <CardContent>
           {leads.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">
-              Nog geen boekingen. Zodra een klant je via ontruimAI boekt, zie je die hier.
+              Nog geen boekingen. Zodra een klant je via Jouw Ontruimbedrijf boekt, zie je die hier.
             </p>
           ) : (
             <Table>

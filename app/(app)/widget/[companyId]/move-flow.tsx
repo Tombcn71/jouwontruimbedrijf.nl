@@ -7,6 +7,7 @@ import { isValidPhone } from "@/lib/phone";
 import {
   Bath,
   Bed,
+  Boxes,
   Briefcase,
   Building,
   Camera,
@@ -20,6 +21,7 @@ import {
   Sofa,
   Sparkles,
   Table,
+  Trees,
   Utensils,
 } from "@/app/_components/icons";
 import { FLOOR_TYPES, boxCount, totalVolume, type MovePlanning } from "@/lib/pricing";
@@ -39,6 +41,9 @@ export const ROOM_PRESETS: { label: string; Icon: typeof Sofa }[] = [
   { label: "Badkamer", Icon: Bath },
   { label: "Eetkamer", Icon: Table },
   { label: "Kantoor", Icon: Briefcase },
+  { label: "Berging", Icon: Boxes },
+  { label: "Zolder", Icon: Home },
+  { label: "Tuin", Icon: Trees },
 ];
 
 // Doosregels uit de AI-analyse (zie lib/gemini.ts): "Inhoud … (verhuisdozen)"
@@ -1095,7 +1100,7 @@ export function MoveFlow({
                   <button
                     key={label}
                     onClick={() => (kamersEerst ? setKeuzeKamer(label) : openRoomPicker(label))}
-                    className={`relative flex flex-col items-center gap-1.5 rounded-xl border p-3 text-center hover:bg-slate-50 ${
+                    className={`group relative flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border p-3 text-center transition-colors duration-150 hover:border-(--accent) hover:bg-(--accent)/10 ${
                       kamersEerst && keuzeKamer === label ? "border-(--accent) ring-2 ring-(--accent)/20" : "border-slate-200"
                     }`}
                   >
@@ -1106,8 +1111,8 @@ export function MoveFlow({
                         {count}
                       </span>
                     )}
-                    <Icon className="h-6 w-6 text-slate-500" />
-                    <span className="text-xs font-medium">{label}</span>
+                    <Icon className="h-6 w-6 text-slate-500 transition-colors group-hover:text-(--accent)" />
+                    <span className="text-xs font-medium transition-colors group-hover:text-(--accent)">{label}</span>
                   </button>
                 );
               })}
@@ -1160,7 +1165,7 @@ export function MoveFlow({
             ) : (
               <button
                 onClick={() => setShowCustomRoom(true)}
-                className="text-sm font-medium text-slate-600 hover:text-slate-900"
+                className="cursor-pointer text-sm font-medium text-slate-600 transition-colors hover:text-(--accent) hover:underline"
               >
                 + Aangepaste ruimte toevoegen
               </button>
@@ -1318,7 +1323,7 @@ export function MoveFlow({
           ) : (
             <button
               onClick={() => setShowCustomRoom(true)}
-              className="text-sm font-medium text-slate-600 hover:text-slate-900"
+              className="cursor-pointer text-sm font-medium text-slate-600 transition-colors hover:text-(--accent) hover:underline"
             >
               + Aangepaste ruimte toevoegen
             </button>
@@ -2412,11 +2417,11 @@ export function MoveFlow({
           <button
             onClick={onNext}
             disabled={!stepValid || submitting}
-            className={`flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md disabled:opacity-40 ${ACCENT_BG} ${
+            className={`flex min-h-14 items-center justify-center gap-2.5 rounded-full px-6 py-4 text-lg font-semibold text-white shadow-md transition duration-150 enabled:cursor-pointer enabled:hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-40 ${ACCENT_BG} ${
               submitting ? "animate-pulse" : ""
             }`}
           >
-            {step === 0 && !submitting && <Sparkles className="h-4 w-4" />}
+            {step === 0 && !submitting && <Sparkles className="h-5 w-5" />}
             {submitting ? "Offerte wordt berekend…" : nextLabel}
           </button>
         )}
@@ -2487,7 +2492,7 @@ export function MoveFlow({
           <button
             onClick={onNext}
             disabled={!stepValid || submitting}
-            className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50 ${fillClass} ${
+            className={`flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-base font-semibold text-white transition duration-150 enabled:cursor-pointer enabled:hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50 ${fillClass} ${
               submitting ? "animate-pulse" : ""
             }`}
             style={fillStyle}
