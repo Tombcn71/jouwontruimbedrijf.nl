@@ -214,7 +214,12 @@ export function SettingsForm({ company }: { company: Company }) {
 
       {/* Opslaan blijft onderin in beeld bij een lang formulier. */}
       <div className="sticky bottom-0 -mx-4 flex items-center gap-4 border-t bg-background/95 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
-        <Button type="submit" disabled={pending}>
+        <Button
+          type="submit"
+          size="sm"
+          disabled={pending}
+          className="bg-[#166534] text-white hover:bg-[#14532d]"
+        >
           {pending ? "Opslaan…" : "Opslaan"}
         </Button>
         {state.status === "success" && (
