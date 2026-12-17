@@ -90,7 +90,7 @@ export default function Home() {
           Het afgelopen jaar overleed mijn moeder. Er kwamen verschillende bedrijven langs, elk met een andere offerte. Uiteindelijk hebben we het zelf gedaan. Daar heb ik enorm veel spijt van: de spullen van mijn moeder weggooien was verschrikkelijk. Dat moet je niet zelf doen. Laat het door professionals doen.
           <br />
           <br />
-          Maar het belangrijkste is dat jij het zelf kunt regelen, zonder gedoe en zonder dat er mensen over de vloer komen.
+          Maar het belangrijkste is dat je verder wilt en dit achter je wilt laten. Dat regel je nu zelf, zonder gedoe.
         </blockquote>
         <figcaption>Tom</figcaption>
       </figure>
