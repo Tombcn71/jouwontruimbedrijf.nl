@@ -16,7 +16,7 @@ export type Invoice = {
 
 export type InvoiceSeller = Pick<
   Company,
-  "name" | "email" | "phone" | "website" | "baseAddress" | "primaryColor" | "kvkNumber" | "vatNumber" | "iban"
+  "name" | "executingCompany" | "email" | "phone" | "website" | "baseAddress" | "primaryColor" | "kvkNumber" | "vatNumber" | "iban"
 >;
 
 /**

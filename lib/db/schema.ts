@@ -106,6 +106,8 @@ export const companies = pgTable("companies", {
   googlePlaceId: text("google_place_id"),
   primaryColor: text("primary_color").notNull().default("#2563eb"),
   // Factuurgegevens (op de factuur aan de klant).
+  // Het bedrijf dat de ontruiming uitvoert (op offerte en factuur), bijv. een BV.
+  executingCompany: text("executing_company"),
   kvkNumber: text("kvk_number"),
   vatNumber: text("vat_number"),
   iban: text("iban"),

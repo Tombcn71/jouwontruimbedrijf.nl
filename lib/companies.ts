@@ -75,6 +75,7 @@ export type CompanySettingsInput = Partial<
     | "baseLon"
     | "logoUrl"
     | "primaryColor"
+    | "executingCompany"
     | "kvkNumber"
     | "vatNumber"
     | "iban"

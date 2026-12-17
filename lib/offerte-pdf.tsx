@@ -86,9 +86,11 @@ function OffertePdf({ company, lead }: { company: Company; lead: Lead }) {
           definitieve prijs met u. Vragen? Neem contact op via {company.phone ? `${company.phone} of ` : ""}
           {company.email}.
         </Text>
-        <Text style={[s.grijs, { marginTop: 18, fontSize: 8 }]}>
-          {BRAND_NAME} is een platform. De ontruiming wordt uitgevoerd en gefactureerd door {company.name}.
-        </Text>
+        {company.executingCompany ? (
+          <Text style={[s.grijs, { marginTop: 18, fontSize: 8 }]}>
+            {BRAND_NAME} is een platform. De ontruiming wordt uitgevoerd door {company.executingCompany}.
+          </Text>
+        ) : null}
       </Page>
     </Document>
   );

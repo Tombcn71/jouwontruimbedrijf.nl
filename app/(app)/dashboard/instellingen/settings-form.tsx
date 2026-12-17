@@ -77,6 +77,13 @@ export function SettingsForm({ company }: { company: Company }) {
         </CardHeader>
         <CardContent className="grid gap-5 sm:grid-cols-2">
           <Field label="Bedrijfsnaam" name="name" defaultValue={company.name} error={e.name} />
+          <Field
+            label="Uitvoerend bedrijf"
+            name="executingCompany"
+            defaultValue={company.executingCompany ?? ""}
+            error={e.executingCompany}
+            hint="Het bedrijf dat de ontruiming uitvoert, bijv. Jansen Ontruimingen BV. Komt onderaan offerte en factuur."
+          />
           <input type="hidden" name="serviceType" value="ontruimen" />
           <Field
             label="Contact-e-mail"

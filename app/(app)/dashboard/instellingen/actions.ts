@@ -8,6 +8,7 @@ import { lookupAddress, normalizePostcode } from "@/lib/geo";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Bedrijfsnaam is verplicht").max(120),
+  executingCompany: z.string().trim().max(120).optional().or(z.literal("")),
   serviceType: z.enum(["verhuizen", "ontruimen", "beide"]),
   email: z.email("Ongeldig e-mailadres"),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
@@ -92,6 +93,7 @@ export async function updateCompany(
     phone: d.phone || null,
     website: d.website || null,
     primaryColor: d.primaryColor,
+    executingCompany: d.executingCompany || null,
     kvkNumber: d.kvkNumber || null,
     vatNumber: d.vatNumber || null,
     iban: d.iban || null,

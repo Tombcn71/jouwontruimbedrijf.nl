@@ -80,9 +80,11 @@ function InvoicePdf({ seller, invoice }: { seller: InvoiceSeller; invoice: Invoi
           Betaal {formatEuroCents(invoice.totalCents)} op de dag van de ontruiming, zodra die klaar is, of maak het over naar {iban}
           t.n.v. {seller.name} onder vermelding van factuurnummer {invoice.number}.
         </Text>
-        <Text style={[s.grijs, { marginTop: 18, fontSize: 8 }]}>
-          {BRAND_NAME} is een platform. De ontruiming wordt uitgevoerd en gefactureerd door {seller.name}.
-        </Text>
+        {seller.executingCompany ? (
+          <Text style={[s.grijs, { marginTop: 18, fontSize: 8 }]}>
+            {BRAND_NAME} is een platform. De ontruiming wordt uitgevoerd door {seller.executingCompany}.
+          </Text>
+        ) : null}
       </Page>
     </Document>
   );
