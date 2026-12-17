@@ -54,7 +54,7 @@ export function PriceLevel({
           value={pct}
           aria-label="Onder of boven de gemiddelde prijs, in procenten"
           onChange={(e) => setPct(Number(e.target.value))}
-          className="w-full accent-[var(--primary)]"
+          className="schuif"
         />
         <div className="flex justify-between text-sm text-muted-foreground">
           <span>50% eronder</span>

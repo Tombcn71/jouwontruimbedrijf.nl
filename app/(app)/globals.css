@@ -213,3 +213,41 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ai-glans::after { animation: none; display: none; }
 }
+
+/* Prijsschuif (Tarieven): dik, groen, met een grote knop om te pakken. */
+input[type="range"].schuif {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  outline: none;
+  cursor: pointer;
+}
+.dark input[type="range"].schuif { background: #14532d; }
+input[type="range"].schuif::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #166534;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);
+  transition: background-color 0.15s;
+}
+input[type="range"].schuif::-moz-range-track { height: 12px; border-radius: 999px; background: #dcfce7; }
+.dark input[type="range"].schuif::-moz-range-track { background: #14532d; }
+input[type="range"].schuif::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #166534;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);
+}
+input[type="range"].schuif:hover::-webkit-slider-thumb { background: #14532d; }
+input[type="range"].schuif:hover::-moz-range-thumb { background: #14532d; }
+input[type="range"].schuif:focus-visible::-webkit-slider-thumb { outline: 3px solid #86efac; }
