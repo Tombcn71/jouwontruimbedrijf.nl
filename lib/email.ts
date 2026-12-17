@@ -106,18 +106,18 @@ function planningBlock(d: QuoteData): string {
  * `withTrial`: ook de kleine link om zelf te beginnen (alleen de verhuizersmail).
  */
 function demoInvite(meetingUrl: string, withTrial = false): string {
-  return `<div style="background:#e8f0fe;border-radius:12px;padding:18px 20px;margin:24px 0 0;text-align:center">
+  return `<div style="background:#f0fdf4;border-radius:12px;padding:18px 20px;margin:24px 0 0;text-align:center">
     <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#0f172a">Benieuwd hoe dit werkt met jouw tarieven?</p>
     <p style="margin:0 0 14px;font-size:14px;color:#334155">Dan laat ik zien hoe Jouw Ontruimbedrijf werkt met jouw manier van rekenen, en beantwoord ik je vragen.</p>
-    <a href="${esc(meetingUrl)}" style="display:inline-block;background:#1a73e8;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 26px;border-radius:999px">Plan een vrijblijvend adviesgesprek</a>
+    <a href="${esc(meetingUrl)}" style="display:inline-block;background:#166534;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 26px;border-radius:999px">Plan een vrijblijvend adviesgesprek</a>
     <p style="margin:10px 0 0;font-size:13px;color:#475569">15 minuten, ook 's avonds mogelijk.</p>
-    ${withTrial ? `<p style="margin:12px 0 0;font-size:13px"><a href="${esc(appUrl())}/kies-plan?plan=pro" style="color:#1a73e8">of probeer het zelf, 14 dagen gratis</a></p>` : ""}
+    ${withTrial ? `<p style="margin:12px 0 0;font-size:13px"><a href="${esc(appUrl())}/kies-plan?plan=pro" style="color:#166534">of probeer het zelf, 14 dagen gratis</a></p>` : ""}
   </div>`;
 }
 
 /** Balk boven de mails van de demo: wiens mail dit is. */
 function demoBanner(text: string): string {
-  return `<div style="background:#e8f0fe;color:#1557b0;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13px;font-weight:600">${esc(text)}</div>`;
+  return `<div style="background:#f0fdf4;color:#14532d;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13px;font-weight:600">${esc(text)}</div>`;
 }
 
 /** `title`: kop bovenaan; standaard de bedrijfsnaam (de demo-aanvraag zet "Demo aanvraag"). */
@@ -365,7 +365,7 @@ export async function sendBookingNotification(input: {
       subject,
       html: baseLayout(
         c,
-        `${body}<p style="margin-top:20px"><a href="${esc(input.leadUrl)}" style="display:inline-block;background:#1a73e8;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Bekijk in je dashboard</a></p>`,
+        `${body}<p style="margin-top:20px"><a href="${esc(input.leadUrl)}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Bekijk in je dashboard</a></p>`,
       ),
     });
     return { sent: true };
@@ -507,7 +507,7 @@ export async function sendMarketBookingEmails(input: {
            ${
              input.customer.phone
                ? `<p style="font-size:16px;font-weight:700;margin:16px 0 8px">Bel de klant direct om de afspraak te bevestigen.</p>
-                  <p style="margin:0 0 20px"><a href="tel:${esc(input.customer.phone.replace(/[^\d+]/g, ""))}" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 24px;border-radius:999px">Bel ${esc(input.customer.phone)}</a></p>`
+                  <p style="margin:0 0 20px"><a href="tel:${esc(input.customer.phone.replace(/[^\d+]/g, ""))}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 24px;border-radius:999px">Bel ${esc(input.customer.phone)}</a></p>`
                : ""
            }
            <table style="font-size:14px;margin:16px 0;border-collapse:collapse">
@@ -529,14 +529,14 @@ export async function sendMarketBookingEmails(input: {
               from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
               to: input.admin.to,
               subject: `Boeking: ${input.customer.name} bij ${c.name}, ${formatEuroCents(input.totalCents)}`,
-              html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #2563eb">
+              html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #166534">
                 <h1 style="font-size:20px;margin:0 0 16px">Nieuwe boeking</h1>
                 <table style="font-size:14px;border-collapse:collapse">
                   ${row("Klant", esc(input.customer.name))}
                   ${details}
                   ${row("Jouw commissie", `<strong>${formatEuroCents(input.admin.commissionCents)}</strong>`)}
                 </table>
-                <p style="margin:20px 0"><a href="${esc(input.admin.url)}" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Alle boekingen</a></p>
+                <p style="margin:20px 0"><a href="${esc(input.admin.url)}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Alle boekingen</a></p>
               </div>`,
             }),
           ]
@@ -559,11 +559,11 @@ export async function sendNewCompanyNotice(company: Company): Promise<{ sent: bo
     to,
     replyTo: company.email,
     subject: `Nieuwe aanmelding: ${company.name}`,
-    html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #2563eb">
+    html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #166534">
       <h1 style="font-size:20px;margin:0 0 16px">Nieuwe aanmelding</h1>
       <p style="font-size:14px"><strong>${esc(company.name)}</strong> · ${esc(company.email)}</p>
       <p style="font-size:14px">Dit bedrijf heeft zich zojuist aangemeld.</p>
-      <p style="margin:20px 0"><a href="${esc(appUrl())}/dashboard" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Bekijk in Admin</a></p>
+      <p style="margin:20px 0"><a href="${esc(appUrl())}/dashboard" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Bekijk in Admin</a></p>
     </div>`,
   });
   return { sent: !res.error };
@@ -585,12 +585,12 @@ export async function sendCommissionInvoiceEmail(input: {
       to: c.email,
       replyTo: CONTACT_EMAIL,
       subject: `Factuur ${f.number} van Jouw Ontruimbedrijf: ${formatEuroCents(f.amountCents)}`,
-      html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #2563eb">
+      html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #166534">
         <h1 style="font-size:20px;margin:0 0 16px">Factuur ${esc(f.number)}</h1>
         <p style="font-size:14px">Beste ${esc(c.name)},</p>
         <p style="font-size:14px">Hierbij de factuur voor de commissie op de verhuizing van ${esc(f.customerName)}${f.moveDate ? ` (${formatDate(f.moveDate)})` : ""}, geboekt via Jouw Ontruimbedrijf voor ${formatEuroCents(f.bookingTotalCents)}.</p>
         <p style="font-size:14px">Te betalen: <strong>${formatEuroCents(f.amountCents)}</strong>. Btw verlegd.</p>
-        <p style="margin:20px 0"><a href="${esc(input.url)}" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Download factuur</a></p>
+        <p style="margin:20px 0"><a href="${esc(input.url)}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Download factuur</a></p>
         <p style="font-size:12px;color:#64748b">Vragen? Antwoord gewoon op deze mail.</p>
       </div>`,
     });

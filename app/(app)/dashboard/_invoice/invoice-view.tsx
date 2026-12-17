@@ -2,7 +2,7 @@ import { formatDate, formatEuroCents } from "@/lib/format";
 import type { Invoice, InvoiceSeller } from "@/lib/invoices";
 import { executorOf } from "@/lib/executors";
 
-export const invoiceColor = (c: string) => (/^#[0-9a-fA-F]{6}$/.test(c) ? c : "#2563eb");
+export const invoiceColor = (c: string) => (/^#[0-9a-fA-F]{6}$/.test(c) ? c : "#166534");
 export const formatIban = (iban: string) => iban.replace(/(.{4})/g, "$1 ").trim();
 
 /** Factuur op het scherm. Ontbrekende bedrijfsgegevens staan in oranje als "nog invullen". */

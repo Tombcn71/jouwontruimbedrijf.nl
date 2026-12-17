@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  /* Google-blauw (#1A73E8): effen, geen verlopen. Wit op 600 haalt WCAG AA. */
+  /* Google-blauw (#166534): effen, geen verlopen. Wit op 600 haalt WCAG AA. */
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
   --color-brand-600: var(--brand-600);

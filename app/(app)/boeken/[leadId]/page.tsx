@@ -61,7 +61,7 @@ export default async function BookingPage({
 
   const accepted = lead.acceptedAt !== null || lead.status === "gewonnen";
   const closed = lead.status === "verloren";
-  const kleur = /^#[0-9a-fA-F]{6}$/.test(company.primaryColor) ? company.primaryColor : "#2563eb";
+  const kleur = /^#[0-9a-fA-F]{6}$/.test(company.primaryColor) ? company.primaryColor : "#166534";
   const deelUrl = bookingUrl(lead) ?? "";
   const pdfUrl = `/boeken/${lead.id}/pdf?t=${encodeURIComponent(token)}`;
   const volume = Number(lead.totalVolumeM3);

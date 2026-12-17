@@ -19,7 +19,7 @@ export const DEMO_COMPANY_PUBLIC = {
   id: DEMO_COMPANY_ID,
   name: "Demo Verhuisbedrijf",
   logoUrl: null as string | null,
-  primaryColor: "#1a73e8",
+  primaryColor: "#166534",
   phone: "020 123 45 67" as string | null,
   serviceType: "beide" as const,
 };

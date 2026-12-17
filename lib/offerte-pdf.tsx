@@ -3,7 +3,7 @@ import type { Company, Lead } from "@/lib/db";
 import { formatDate, formatEuroCents } from "@/lib/format";
 import { offerteGeldigTot, offerteReferentie } from "@/lib/offerte";
 
-const kleurVan = (c: string) => (/^#[0-9a-fA-F]{6}$/.test(c) ? c : "#2563eb");
+const kleurVan = (c: string) => (/^#[0-9a-fA-F]{6}$/.test(c) ? c : "#166534");
 // Standaardlettertype (Helvetica) kent geen pijl, wiskundig minteken of m³-superscript.
 const pdfTekst = (s: string) => s.replace(/→/g, "–").replace(/−/g, "-");
 

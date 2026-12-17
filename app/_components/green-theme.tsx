@@ -4,16 +4,16 @@
  */
 export const GROEN_THEMA = `
 :root {
-  --primary: #2563eb; --ring: #2563eb;
-  --sidebar-primary: #2563eb; --sidebar-ring: #2563eb;
-  --sidebar-accent: #eff6ff; --sidebar-accent-foreground: #1d4ed8;
-  --brand-50: #eff6ff; --brand-100: #dbeafe;
-  --brand-600: #2563eb; --brand-700: #1d4ed8;
+  --primary: #166534; --ring: #166534;
+  --sidebar-primary: #166534; --sidebar-ring: #166534;
+  --sidebar-accent: #f0fdf4; --sidebar-accent-foreground: #14532d;
+  --brand-50: #f0fdf4; --brand-100: #dcfce7;
+  --brand-600: #166534; --brand-700: #14532d;
 }
 .dark {
-  --primary: #93c5fd; --primary-foreground: #0b1220; --ring: #93c5fd;
-  --sidebar-primary: #93c5fd; --sidebar-primary-foreground: #0b1220;
-  --sidebar-accent: #172554; --sidebar-accent-foreground: #bfdbfe;
+  --primary: #86efac; --primary-foreground: #0b1220; --ring: #86efac;
+  --sidebar-primary: #86efac; --sidebar-primary-foreground: #0b1220;
+  --sidebar-accent: #052e16; --sidebar-accent-foreground: #bbf7d0;
 }`;
 
 export function GreenTheme() {

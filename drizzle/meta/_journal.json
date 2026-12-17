@@ -22,6 +22,13 @@
       "when": 1797510129442,
       "tag": "0002_uitvoerende_bedrijven",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797512143587,
+      "tag": "0003_groen_standaard",
+      "breakpoints": true
     }
   ]
 }

@@ -55,7 +55,7 @@ export default async function DashboardOverviewPage() {
           .aan-de-slag:not([open]){animation:aan-de-slag-wiebel 6s ease-in-out 1.5s infinite}
           @media (prefers-reduced-motion:reduce){.aan-de-slag{animation:none!important}}
         `}</style>
-        <details className="aan-de-slag group mb-4 rounded-xl border border-[#2563eb]/30 bg-[#eff6ff] text-slate-900">
+        <details className="aan-de-slag group mb-4 rounded-xl border border-[#166534]/30 bg-[#f0fdf4] text-slate-900">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
             <span>
               <span className="block font-semibold">Aan de slag</span>
@@ -63,10 +63,10 @@ export default async function DashboardOverviewPage() {
             </span>
             <ChevronDown className="size-5 shrink-0 transition group-open:rotate-180" aria-hidden />
           </summary>
-          <ul className="divide-y border-t border-[#2563eb]/20">
+          <ul className="divide-y border-t border-[#166534]/20">
             <li>
               <Link href="/dashboard/tarieven" className="flex items-center gap-3 px-4 py-3 text-sm">
-                <Check className="size-5 shrink-0 text-[#2563eb]" aria-hidden />
+                <Check className="size-5 shrink-0 text-[#166534]" aria-hidden />
                 <span className="flex-1 text-slate-600 line-through">Je prijzen staan klaar</span>
                 <ArrowRight className="size-4 text-slate-500" aria-hidden />
               </Link>
@@ -74,7 +74,7 @@ export default async function DashboardOverviewPage() {
             <li>
               <Link href="/dashboard/instellingen" className="flex items-center gap-3 px-4 py-3 text-sm font-medium">
                 {gaps.length === 0 ? (
-                  <Check className="size-5 shrink-0 text-[#2563eb]" aria-hidden />
+                  <Check className="size-5 shrink-0 text-[#166534]" aria-hidden />
                 ) : (
                   <Circle className="size-5 shrink-0 text-slate-400" aria-hidden />
                 )}

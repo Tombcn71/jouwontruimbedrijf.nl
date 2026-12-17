@@ -16,7 +16,7 @@ const schema = z.object({
   primaryColor: z
     .string()
     .trim()
-    .regex(/^#[0-9a-fA-F]{6}$/, "Gebruik een hex-kleur zoals #2563eb"),
+    .regex(/^#[0-9a-fA-F]{6}$/, "Gebruik een hex-kleur zoals #166534"),
   kvkNumber: z
     .string()
     .transform((v) => v.replace(/\s/g, ""))

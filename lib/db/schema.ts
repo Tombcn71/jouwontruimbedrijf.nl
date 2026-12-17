@@ -107,7 +107,7 @@ export const companies = pgTable("companies", {
   logoUrl: text("logo_url"),
   // Google-bedrijfsprofiel (Places-ID) voor het cijfer en de reviews op de marketplace.
   googlePlaceId: text("google_place_id"),
-  primaryColor: text("primary_color").notNull().default("#2563eb"),
+  primaryColor: text("primary_color").notNull().default("#166534"),
   // Factuurgegevens (op de factuur aan de klant).
   // Niet meer in gebruik (vervangen door `executors`).
   executingCompany: text("executing_company"),

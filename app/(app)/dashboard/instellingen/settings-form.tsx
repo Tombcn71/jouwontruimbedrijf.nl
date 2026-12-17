@@ -166,7 +166,7 @@ export function SettingsForm({ company }: { company: Company }) {
               <input
                 type="color"
                 aria-label="Kleur kiezen"
-                value={/^#[0-9a-fA-F]{6}$/.test(color) ? color : "#2563eb"}
+                value={/^#[0-9a-fA-F]{6}$/.test(color) ? color : "#166534"}
                 onChange={(ev) => setColor(ev.target.value)}
                 className="size-9 shrink-0 cursor-pointer rounded-md border bg-transparent p-0.5"
               />

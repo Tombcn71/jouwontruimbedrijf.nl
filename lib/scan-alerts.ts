@@ -64,7 +64,7 @@ export async function notifyScanUsage(company: Company): Promise<void> {
           : `<p>Je hebt deze maand ${used} van je ${plan.scans} inboedelscans gebruikt. Zijn ze op, dan krijgen nieuwe klanten geen directe prijs meer.</p>`
       }
       <p>${more}</p>
-      <p style="margin:24px 0"><a href="${esc(link)}" style="display:inline-block;background:#1a73e8;color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:999px">${upgrade ? `Upgrade naar ${esc(upgrade.label)}` : "Bekijk je abonnement"}</a></p>
+      <p style="margin:24px 0"><a href="${esc(link)}" style="display:inline-block;background:#166534;color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:999px">${upgrade ? `Upgrade naar ${esc(upgrade.label)}` : "Bekijk je abonnement"}</a></p>
       <p>Groet,<br>Jouw Ontruimbedrijf</p>
     </div>`,
   });

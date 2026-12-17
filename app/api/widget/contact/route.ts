@@ -99,8 +99,8 @@ export async function POST(request: Request) {
                 `<tr><td style="padding:4px 16px 4px 0;color:#64748b">${k}</td><td style="padding:4px 0">${esc(v)}</td></tr>`,
             )
             .join("")}</table>
-          <p style="margin-top:20px">Wil je dat klanten weer direct een prijs krijgen? <a href="${esc(appUrl())}/dashboard/abonnement" style="color:#1a73e8">Kies een groter pakket</a>.</p>
-          <p><a href="${esc(appUrl())}/dashboard/leads/${lead.id}" style="color:#1a73e8">Bekijk de aanvraag</a></p>
+          <p style="margin-top:20px">Wil je dat klanten weer direct een prijs krijgen? <a href="${esc(appUrl())}/dashboard/abonnement" style="color:#166534">Kies een groter pakket</a>.</p>
+          <p><a href="${esc(appUrl())}/dashboard/leads/${lead.id}" style="color:#166534">Bekijk de aanvraag</a></p>
         </div>`,
       })
       .catch(() => {});

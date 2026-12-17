@@ -185,7 +185,7 @@
   // ------------------------------------------------------------------
   if (mode === "popup" || mode === "button" || mode === "modal") {
     var label = current.getAttribute("data-label") || "Offerte aanvragen";
-    var color = current.getAttribute("data-color") || "#2563eb";
+    var color = current.getAttribute("data-color") || "#166534";
 
     var btn = document.createElement("button");
     btn.type = "button";
