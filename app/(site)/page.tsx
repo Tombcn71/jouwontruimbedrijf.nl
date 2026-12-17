@@ -85,11 +85,6 @@ export default function Home() {
     <h2>Wie zijn wij</h2>
     <div className="teamgrid">
       <figure className="lid">
-        <div className="pasfoto" style={{ backgroundImage: 'url(/terrence.jpeg)', backgroundSize: '180%', backgroundPosition: '90.5% 34%' }}></div>
-        <blockquote>&ldquo;We gaan respectvol om met de situatie, die voor iedereen herkenbaar is. En we werken snel.&rdquo;</blockquote>
-        <figcaption>Terrence</figcaption>
-      </figure>
-      <figure className="lid">
         <div className="pasfoto" style={{ backgroundImage: 'url(/tom.png)' }}></div>
         <blockquote>&ldquo;We zijn blij met de reacties. Het wordt zo snel geregeld, en dankzij AI kan alles veel sneller en goedkoper.&rdquo;</blockquote>
         <figcaption>Tom</figcaption>
