@@ -13,7 +13,7 @@ if (existing) {
   console.log(`Bedrijf bestaat al: ${existing.name}\nNEXT_PUBLIC_COMPANY_ID=${existing.id}`);
   process.exit(0);
 }
-const name = process.env.SEED_NAME ?? "Profidemus BV";
+const name = process.env.SEED_NAME ?? "Jouw Ontruimbedrijf";
 const email = process.env.SEED_EMAIL ?? process.env.ADMIN_EMAILS?.split(",")[0]?.trim() ?? "info@jouwontruimbedrijf.nl";
 const phone = process.env.SEED_PHONE ?? "0684168227";
 const [row] = await sql`
