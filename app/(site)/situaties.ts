@@ -6,6 +6,8 @@ export type Situatie = {
   h1: string;
   /** De kop precies zo tonen, zonder vraagteken en zonder extra regel. */
   h1Exact?: boolean;
+  /** Twee korte regels onder de kop in de hero. */
+  sub: [string, string];
   intro: string;
   secties: { h2: string; p?: string; lijst?: string[]; genummerd?: boolean }[];
   /** Bronnen die onder de pagina worden getoond. */
@@ -21,6 +23,7 @@ export const SITUATIES: Situatie[] = [
     title: "Huis ontruimen na overlijden: het stappenplan en wat je moet weten",
     description:
       "Een huis leeghalen na een overlijden: het stappenplan, wat je wettelijk moet weten (aanvaarden van de erfenis), wie de kosten betaalt en wat het kost. Met rust en respect.",
+    sub: ["Je hoeft het niet alleen te doen, en niet alles tegelijk.", "Hier lees je wat je kunt regelen en hoe wij helpen."],
     h1: "Huis ontruimen na overlijden",
     h1Exact: true,
     intro:
@@ -108,6 +111,7 @@ export const SITUATIES: Situatie[] = [
     title: "Seniorenverhuizing: woning ontruimen bij de overstap naar zorg of kleiner wonen",
     description:
       "Naar een kleinere woning of een zorginstelling? We halen de woning leeg wanneer het jou uitkomt, met een duidelijke prijs vooraf. Bekijk de richtprijzen.",
+    sub: ["Verhuis je naar een kleinere woning of een zorginstelling?", "Wij halen de woning leeg, op een moment dat jou uitkomt."],
     h1: "Woning ontruimen bij een seniorenverhuizing",
     intro:
       "Verhuis je naar een kleinere woning, een seniorenflat of een zorginstelling? Dan blijft er vaak meer achter dan je mee kunt nemen. Wij halen het leeg, zodat jij je op de verhuizing kunt richten.",
@@ -147,6 +151,7 @@ export const SITUATIES: Situatie[] = [
     title: "Huurwoning leeg opleveren: ontruimen zonder gedoe",
     description:
       "Je huurwoning moet leeg terug naar de verhuurder? Wij halen alles weg, zodat je op tijd oplevert. Bekijk de richtprijzen en zie meteen je eigen prijs.",
+    sub: ["Je huurwoning moet leeg terug naar de verhuurder.", "Wij halen alles weg en leveren hem bezemschoon op."],
     h1: "Huurwoning leeg opleveren",
     intro:
       "Als je de huur opzegt, moet je de woning leeg opleveren. Blijft er nog iets achter, dan krijg je vaak extra kosten van de verhuurder. Wij halen alles weg, zodat de woning leeg is op de dag dat je hem inlevert.",
@@ -186,6 +191,7 @@ export const SITUATIES: Situatie[] = [
     title: "Woning snel ontruimen: haast? Zie meteen je prijs",
     description:
       "Moet een woning snel leeg? Zie binnen 1 minuut je richtprijs, boek direct en bel ons voor de eerstvolgende beschikbare datum.",
+    sub: ["Moet de woning snel leeg? Zie binnen 1 minuut je prijs.", "Boek direct, of bel ons voor de eerstvolgende datum."],
     h1: "Woning snel ontruimen",
     intro:
       "Soms moet een woning snel leeg: de sleutel moet over een paar dagen in, of een koper wacht. Met onze prijsindicatie zie je meteen wat het kost, zonder te wachten op een offerte of huisbezoek.",
@@ -225,6 +231,7 @@ export const SITUATIES: Situatie[] = [
     title: "Vervuilde woning ontruimen: kosten en aanpak",
     description:
       "Een sterk vervuilde of volgestapelde woning leeghalen? Wij ruimen op zonder oordeel. Bekijk de richtprijzen en stuur foto's voor je eigen prijs.",
+    sub: ["Een volle of vervuilde woning, daar hoef je je niet voor te schamen.", "Wij ruimen op, zonder oordeel."],
     h1: "Vervuilde woning ontruimen",
     intro:
       "Een woning kan zo vol of vervuild raken dat je zelf niet meer weet waar je moet beginnen. Dat overkomt veel mensen, en je hoeft je er niet voor te schamen. Wij ruimen het op, zonder oordeel.",
