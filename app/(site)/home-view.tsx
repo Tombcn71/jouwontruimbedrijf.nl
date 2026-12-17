@@ -31,6 +31,12 @@ const FAQ = [
   { q: "Waar hangt de prijs van af?", a: "Vooral van hoeveel spullen er staan. Ook de verdieping en de bereikbaarheid van de woning spelen mee. Met je foto's zie je daar direct een richtprijs voor." },
   { q: "Kan ik dit ook regelen na een overlijden?", a: "Ja. We gaan er respectvol en discreet mee om, en je hoeft er niet veel voor te doen. Maak foto's en je ziet wat het ongeveer kost." },
   { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd: 06 84 16 82 27." },
+  { q: "Wat kost een woningontruiming?", a: `Dat hangt af van de hoeveelheid spullen. Bij ons ligt een ontruiming rond ${euro(KOSTEN[0].prijs)} voor een zorgkamer, rond ${euro(KOSTEN[3].prijs)} voor een appartement, rond ${euro(KOSTEN[4].prijs)} voor een tussenwoning en rond ${euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer. Met foto's zie je je eigen prijs.` },
+  { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs." },
+  { q: "Kunnen jullie ook de vloer verwijderen, behang eraf halen of gaatjes stoppen?", a: "Ja. Vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk en gordijnen verwijderen kies je als extra bij je prijsindicatie. Je ziet de prijs per onderdeel." },
+  { q: "In welke provincies werken jullie?", a: "In Zuid-Holland, Noord-Holland en Utrecht. Typ je stad, wijk of dorp bij 'Zoek uw plaats', of vul je adres in bij de aanvraag." },
+  { q: "Moet ik zelf aanwezig zijn bij de ontruiming?", a: "Dat spreken we af bij de boeking. Veel mensen komen bij de start of bij de oplevering, maar het hoeft niet." },
+  { q: "Wat doe ik met spullen die ik wil bewaren?", a: "Zet die vooraf apart. Wij nemen alleen weg wat jij aangeeft." },
 ];
 
 /** Een dienstenpagina in dezelfde vorm als de homepage: eigen kop, eigen tekst en eigen veelgestelde vragen. */
@@ -229,6 +235,45 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
       <section className="faq">
         <p>
           Wij werken onder andere in {stad.wijken.slice(0, -1).join(", ")} en {stad.wijken[stad.wijken.length - 1]}. Meer over de prijzen lees je op de pagina <a href="/kosten-woningontruiming">kosten woningontruiming</a>.
+        </p>
+      </section>
+    </>
+  )}
+
+  {!stad && !dienst && (
+    <>
+      <section className="faq">
+        <div style={{ border: "1px solid #bbf7d0", background: "#f0fdf4", borderRadius: 14, padding: "16px 18px" }}>
+          <p style={{ fontWeight: 700, color: "#14532d" }}>In het kort: woningontruiming met een prijs vooraf</p>
+          <ul style={{ marginTop: 8, paddingLeft: 20, display: "grid", gap: 4 }}>
+            <li>Maak een paar foto&apos;s en zie binnen 1 minuut je richtprijs. Er hoeft niemand langs te komen.</li>
+            <li>Richtprijs van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
+            <li>De woning wordt bezemschoon opgeleverd. Je kiest zelf de datum.</li>
+          </ul>
+        </div>
+      </section>
+
+      <PrijsBlok />
+      <Stappen />
+
+      <section className="faq">
+        <h2>Wanneer schakel je een ontruimer in?</h2>
+        <p style={{ marginTop: 12 }}>
+          Er zijn een paar situaties waarin een woning leeg moet. Voor elke situatie hebben we een pagina met uitleg en prijzen:
+        </p>
+        <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 8 }}>
+          <li><a href="/ontruimen/na-overlijden" style={{ textDecoration: "underline", fontWeight: 600 }}>Na een overlijden.</a> Het stappenplan, wat je moet weten over de erfenis en wie de kosten betaalt.</li>
+          <li><a href="/ontruimen/senioren-verhuizing" style={{ textDecoration: "underline", fontWeight: 600 }}>Een seniorenverhuizing.</a> De woning leeghalen bij de overstap naar een zorginstelling of kleinere woning.</li>
+          <li><a href="/ontruimen/huurwoning-opleveren" style={{ textDecoration: "underline", fontWeight: 600 }}>Een huurwoning opleveren.</a> Leeg en bezemschoon terug naar de verhuurder.</li>
+          <li><a href="/ontruimen/snel-ontruimen" style={{ textDecoration: "underline", fontWeight: 600 }}>Snel ontruimen.</a> Als de woning snel leeg moet.</li>
+          <li><a href="/ontruimen/vervuilde-woning" style={{ textDecoration: "underline", fontWeight: 600 }}>Een volle of vervuilde woning.</a> Zonder oordeel.</li>
+        </ul>
+      </section>
+
+      <section className="faq">
+        <h2>Wat kost het?</h2>
+        <p style={{ marginTop: 12 }}>
+          De prijs hangt vooral af van de hoeveelheid spullen, gemeten in kubieke meters, en van hoe moeilijk de woning bereikbaar is. Alle prijzen op deze pagina zijn richtprijzen inclusief btw. Lees op de pagina <a href="/kosten-woningontruiming" style={{ textDecoration: "underline", fontWeight: 600 }}>wat een woningontruiming kost</a> waar de prijs van afhangt en wat erin zit.
         </p>
       </section>
     </>
