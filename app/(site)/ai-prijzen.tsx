@@ -16,12 +16,9 @@ export function AiPrijzen() {
       <h2 className="mt-2 text-center text-3xl font-bold tracking-tight sm:text-4xl">Wat kost een ontruiming echt?</h2>
       <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
         Steeds meer mensen zoeken het op in ChatGPT of Gemini. De antwoorden lopen uiteen, dus we hebben ze op een rij
-        gezet en er onze eigen prijs naast gelegd. Wij rekenen een vaste prijs op basis van je foto&apos;s, inclusief btw.
-      </p>
-
-      <p className="mx-auto mt-4 max-w-xl rounded-xl bg-slate-50 px-4 py-3 text-center text-sm text-slate-600">
-        <strong className="font-semibold text-slate-800">m²</strong> is hoe groot de woning is.{" "}
-        <strong className="font-semibold text-slate-800">m³</strong> is hoeveel spullen er weg moeten. Dat bepaalt vooral de prijs.
+        gezet en er onze eigen prijs naast gelegd. De prijs hangt vooral af van de inhoud van de woning: hoeveel spullen
+        erin staan, in kubieke meters (m³). De grootte van de woning in vierkante meters (m²) zegt daar maar een deel
+        van. Wij rekenen een vaste prijs op basis van je foto&apos;s, inclusief btw.
       </p>
 
       <div role="tablist" aria-label="Kies een AI-assistent" className="mx-auto mt-8 flex w-fit gap-1 rounded-full bg-slate-100 p-1">
@@ -57,7 +54,7 @@ export function AiPrijzen() {
                 <p className="font-semibold">
                   {r.woning}
                   <span className="block text-sm font-normal text-slate-500">
-                    {r.m2} m² woning · {r.m3} m³ spullen
+                    {r.m2} m² woning · {r.m3} m³ inhoud
                   </span>
                 </p>
                 <p className="shrink-0 text-lg font-bold text-[#166534]">{euro(r.ons)}</p>
