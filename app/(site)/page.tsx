@@ -1,6 +1,5 @@
 import { TextSlider } from "./text-slider";
 import { AiPrijzen } from "./ai-prijzen";
-import { ZorgMinder } from "./zorg-minder";
 
 // De widget draait op dit domein zelf (zie /widget). Zonder bedrijf-id blijft de knop een anker.
 const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
@@ -58,8 +57,6 @@ export default function Home() {
   </section>
 
   <AiPrijzen />
-
-  <ZorgMinder />
   <section className="faq" id="faq">
     <h2>Veelgestelde vragen</h2>
     <details>
@@ -89,7 +86,12 @@ export default function Home() {
     <div className="teamgrid">
       <figure className="lid">
         <div className="pasfoto" style={{ backgroundImage: 'url(/tom.png)' }}></div>
-        <blockquote>&ldquo;We zijn blij met de reacties. Het wordt zo snel geregeld, en dankzij AI kan alles veel sneller en goedkoper.&rdquo;</blockquote>
+        <blockquote>
+          Een woning leegmaken is al zwaar genoeg. Daarom maken we het zo makkelijk mogelijk: een paar foto&apos;s, binnen een minuut je prijs, zonder dat er iemand langs hoeft te komen.
+          <br />
+          <br />
+          Past de prijs? Dan regelen wij de rest. Daarna kun jij verder.
+        </blockquote>
         <figcaption>Tom</figcaption>
       </figure>
     </div>
