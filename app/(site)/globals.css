@@ -87,3 +87,7 @@ footer.voet{margin-top:72px;padding:52px 20px 22px;background:#14532d;border-top
 .voet-merk p{margin:0 0 8px;max-width:30em;color:#bbf7d0;line-height:1.5}
 .voet-onder{max-width:1180px;margin:36px auto 0;padding:18px 72px 4px 0;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:#bbf7d0}
 @media(min-width:900px){.voet-grid{grid-template-columns:1.5fr repeat(4,1fr)}.voet-merk{grid-column:auto}}
+
+/* Homepage-kop: zin in twee delen, compact */
+.hero h1 .h1-a{display:block;font-size:clamp(28px,4.4vw,42px);line-height:1.12;letter-spacing:-.02em}
+.hero h1 .h1-b{display:block;font-size:clamp(19px,2.4vw,26px);font-weight:700;color:#166534;margin-top:12px;letter-spacing:-.01em;line-height:1.2}
