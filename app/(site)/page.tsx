@@ -1,5 +1,6 @@
 import { TextSlider } from "./text-slider";
 import { AiPrijzen } from "./ai-prijzen";
+import { ZorgMinder } from "./zorg-minder";
 
 // De widget draait op dit domein zelf (zie /widget). Zonder bedrijf-id blijft de knop een anker.
 const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
@@ -57,6 +58,8 @@ export default function Home() {
   </section>
 
   <AiPrijzen />
+
+  <ZorgMinder />
   <section className="faq" id="faq">
     <h2>Veelgestelde vragen</h2>
     <details>
