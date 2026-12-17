@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITUATIES, situatieBySlug } from "../../situaties";
-import { HomeView } from "../../home-view";
+import { DienstPagina } from "../../dienst-pagina";
 
 export const dynamicParams = false;
 
@@ -19,5 +19,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function SituatiePagina({ params }: { params: Promise<{ slug: string }> }) {
   const s = situatieBySlug((await params).slug);
   if (!s) notFound();
-  return <HomeView dienst={{ h1: s.h1, h1Exact: s.h1Exact, crumb: { naam: s.kort, href: `/ontruimen/${s.slug}` }, faq: s.faq, situatie: s }} />;
+  return <DienstPagina s={s} />;
 }
