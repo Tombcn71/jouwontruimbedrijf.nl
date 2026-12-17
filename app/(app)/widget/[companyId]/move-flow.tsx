@@ -253,7 +253,7 @@ export function MoveFlow({
   showName?: boolean;
   /** Demo via persoonlijke link: gegevens van het benaderde verhuisbedrijf alvast ingevuld. */
   demoContact?: DemoContact;
-  /** Slug in de verkoop-CRM van ontruimAI; reist mee zodat "demo gedaan/boeken" bijgehouden wordt. */
+  /** Slug in de verkoop-CRM van Jouw Ontruimbedrijf; reist mee zodat "demo gedaan/boeken" bijgehouden wordt. */
   prospect?: string;
   /** Demo: "Plan een adviesgesprek" aan het eind. */
   calendlyUrl?: string | null;
@@ -2072,7 +2072,7 @@ export function MoveFlow({
           <p className="flex gap-2 text-xs text-slate-600">
             <Info className="mt-px size-4 shrink-0 text-slate-400" />
             <span>
-              Dit zijn voorbeeldtarieven van een gemiddelde verhuizer. In ontruimAI rekent alles met
+              Dit zijn voorbeeldtarieven van een gemiddelde verhuizer. In Jouw Ontruimbedrijf rekent alles met
               jouw eigen tarieven.
             </span>
           </p>
@@ -2137,7 +2137,7 @@ export function MoveFlow({
                 type="button"
                 onClick={() => {
                   setDemoBooked(true);
-                  // Persoonlijke demolink: 🔥 in de verkoop-CRM van ontruimAI.
+                  // Persoonlijke demolink: 🔥 in de verkoop-CRM van Jouw Ontruimbedrijf.
                   if (prospect) {
                     void fetch("/api/widget/demo-event", {
                       method: "POST",
@@ -2373,7 +2373,7 @@ export function MoveFlow({
             <CircleArrowLeft className="h-9 w-9" />
           </button>
           {/* White-label: in de pop-up en bij zelf scannen niets (de klant zit al op hun site);
-              via het linkje de naam van de verhuizer. Alleen de demo toont ontruimAI. */}
+              via het linkje de naam van de verhuizer. Alleen de demo toont Jouw Ontruimbedrijf. */}
           {demo ? (
             <Logo className="text-base" />
           ) : showName ? (

@@ -25,7 +25,7 @@ async function fetchHtml(url: string): Promise<string | null> {
     const res = await fetch(url, {
       redirect: "follow",
       signal: AbortSignal.timeout(4000),
-      headers: { "User-Agent": "Mozilla/5.0 (ontruimAI; +https://www.ontruimai.nl)" },
+      headers: { "User-Agent": "Mozilla/5.0 (Jouw Ontruimbedrijf; +https://www.jouwontruimbedrijf.nl)" },
     });
     if (!res.ok || !(res.headers.get("content-type") ?? "").includes("html")) return null;
     return (await res.text()).slice(0, 600_000);

@@ -108,7 +108,7 @@ function planningBlock(d: QuoteData): string {
 function demoInvite(meetingUrl: string, withTrial = false): string {
   return `<div style="background:#e8f0fe;border-radius:12px;padding:18px 20px;margin:24px 0 0;text-align:center">
     <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#0f172a">Benieuwd hoe dit werkt met jouw tarieven?</p>
-    <p style="margin:0 0 14px;font-size:14px;color:#334155">Dan laat ik zien hoe ontruimAI werkt met jouw manier van rekenen, en beantwoord ik je vragen.</p>
+    <p style="margin:0 0 14px;font-size:14px;color:#334155">Dan laat ik zien hoe Jouw Ontruimbedrijf werkt met jouw manier van rekenen, en beantwoord ik je vragen.</p>
     <a href="${esc(meetingUrl)}" style="display:inline-block;background:#1a73e8;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 26px;border-radius:999px">Plan een vrijblijvend adviesgesprek</a>
     <p style="margin:10px 0 0;font-size:13px;color:#475569">15 minuten, ook 's avonds mogelijk.</p>
     ${withTrial ? `<p style="margin:12px 0 0;font-size:13px"><a href="${esc(appUrl())}/kies-plan?plan=pro" style="color:#1a73e8">of probeer het zelf, 14 dagen gratis</a></p>` : ""}
@@ -360,7 +360,7 @@ export async function sendBookingNotification(input: {
     await mailer(apiKey).emails.send({
       from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
       to: c.email,
-      // Zonder plan geen klantgegevens: antwoorden gaan dan naar ontruimAI.
+      // Zonder plan geen klantgegevens: antwoorden gaan dan naar Jouw Ontruimbedrijf.
       replyTo: input.showDetails ? input.customerEmail : CONTACT_EMAIL,
       subject,
       html: baseLayout(
@@ -447,7 +447,7 @@ export async function sendMarketBookingEmails(input: {
   warning?: string | null;
   /** Foto's van de klant, voor de verhuizersmail. */
   photoUrls?: string[];
-  /** ontruimAI zelf: korte melding met de commissie. */
+  /** Jouw Ontruimbedrijf zelf: korte melding met de commissie. */
   admin?: { to: string[]; commissionCents: number; url: string };
 }): Promise<{ sent: boolean }> {
   const apiKey = process.env.RESEND_API_KEY;
@@ -588,7 +588,7 @@ export async function sendCommissionInvoiceEmail(input: {
       html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #2563eb">
         <h1 style="font-size:20px;margin:0 0 16px">Factuur ${esc(f.number)}</h1>
         <p style="font-size:14px">Beste ${esc(c.name)},</p>
-        <p style="font-size:14px">Hierbij de factuur voor de commissie op de verhuizing van ${esc(f.customerName)}${f.moveDate ? ` (${formatDate(f.moveDate)})` : ""}, geboekt via ontruimAI voor ${formatEuroCents(f.bookingTotalCents)}.</p>
+        <p style="font-size:14px">Hierbij de factuur voor de commissie op de verhuizing van ${esc(f.customerName)}${f.moveDate ? ` (${formatDate(f.moveDate)})` : ""}, geboekt via Jouw Ontruimbedrijf voor ${formatEuroCents(f.bookingTotalCents)}.</p>
         <p style="font-size:14px">Te betalen: <strong>${formatEuroCents(f.amountCents)}</strong>. Btw verlegd.</p>
         <p style="margin:20px 0"><a href="${esc(input.url)}" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Download factuur</a></p>
         <p style="font-size:12px;color:#64748b">Vragen? Antwoord gewoon op deze mail.</p>
@@ -680,7 +680,7 @@ export async function sendQuoteEmails(
     // Na elkaar, in de volgorde van het onderwerp (1/2 klant, 2/2 verhuizer).
     try {
       const first = await resend.emails.send({
-        from: sender("ontruimAI demo offerte", "demo-offerte") ?? fromHeader,
+        from: sender("Jouw Ontruimbedrijf demo offerte", "demo-offerte") ?? fromHeader,
         to: d.customer.email,
         replyTo: CONTACT_EMAIL,
         subject: "Zo krijgt je klant zijn offerte",
@@ -693,14 +693,14 @@ export async function sendQuoteEmails(
         ),
       });
       const second = await resend.emails.send({
-        from: sender("ontruimAI demo aanvraag", "demo-aanvraag") ?? `ontruimAI <${from}>`,
+        from: sender("Jouw Ontruimbedrijf demo aanvraag", "demo-aanvraag") ?? `Jouw Ontruimbedrijf <${from}>`,
         to: d.customer.email,
         replyTo: CONTACT_EMAIL,
         subject: `Zo krijg jij de aanvraag binnen: ${formatEuroCents(d.totalCents)}`,
         html: companyEmailHtml(
           d,
           demoBanner(
-            "Demo aanvraag · Dit krijg jij bij elke nieuwe aanvraag. De prijzen zijn voorbeeldtarieven: in ontruimAI stel je je eigen tarieven in, of upload je een oude factuur en staan ze meteen klaar.",
+            "Demo aanvraag · Dit krijg jij bij elke nieuwe aanvraag. De prijzen zijn voorbeeldtarieven: in Jouw Ontruimbedrijf stel je je eigen tarieven in, of upload je een oude factuur en staan ze meteen klaar.",
           ),
           opts.meetingUrl ? demoInvite(opts.meetingUrl, true) : "",
           "Demo aanvraag",
@@ -725,7 +725,7 @@ export async function sendQuoteEmails(
   if (!opts.customerOnly) {
     mails.push(
       resend.emails.send({
-        // Afzender ontruimAI: een mail "van" je eigen bedrijfsnaam aan jezelf lijkt
+        // Afzender Jouw Ontruimbedrijf: een mail "van" je eigen bedrijfsnaam aan jezelf lijkt
         // op vervalsing en belandt in de spam.
         from: sender(BRAND_NAME, "aanvragen") ?? `${BRAND_NAME} <${from}>`,
         to: d.company.email,

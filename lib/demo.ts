@@ -27,14 +27,14 @@ export const DEMO_COMPANY_PUBLIC = {
 /**
  * Voorbeeldgegevens van het demobedrijf, zodat de demo-mails er net zo compleet
  * uitzien als bij een echte verhuizer. Antwoorden op een demo-mail komen bij
- * ontruimAI binnen (info@).
+ * Jouw Ontruimbedrijf binnen (info@).
  */
 export const DEMO_COMPANY_DETAILS = {
-  email: "info@ontruimai.nl",
+  email: "info@jouwontruimbedrijf.nl",
   phone: "020 123 45 67",
-  website: "ontruimai.nl",
+  website: "jouwontruimbedrijf.nl",
   emailSignature:
-    "Met vriendelijke groet,\n\nSanne de Vries\nDemo Verhuisbedrijf\n020 123 45 67 · ontruimai.nl\n\nDit is een voorbeeld van ontruimAI: zo krijgen jouw klanten hun offerte.",
+    "Met vriendelijke groet,\n\nSanne de Vries\nDemo Verhuisbedrijf\n020 123 45 67 · jouwontruimbedrijf.nl\n\nDit is een voorbeeld van Jouw Ontruimbedrijf: zo krijgen jouw klanten hun offerte.",
 };
 
 /**

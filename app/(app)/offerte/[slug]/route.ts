@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getCompanyBySlug } from "@/lib/companies";
 
 /**
- * Kort deellinkje van een verhuizer (ontruimai.nl/offerte/jansen-verhuizingen):
+ * Kort deellinkje van een verhuizer (jouwontruimbedrijf.nl/offerte/jansen-verhuizingen):
  * door naar zijn offerte-widget als losse pagina. Onbekend → homepage.
  */
 export async function GET(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {

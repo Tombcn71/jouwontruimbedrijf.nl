@@ -117,7 +117,7 @@
       if (event.origin !== origin) return;
       var data = event.data || {};
       // Op de telefoon vult de widget het hele scherm en scrolt hij zelf.
-      if (false && data.type === "ontruimai:height" && typeof data.height === "number") {
+      if (false && data.type === "jo:height" && typeof data.height === "number") {
         iframe.style.height = Math.ceil(data.height) + "px";
       }
       // Nieuwe stap in de widget: pop-up terug naar boven.
@@ -245,7 +245,7 @@
     if (event.origin !== origin) return;
     var data = event.data || {};
     if (
-      data.type === "ontruimai:height" &&
+      data.type === "jo:height" &&
       data.id === companyId &&
       typeof data.height === "number"
     ) {

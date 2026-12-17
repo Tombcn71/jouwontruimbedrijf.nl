@@ -85,7 +85,7 @@ export const companies = pgTable("companies", {
   // Laatst in Clerk gezette gebruikerslimiet; wijkt die af van het plan, dan
   // werkt de app 'm bij (zie lib/current-company#requireCompany).
   clerkSeatLimit: integer("clerk_seat_limit"),
-  // Korte naam voor het deellinkje: ontruimai.nl/offerte/<slug>. Wordt bij het eerste
+  // Korte naam voor het deellinkje: jouwontruimbedrijf.nl/offerte/<slug>. Wordt bij het eerste
   // bezoek aan Widget-link aangemaakt uit de bedrijfsnaam (zie ensureCompanySlug).
   slug: text("slug").unique(),
   stripeCustomerId: text("stripe_customer_id").unique(),
@@ -119,7 +119,7 @@ export const companies = pgTable("companies", {
   iban: text("iban"),
   // Laatst gebruikte factuurvolgnummer (doorlopend per bedrijf).
   invoiceSeq: integer("invoice_seq").notNull().default(0),
-  // Staat in de prijsvergelijking van de marketplace. Pas aan na goedkeuring door ontruimAI (Admin → Verhuizers).
+  // Staat in de prijsvergelijking van de marketplace. Pas aan na goedkeuring door Jouw Ontruimbedrijf (Admin → Verhuizers).
   markt: boolean("markt").notNull().default(false),
 
   // Welke dienst(en) dit bedrijf aanbiedt: "verhuizen" | "ontruimen" | "beide".
@@ -275,7 +275,7 @@ export const leads = pgTable(
     executorIdx: integer("executor_idx"),
     invoiceNumber: text("invoice_number"),
     invoicedAt: timestamp("invoiced_at", { withTimezone: true }),
-    // Commissiefactuur van ontruimAI aan de verhuizer, op de verhuisdag (marketplace).
+    // Commissiefactuur van Jouw Ontruimbedrijf aan de verhuizer, op de verhuisdag (marketplace).
     commissionInvoiceNumber: text("commission_invoice_number"),
     commissionInvoicedAt: timestamp("commission_invoiced_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -283,7 +283,7 @@ export const leads = pgTable(
   (t) => [index("leads_company_id_created_at_idx").on(t.companyId, t.createdAt.desc())],
 );
 
-/** Doorlopend nummer voor de commissiefacturen van ontruimAI (MAI-2026-0001). */
+/** Doorlopend nummer voor de commissiefacturen van Jouw Ontruimbedrijf (MAI-2026-0001). */
 export const commissionInvoiceSeq = pgSequence("commission_invoice_seq");
 
 // --- Gedeelde JSON-types ---
@@ -372,7 +372,7 @@ export const demoLeads = pgTable("demo_leads", {
 export type DemoLead = typeof demoLeads.$inferSelect;
 
 /**
- * Verkoop-CRM van ontruimAI zelf (/admin): verhuisbedrijven die ontruimAI klant wil
+ * Verkoop-CRM van Jouw Ontruimbedrijf zelf (/admin): verhuisbedrijven die Jouw Ontruimbedrijf klant wil
  * maken. Elk krijgt een eigen demolink (/demo/<slug>); openen, afronden en
  * "boeken" in de demo worden automatisch bijgehouden.
  */
@@ -427,7 +427,7 @@ export type Prospect = typeof prospects.$inferSelect;
 export type NewProspect = typeof prospects.$inferInsert;
 
 /**
- * Kleine sleutel/waarde-opslag voor ontruimAI-beheer, bijv. waar het ophalen van
+ * Kleine sleutel/waarde-opslag voor Jouw Ontruimbedrijf-beheer, bijv. waar het ophalen van
  * nieuwe verhuisbedrijven via Google Places is gebleven ("places_cursor").
  */
 export const adminState = pgTable("admin_state", {
@@ -438,7 +438,7 @@ export const adminState = pgTable("admin_state", {
 
 /**
  * Probeerpagina voor verhuizers (/probeer/<naam>): geen inlog, alles wordt aan de link bewaard.
- * Na "Zet me op ontruimAI" wordt het bedrijf aangemaakt en neemt het deze gegevens over.
+ * Na "Zet me op Jouw Ontruimbedrijf" wordt het bedrijf aangemaakt en neemt het deze gegevens over.
  */
 export const onboardings = pgTable("onboardings", {
   slug: text("slug").primaryKey(),

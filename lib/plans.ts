@@ -73,7 +73,7 @@ export const PLAN_ORDER: PlanId[] = ["basic", "pro"];
 /** Contact voor maatwerk (meer gebruikers of meer scans dan Pro). */
 export const CONTACT_EMAIL = "info@jouwontruimbedrijf.nl";
 export const MORE_SEATS_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-  "ontruimAI op maat",
+  "Jouw Ontruimbedrijf op maat",
 )}`;
 
 /** De kanalen die in elk plan zitten. Nu alleen de widget; de rest komt later. */

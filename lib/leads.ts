@@ -9,7 +9,7 @@ export const LEAD_SOURCE_LABEL: Record<LeadSource, string> = {
   onsite: "Widget",
   onlink: "Link",
   onspot: "Zelf gescand",
-  markt: "ontruimAI",
+  markt: "Jouw Ontruimbedrijf",
 };
 
 export function normalizeLeadSource(value: unknown): LeadSource {

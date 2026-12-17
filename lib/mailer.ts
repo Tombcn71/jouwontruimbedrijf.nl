@@ -31,10 +31,10 @@ export function htmlToText(html: string): string {
 
 /**
  * Afzender met een eigen adres per naam. Eén adres met wisselende namen ("Jansen
- * Verhuizingen" en vlak daarna "ontruimAI") lijkt op vervalsing en gaat de spam in.
+ * Verhuizingen" en vlak daarna "Jouw Ontruimbedrijf") lijkt op vervalsing en gaat de spam in.
  * - offerte@… (QUOTE_FROM_EMAIL): mails aan klanten, op naam van de verhuizer
- * - aanvragen@…: mails van ontruimAI aan verhuizers en meldingen aan ontruimAI
- * - tom@…: persoonlijke mails uit de verkoop-CRM ("Tom van ontruimAI")
+ * - aanvragen@…: mails van Jouw Ontruimbedrijf aan verhuizers en meldingen aan Jouw Ontruimbedrijf
+ * - tom@…: persoonlijke mails uit de verkoop-CRM ("Tom van Jouw Ontruimbedrijf")
  * - demo-offerte@ / demo-aanvraag@: de twee demo-mails, zodat de bezoeker in zijn
  *   inbox meteen ziet welke de klant krijgt en welke hijzelf
  */

@@ -16,7 +16,7 @@ export function AiPrijzen() {
       <h2 className="mt-2 text-center text-3xl font-bold tracking-tight sm:text-4xl">Wat kost een ontruiming echt?</h2>
       <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
         Steeds meer mensen vragen het aan ChatGPT of Gemini. Dit zeggen zij, met onze prijs ernaast. De inhoud van de
-        woning (m³) bepaalt de prijs meer dan de grootte (m²).
+        woning (m<sup className="text-[0.9em] font-semibold">3</sup>) bepaalt de prijs meer dan de grootte (m<sup className="text-[0.9em] font-semibold">2</sup>).
       </p>
 
       <div role="tablist" aria-label="Kies een AI-assistent" className="mx-auto mt-8 flex w-fit gap-1 rounded-full bg-slate-100 p-1">
@@ -52,7 +52,7 @@ export function AiPrijzen() {
                 <p className="font-semibold">
                   {r.woning}
                   <span className="block text-sm font-normal text-slate-500">
-                    {r.m2} m² woning · {r.m3} m³ inhoud
+                    {r.m2} m<sup className="text-[0.9em] font-semibold">2</sup> woning · {r.m3} m<sup className="text-[0.9em] font-semibold">3</sup> inhoud
                   </span>
                 </p>
                 <p className="shrink-0 text-lg font-bold text-[#166534]">{euro(r.ons)}</p>

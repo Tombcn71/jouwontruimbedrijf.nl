@@ -274,7 +274,7 @@ export async function POST(request: Request) {
     vatCents,
     totalCents,
   });
-  // Bij 80% en 100% van de scans: mail aan de verhuizer (en ontruimAI). Niet fataal.
+  // Bij 80% en 100% van de scans: mail aan de verhuizer (en Jouw Ontruimbedrijf). Niet fataal.
   await notifyScanUsage(company).catch(() => {});
 
   // Proef verlopen zonder betaling: de klant krijgt z'n offerte, het bedrijf

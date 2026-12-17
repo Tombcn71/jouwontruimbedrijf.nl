@@ -15,7 +15,7 @@ function websiteUrl(website: string | null): string | null {
 
 /**
  * Titel en preview in de huisstijl van de verhuizer: zo ziet de klant in
- * WhatsApp/sms "Offerte aanvragen bij …" in plaats van ontruimAI (Onlink).
+ * WhatsApp/sms "Offerte aanvragen bij …" in plaats van Jouw Ontruimbedrijf (Onlink).
  */
 export async function generateMetadata({
   params,

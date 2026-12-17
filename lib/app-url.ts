@@ -4,7 +4,7 @@
  *
  * Volgorde:
  * 1. NEXT_PUBLIC_APP_URL — zet deze op Vercel op je eigen domein (bijv.
- *    https://app.ontruimai.nl). Wordt bij de build vastgezet.
+ *    https://app.jouwontruimbedrijf.nl). Wordt bij de build vastgezet.
  * 2. VERCEL_PROJECT_PRODUCTION_URL — stabiele productie-URL van het project,
  *    automatisch door Vercel gezet. Vangnet als stap 1 ontbreekt.
  * 3. localhost — alleen lokaal.

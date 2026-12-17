@@ -1,6 +1,6 @@
 /**
  * Google Places API (New): verhuisbedrijven zoeken per plaats, voor de
- * verkoop-CRM van ontruimAI. Sleutel: GOOGLE_PLACES_API_KEY.
+ * verkoop-CRM van Jouw Ontruimbedrijf. Sleutel: GOOGLE_PLACES_API_KEY.
  */
 
 export type PlaceResult = {

@@ -136,7 +136,7 @@ export async function getCompanyBySlug(slug: string): Promise<Company | null> {
 }
 
 /**
- * Korte naam voor het deellinkje (ontruimai.nl/offerte/<slug>), eenmalig gemaakt uit de
+ * Korte naam voor het deellinkje (jouwontruimbedrijf.nl/offerte/<slug>), eenmalig gemaakt uit de
  * bedrijfsnaam; bezet → "-2", "-3". Blijft daarna vast, ook als de naam verandert,
  * zodat verstuurde linkjes blijven werken.
  */

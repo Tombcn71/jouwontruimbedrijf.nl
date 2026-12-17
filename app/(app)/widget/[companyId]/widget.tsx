@@ -44,7 +44,7 @@ export function Widget({
     const el = rootRef.current;
     if (!el) return;
     const post = () => {
-      window.parent?.postMessage({ type: "ontruimai:height", id: company.id, height: el.scrollHeight }, "*");
+      window.parent?.postMessage({ type: "jo:height", id: company.id, height: el.scrollHeight }, "*");
     };
     post();
     const ro = new ResizeObserver(post);

@@ -65,7 +65,7 @@ export default async function LeadDetailPage({
   const yesNo = (b: boolean | undefined) => (b === undefined ? "—" : b ? "Ja" : "Nee");
 
 
-  // Boeking via ontruimAI: de klant heeft al geboekt, dus geen verkoopstatussen.
+  // Boeking via Jouw Ontruimbedrijf: de klant heeft al geboekt, dus geen verkoopstatussen.
   const markt = lead.source === "markt";
 
   const rows: Array<[string, string]> = [

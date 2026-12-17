@@ -28,7 +28,7 @@ const warnAt = (limit: number) => Math.ceil(limit * 0.8);
 
 /**
  * Na het opslaan van een gescande lead: mail aan de verhuizer bij 80% en bij
- * 100% van zijn scans, en bij 100% ook een seintje aan ontruimAI. Precies op de
+ * 100% van zijn scans, en bij 100% ook een seintje aan Jouw Ontruimbedrijf. Precies op de
  * drempel, dus één mail per drempel per maand.
  */
 export async function notifyScanUsage(company: Company): Promise<void> {
@@ -50,7 +50,7 @@ export async function notifyScanUsage(company: Company): Promise<void> {
     : `Mail ons op ${CONTACT_EMAIL} voor een pakket op maat.`;
 
   await client.emails.send({
-    from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+    from: sender("Jouw Ontruimbedrijf", "aanvragen") ?? `Jouw Ontruimbedrijf <${from}>`,
     to: company.email,
     replyTo: CONTACT_EMAIL,
     subject: full
@@ -65,13 +65,13 @@ export async function notifyScanUsage(company: Company): Promise<void> {
       }
       <p>${more}</p>
       <p style="margin:24px 0"><a href="${esc(link)}" style="display:inline-block;background:#1a73e8;color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:999px">${upgrade ? `Upgrade naar ${esc(upgrade.label)}` : "Bekijk je abonnement"}</a></p>
-      <p>Groet,<br>ontruimAI</p>
+      <p>Groet,<br>Jouw Ontruimbedrijf</p>
     </div>`,
   });
 
   if (!full) return;
   await client.emails.send({
-    from: sender("ontruimAI", "aanvragen") ?? `ontruimAI <${from}>`,
+    from: sender("Jouw Ontruimbedrijf", "aanvragen") ?? `Jouw Ontruimbedrijf <${from}>`,
     to: CONTACT_EMAIL,
     replyTo: company.email,
     subject: `${company.name}: scans op (${plan.scans}, ${plan.label})`,

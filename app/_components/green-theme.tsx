@@ -21,4 +21,4 @@ export function GreenTheme() {
 }
 
 /** Achtergrond van de inlog-/registratiepagina's: lichtgroen naar wit, zoals de homepage. */
-export const AUTH_BG = "bg-linear-to-b from-[#eff6ff] to-background";
+export const AUTH_BG = "bg-linear-to-b from-[#f0fdf4] to-background";
