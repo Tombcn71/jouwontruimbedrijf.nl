@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import {
   Building2,
   Calculator,
-  Globe,
   Inbox,
   LayoutDashboard,
   type LucideIcon,
@@ -39,7 +38,6 @@ const GROUPS: { label: string; items: Item[] }[] = [
   {
     label: "Instellen",
     items: [
-      { href: "/dashboard/embed", label: "Widget", icon: Globe },
       { href: "/dashboard/tarieven", label: "Tarieven", icon: Calculator, adminOnly: true },
       { href: "/dashboard/instellingen", label: "Bedrijf", icon: Building2, adminOnly: true },
     ],

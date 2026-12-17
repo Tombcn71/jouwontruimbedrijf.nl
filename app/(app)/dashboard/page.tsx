@@ -59,7 +59,7 @@ export default async function DashboardOverviewPage() {
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
             <span>
               <span className="block font-semibold">Aan de slag</span>
-              <span className="block text-sm text-slate-700">{1 + (gaps.length === 0 ? 1 : 0)} van 3 klaar</span>
+              <span className="block text-sm text-slate-700">{1 + (gaps.length === 0 ? 1 : 0)} van 2 klaar</span>
             </span>
             <ChevronDown className="size-5 shrink-0 transition group-open:rotate-180" aria-hidden />
           </summary>
@@ -68,13 +68,6 @@ export default async function DashboardOverviewPage() {
               <Link href="/dashboard/tarieven" className="flex items-center gap-3 px-4 py-3 text-sm">
                 <Check className="size-5 shrink-0 text-[#2563eb]" aria-hidden />
                 <span className="flex-1 text-slate-600 line-through">Je prijzen staan klaar</span>
-                <ArrowRight className="size-4 text-slate-500" aria-hidden />
-              </Link>
-            </li>
-            <li>
-              <Link href="/dashboard/embed" className="flex items-center gap-3 px-4 py-3 text-sm font-medium">
-                <Circle className="size-5 shrink-0 text-slate-400" aria-hidden />
-                <span className="flex-1">Zet de knop op je website</span>
                 <ArrowRight className="size-4 text-slate-500" aria-hidden />
               </Link>
             </li>
