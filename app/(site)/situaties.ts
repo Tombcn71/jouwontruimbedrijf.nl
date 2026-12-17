@@ -113,46 +113,6 @@ const BASIS: Situatie[] = [
     ],
   },
   {
-    slug: "senioren-verhuizing",
-    kort: "Senioren: woning leeghalen",
-    title: "Seniorenverhuizing: woning ontruimen bij de overstap naar zorg of kleiner wonen",
-    description:
-      "Naar een kleinere woning of een zorginstelling? We halen de woning leeg wanneer het jou uitkomt, met een duidelijke prijs vooraf. Bekijk de prijzen.",
-    sub: ["Verhuis je naar een kleinere woning of een zorginstelling?", "Wij halen de woning leeg, op een moment dat jou uitkomt."],
-    h1: "Woning ontruimen bij een seniorenverhuizing",
-    intro:
-      "Verhuis je naar een kleinere woning, een seniorenflat of een zorginstelling? Dan blijft er vaak meer achter dan je mee kunt nemen. Wij halen het leeg, zodat jij je op de verhuizing kunt richten.",
-    secties: [
-      {
-        h2: "Wat blijft er over?",
-        p: "Een kleinere woning of een zorgkamer heeft minder ruimte. Kies eerst wat er mee gaat, en de rest halen wij weg. Dat scheelt je een hoop gesjouw en gedoe.",
-      },
-      {
-        h2: "Rustig en op jouw tempo",
-        p: "We plannen de ontruiming samen met jou, bijvoorbeeld pas nadat je zelf bent verhuisd. Zo hoef je niets te haasten.",
-      },
-      {
-        h2: "Wat kost het?",
-        p: "De prijzen hieronder zijn voor een gemiddelde woning. Met een paar foto's zie je binnen 1 minuut je eigen prijs. Familie of een kennis kan die foto's ook voor je maken.",
-      },
-    ],
-    woningen: [0, 2, 3, 4],
-    faq: [
-      {
-        q: "Kan de ontruiming na mijn verhuizing plaatsvinden?",
-        a: "Ja. We spreken een datum af die jou uitkomt, bijvoorbeeld als je al in je nieuwe woning zit.",
-      },
-      {
-        q: "Wat kost het leeghalen van een seniorenflat?",
-        a: "Zie de tabel op deze pagina voor de prijs. Met foto's van jouw woning zie je de prijs die erbij hoort.",
-      },
-      {
-        q: "Kunnen mijn kinderen dit voor mij regelen?",
-        a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen. Dat hoeft niet de bewoner zelf te zijn.",
-      },
-    ],
-  },
-  {
     slug: "huurwoning-opleveren",
     kort: "Huurwoning opleveren",
     title: "Huurwoning leeg opleveren: ontruimen zonder gedoe",

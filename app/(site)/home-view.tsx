@@ -259,7 +259,6 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
         </p>
         <ul style={{ marginTop: 12, paddingLeft: 20, display: "grid", gap: 8 }}>
           <li><a href="/ontruimen/na-overlijden" style={{ textDecoration: "underline", fontWeight: 600 }}>Na een overlijden.</a> Het stappenplan, wat je moet weten over de erfenis en wie de kosten betaalt.</li>
-          <li><a href="/ontruimen/senioren-verhuizing" style={{ textDecoration: "underline", fontWeight: 600 }}>Een seniorenverhuizing.</a> De woning leeghalen bij de overstap naar een zorginstelling of kleinere woning.</li>
           <li><a href="/ontruimen/huurwoning-opleveren" style={{ textDecoration: "underline", fontWeight: 600 }}>Een huurwoning opleveren.</a> Leeg en bezemschoon terug naar de verhuurder.</li>
           <li><a href="/ontruimen/snel-ontruimen" style={{ textDecoration: "underline", fontWeight: 600 }}>Snel ontruimen.</a> Als de woning snel leeg moet.</li>
           <li><a href="/ontruimen/vervuilde-woning" style={{ textDecoration: "underline", fontWeight: 600 }}>Een volle of vervuilde woning.</a> Zonder oordeel.</li>
