@@ -193,7 +193,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
       </section>
       <PrijsBlok naam={wijk.naam} />
       <Stappen naam={wijk.naam} />
-      <WijkKnoppen stad={stad} huidig={wijk.slug} titel={`Andere wijken in ${stad.naam}`} />
+      <WijkKnoppen stad={stad} huidig={wijk.slug} />
       <section className="faq">
         <p>Terug naar <a href={`/woningontruiming/${stad.slug}`}>woningontruiming in heel {stad.naam}</a>.</p>
       </section>
@@ -224,7 +224,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
         </div>
       ))}
       <Stappen naam={stad.naam} />
-      <WijkKnoppen stad={stad} titel={`Woningontruiming in alle wijken van ${stad.naam}`} uitleg />
+      <WijkKnoppen stad={stad} uitleg />
       <section className="faq">
         <p>
           Wij werken onder andere in {stad.wijken.slice(0, -1).join(", ")} en {stad.wijken[stad.wijken.length - 1]}. Meer over de prijzen lees je op de pagina <a href="/kosten-woningontruiming">kosten woningontruiming</a>.

@@ -89,13 +89,25 @@ export function OokActiefBlok({ huidig }: { huidig?: string }) {
 export { provincieSlug };
 
 /** Wijken van een stad als klikbare knoppen naar de wijkpagina's. */
-export function WijkKnoppen({ stad, huidig, titel, uitleg }: { stad: Stad; huidig?: string; titel: string; uitleg?: boolean }) {
+/** Steden waar het CBS ook dorpen of voormalige gemeenten als "wijk" telt. Daar spreken we van "wijken en dorpen". */
+const MET_DORPEN = new Set(["alphen-aan-den-rijn", "haarlemmermeer", "zaanstad", "woerden", "vijfheerenlanden", "alkmaar", "purmerend", "soest", "zeist", "hoorn", "den-helder"]);
+
+export function plaatsTerm(stadSlug: string) {
+  return MET_DORPEN.has(stadSlug)
+    ? { meervoud: "wijken en dorpen", enkel: "wijk of dorp", jouw: "jouw wijk of dorp" }
+    : { meervoud: "wijken", enkel: "wijk", jouw: "jouw wijk" };
+}
+
+/** Wijken (en dorpen) van een stad als klikbare knoppen naar de eigen pagina's. */
+export function WijkKnoppen({ stad, huidig, uitleg }: { stad: Stad; huidig?: string; uitleg?: boolean }) {
   const lijst = (WIJKEN[stad.slug] ?? []).filter((w) => w.slug !== huidig);
   if (!lijst.length) return null;
+  const t = plaatsTerm(stad.slug);
+  const titel = uitleg ? `Woningontruiming in alle ${t.meervoud} van ${stad.naam}` : `Andere ${t.meervoud} in ${stad.naam}`;
   return (
     <section className="faq" aria-labelledby={`wijken-${stad.slug}`}>
       <h2 id={`wijken-${stad.slug}`}>{titel}</h2>
-      {uitleg && <p style={{ marginTop: 12 }}>We halen woningen leeg in heel {stad.naam}, dus ook in jouw wijk. Kies je wijk:</p>}
+      {uitleg && <p style={{ marginTop: 12 }}>We halen woningen leeg in heel {stad.naam}, dus ook in {t.jouw}. Kies je {t.enkel}:</p>}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 10, marginTop: 16 }}>
         {lijst.map((w) => (
           <a
@@ -107,7 +119,7 @@ export function WijkKnoppen({ stad, huidig, titel, uitleg }: { stad: Stad; huidi
           </a>
         ))}
       </div>
-      {uitleg && <p style={{ marginTop: 14 }}>Staat jouw wijk er niet bij? Vul je adres in bij de aanvraag, dan zie je meteen of het kan.</p>}
+      {uitleg && <p style={{ marginTop: 14 }}>Staat {t.jouw} er niet bij? Vul je adres in bij de aanvraag, dan zie je meteen of het kan.</p>}
     </section>
   );
 }
