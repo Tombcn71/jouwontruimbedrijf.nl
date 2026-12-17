@@ -15,10 +15,8 @@ export function AiPrijzen() {
       <p className="text-center text-xs font-semibold tracking-[0.2em] text-[#166534] uppercase">Eerlijke prijzen</p>
       <h2 className="mt-2 text-center text-3xl font-bold tracking-tight sm:text-4xl">Wat kost een ontruiming echt?</h2>
       <p className="mx-auto mt-3 max-w-xl text-center text-slate-600">
-        Steeds meer mensen zoeken het op in ChatGPT of Gemini. De antwoorden lopen uiteen, dus we hebben ze op een rij
-        gezet en er onze eigen prijs naast gelegd. De prijs hangt vooral af van de inhoud van de woning: hoeveel spullen
-        erin staan, in kubieke meters (m³). De grootte van de woning in vierkante meters (m²) zegt daar maar een deel
-        van. Wij rekenen een vaste prijs op basis van je foto&apos;s, inclusief btw.
+        Steeds meer mensen vragen het aan ChatGPT of Gemini. Dit zeggen zij, met onze prijs ernaast. De inhoud van de
+        woning (m³) bepaalt de prijs meer dan de grootte (m²).
       </p>
 
       <div role="tablist" aria-label="Kies een AI-assistent" className="mx-auto mt-8 flex w-fit gap-1 rounded-full bg-slate-100 p-1">
