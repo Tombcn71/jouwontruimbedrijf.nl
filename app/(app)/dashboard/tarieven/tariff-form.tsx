@@ -54,7 +54,7 @@ export function PriceLevel({
           value={pct}
           aria-label="Onder of boven de gemiddelde prijs, in procenten"
           onChange={(e) => setPct(Number(e.target.value))}
-          className="schuif"
+          className="block h-3 w-full cursor-pointer appearance-none rounded-full bg-[#166534] outline-none [&::-moz-range-thumb]:size-7 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-[#166534] [&::-webkit-slider-thumb]:size-7 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#166534] [&::-webkit-slider-thumb]:shadow-md hover:[&::-webkit-slider-thumb]:bg-[#14532d]"
         />
         <div className="flex justify-between text-sm text-muted-foreground">
           <span>50% eronder</span>
