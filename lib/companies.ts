@@ -158,7 +158,7 @@ export async function ensureCompanySlug(company: Company): Promise<string> {
 
 
 /**
- * Het ene bedrijf van deze installatie (Profidemus BV). De eerste rij in de database;
+ * Het ene bedrijf van deze installatie. De eerste rij in de database;
  * `getSoleCompany` geeft null zolang het seed-script nog niet is gedraaid.
  */
 export async function getSoleCompany(): Promise<Company | null> {
