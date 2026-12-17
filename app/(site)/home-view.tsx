@@ -15,6 +15,7 @@ import { KOSTEN as KOSTEN_RIJEN } from "./kosten-data";
 import { TEKSTEN } from "./steden-teksten";
 import { PrijsBlok } from "./prijs-blok";
 import { Stappen } from "./stappen";
+import { TariefTabel } from "./tarief-tabel";
 import { stadLd } from "./stad-ld";
 
 // De widget draait op dit domein zelf (zie /widget). Zonder bedrijf-id blijft de knop een anker.
@@ -165,7 +166,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
                   </ul>
                 ))}
               </section>
-              {sec.h2 === "Wat kost het?" && <PrijsBlok />}
+              {sec.h2 === "Wat kost het?" && (dienst.situatie?.tarief ? <TariefTabel tarief={dienst.situatie.tarief} /> : <PrijsBlok />)}
             </div>
           ))}
           {dienst.situatie.bronnen && (

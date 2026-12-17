@@ -17,18 +17,37 @@ if (process.env.NODE_ENV !== "production") {
 
 const kaart: React.CSSProperties = { display: "block", border: "1px solid #e2e8f0", borderRadius: 14, padding: "14px 18px", textDecoration: "none", color: "inherit", background: "#fff" };
 
+export const EXTRA_DIENSTEN = SITUATIES.filter((s) => s.groep === "extra").map((s) => ({
+  href: `/ontruimen/${s.slug}`,
+  titel: s.kort,
+  sub: s.kaartSub ?? "",
+}));
+
+function Kaarten({ lijst }: { lijst: { href: string; titel: string; sub: string }[] }) {
+  return (
+    <div style={{ display: "grid", gap: 12, marginTop: 16, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
+      {lijst.map((d) => (
+        <a key={d.href} href={d.href} style={kaart}>
+          <strong style={{ display: "block" }}>{d.titel}</strong>
+          <span style={{ fontSize: 14, color: "#64748b" }}>{d.sub}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function DienstenBlok({ plaats }: { plaats?: string }) {
   return (
     <section className="faq" aria-labelledby="diensten-kop">
       <h2 id="diensten-kop">Onze ontruimingsdiensten{plaats ? ` in ${plaats}` : ""}</h2>
-      <div style={{ display: "grid", gap: 12, marginTop: 16, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
-        {DIENSTEN.map((d) => (
-          <a key={d.href} href={d.href} style={kaart}>
-            <strong style={{ display: "block" }}>{d.titel}</strong>
-            <span style={{ fontSize: 14, color: "#64748b" }}>{d.sub}</span>
-          </a>
-        ))}
-      </div>
+      <Kaarten lijst={DIENSTEN} />
+      {EXTRA_DIENSTEN.length > 0 && (
+        <>
+          <h3 style={{ marginTop: 28, fontSize: 18, fontWeight: 700 }}>Extra werkzaamheden</h3>
+          <p style={{ marginTop: 6, fontSize: 14, color: "#64748b" }}>Kies ze erbij bij je prijsindicatie.</p>
+          <Kaarten lijst={EXTRA_DIENSTEN} />
+        </>
+      )}
     </section>
   );
 }

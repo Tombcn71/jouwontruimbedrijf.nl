@@ -1,3 +1,4 @@
+import { EXTRAS } from "./extras";
 export type Situatie = {
   slug: string;
   kort: string;
@@ -10,13 +11,19 @@ export type Situatie = {
   sub: [string, string];
   intro: string;
   secties: { h2: string; p?: string; lijst?: string[]; genummerd?: boolean }[];
+  /** Extra werkzaamheden staan apart bij de diensten. */
+  groep?: "extra";
+  /** Korte regel voor in het dienstenblok. */
+  kaartSub?: string;
+  /** Prijstabel voor een extra werkzaamheid, in plaats van de prijs per woningtype. */
+  tarief?: { titel: string; rijen: { label: string; prijs: string }[]; noot?: string };
   /** Bronnen die onder de pagina worden getoond. */
   bronnen?: { naam: string; url: string }[];
   woningen: number[]; // indexen in KOSTEN
   faq: { q: string; a: string }[];
 };
 
-export const SITUATIES: Situatie[] = [
+const BASIS: Situatie[] = [
   {
     slug: "na-overlijden",
     kort: "Ontruimen na overlijden",
@@ -266,5 +273,7 @@ export const SITUATIES: Situatie[] = [
     ],
   },
 ];
+
+export const SITUATIES: Situatie[] = [...BASIS, ...EXTRAS];
 
 export const situatieBySlug = (slug: string) => SITUATIES.find((s) => s.slug === slug);

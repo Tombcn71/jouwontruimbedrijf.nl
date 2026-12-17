@@ -1,5 +1,5 @@
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
-import { DIENSTEN } from "./blokken";
+import { DIENSTEN, EXTRA_DIENSTEN } from "./blokken";
 import { PROVINCIES, STEDEN, provincieSlug } from "./steden";
 import { WerkgebiedMenu } from "./werkgebied-menu";
 
@@ -37,6 +37,10 @@ export function SiteFooter() {
         <nav aria-label="Diensten">
           <h3>Diensten</h3>
           {DIENSTEN.map((d) => (
+            <a key={d.href} href={d.href}>{d.titel}</a>
+          ))}
+          <h3 style={{ marginTop: 18 }}>Extra werkzaamheden</h3>
+          {EXTRA_DIENSTEN.map((d) => (
             <a key={d.href} href={d.href}>{d.titel}</a>
           ))}
         </nav>
