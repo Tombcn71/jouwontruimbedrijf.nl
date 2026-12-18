@@ -26,8 +26,10 @@ export function TextSlider({ slides }: { slides: { top: string; accent: string }
             aria-label={`Zin ${n + 1}`}
             aria-current={n === i}
             onClick={() => setI(n)}
-            className={`h-2 rounded-full transition-all ${n === i ? "w-6 bg-[#166534]" : "w-2 bg-slate-300"}`}
-          />
+            className="flex h-6 items-center justify-center px-1"
+          >
+            <span className={`block h-2 rounded-full transition-all ${n === i ? "w-6 bg-[#166534]" : "w-2 bg-slate-300"}`} />
+          </button>
         ))}
       </div>
     </div>
