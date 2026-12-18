@@ -8,6 +8,7 @@ import { isDemoCompany } from "@/lib/demo";
 import { bookingUrl, createLead } from "@/lib/leads";
 import { calculatePrice, clearanceTariffs, floorTypeRate, isRushDate } from "@/lib/pricing";
 import { sendQuoteEmails } from "@/lib/email";
+import { sendWhatsAppTemplate } from "@/lib/whatsapp";
 import { approachKm } from "@/lib/route";
 import {
   CORS,
@@ -31,6 +32,8 @@ const payloadSchema = z.object({
   companyId: z.uuid(),
   // Alleen een label voor de verhuizer (niet geverifieerd): widget, link of zelf gescand.
   source: z.enum(["onsite", "onlink", "onspot"]).default("onsite"),
+  // De klant kiest zelf of hij zijn offerte ook via WhatsApp wil krijgen.
+  whatsappOptIn: z.boolean().default(false),
   customer: z.object({
     name: z.string().trim().min(1).max(120),
     email: z.email(),
@@ -285,5 +288,13 @@ export async function POST(request: Request) {
     { customerOnly: !hasAccess(company) },
   );
 
-  return json({ ...responseBody, emailSent: emailResult.sent, acceptUrl });
+  // WhatsApp: alleen als de klant daar zelf voor koos. Een fout hier mag de offerte nooit blokkeren.
+  let whatsappSent = false;
+  if (parsed.whatsappOptIn && !demo) {
+    const wa = await sendWhatsAppTemplate({ to: parsed.customer.phone, params: [parsed.customer.name.split(/\s+/)[0]] });
+    whatsappSent = wa.ok;
+    if (!wa.ok) console.warn("[whatsapp] niet verstuurd:", wa.reden);
+  }
+
+  return json({ ...responseBody, emailSent: emailResult.sent, whatsappSent, acceptUrl });
 }

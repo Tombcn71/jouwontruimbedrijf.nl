@@ -289,6 +289,7 @@ export function MoveFlow({
   const [email, setEmail] = useState(
     demo ? demoContact?.email || "" : preview ? "test@voorbeeld.nl" : "",
   );
+  const [waOptIn, setWaOptIn] = useState(false);
   const [phone, setPhone] = useState(
     demo
       ? demoContact?.phone && isValidPhone(demoContact.phone) ? demoContact.phone : ""
@@ -762,6 +763,7 @@ export function MoveFlow({
             companyId: company.id,
             source,
             customer: { name, email, phone },
+            whatsappOptIn: waOptIn,
             ...(demo ? { prospect } : {}),
             details,
             works: {
@@ -1574,6 +1576,12 @@ export function MoveFlow({
           </span>
         )}
       </label>
+      {isClearance && (
+        <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700">
+          <input type="checkbox" checked={waOptIn} onChange={(e) => setWaOptIn(e.target.checked)} className="mt-0.5 size-4" />
+          <span>Stuur mijn offerte ook via WhatsApp</span>
+        </label>
+      )}
         </>
       )}
     </div>

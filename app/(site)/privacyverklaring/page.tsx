@@ -49,6 +49,7 @@ export default async function Privacy() {
         <li><strong>Vercel</strong>, voor het hosten van de website en het opslaan van je foto&apos;s.</li>
         <li><strong>Neon</strong>, voor onze database.</li>
         <li><strong>Resend</strong>, voor het versturen van e-mails zoals je offerte en bevestiging.</li>
+        <li><strong>Meta (WhatsApp)</strong>, alleen als je zelf kiest om je offerte ook via WhatsApp te ontvangen. Dan sturen we je naam en telefoonnummer naar WhatsApp om je bericht te versturen.</li>
       </ul>
       <p>Met deze partijen hebben we afspraken over het zorgvuldig omgaan met gegevens. Sommige van deze partijen kunnen gegevens buiten de Europese Unie verwerken. Zij gebruiken daarvoor de waarborgen die de wet vraagt. We verkopen je gegevens niet.</p>
 
