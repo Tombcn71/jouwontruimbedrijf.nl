@@ -10,6 +10,7 @@ import { DienstenBlok, OokActiefBlok, WijkKnoppen } from "./blokken";
 import { WIJKEN, type WijkLink } from "./wijken";
 import { PlaatsZoekerBlok } from "./plaats-zoeker-data";
 import { wijkTekst } from "./wijk-tekst";
+import { verrijkFaq } from "./faq-verrijk";
 import type { ReactNode } from "react";
 import type { Situatie } from "./situaties";
 import { KOSTEN as KOSTEN_RIJEN } from "./kosten-data";
@@ -26,17 +27,17 @@ const TOON_AI_PRIJZEN = false;
 const WIDGET = process.env.NEXT_PUBLIC_COMPANY_ID ? `/widget/${process.env.NEXT_PUBLIC_COMPANY_ID}?popup` : "#";
 
 const FAQ = [
-  { q: "Hoe werkt de AI-prijsindicatie?", a: "Je maakt een paar foto's van de kamers die leeg moeten. Onze AI herkent de spullen en rekent binnen 1 minuut een prijs voor je uit." },
-  { q: "Kost de prijsindicatie iets?", a: "Nee, de prijsindicatie is gratis en vrijblijvend." },
-  { q: "Waar hangt de prijs van af?", a: "Vooral van hoeveel spullen er staan. Ook de verdieping en de bereikbaarheid van de woning spelen mee. Met je foto's zie je daar direct een prijs voor." },
-  { q: "Kan ik dit ook regelen na een overlijden?", a: "Ja. We gaan er respectvol en discreet mee om, en je hoeft er niet veel voor te doen. Maak foto's en je ziet wat het ongeveer kost." },
-  { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd: 06 84 16 82 27." },
+  { q: "Hoe werkt de AI-prijsindicatie?", a: "Je maakt een paar foto's van de kamers die leeg moeten, ook van de zolder, de berging en de schuur. Onze AI herkent de spullen op je foto's en rekent het volume uit in kubieke meters. Daarna zie je binnen 1 minuut je prijs, met per onderdeel wat erin zit. Wij controleren je foto's voordat we beginnen, en je prijs staat vast na die controle. Je zit nergens aan vast." },
+  { q: "Kost de prijsindicatie iets?", a: "Nee. De prijsindicatie is gratis en vrijblijvend. Je maakt foto's, ziet je prijs en beslist dan zelf of je boekt. Pas als je een datum kiest en boekt, komt er een overeenkomst tot stand. Tot die tijd kost het je niets, en je hoeft niemand te woord te staan als je dat niet wilt." },
+  { q: "Waar hangt de prijs van af?", a: "Vooral van de hoeveelheid spullen, gemeten in kubieke meters. Een kleine woning die vol staat kost meer dan een grote woning met weinig spullen. Daarnaast spelen de verdieping, een lift en de afstand van de voordeur tot de plek waar de bus kan staan mee. Ook de hoeveelheid afval telt. Op je foto's zien we dat allemaal, dus je prijs houdt er rekening mee." },
+  { q: "Kan ik dit ook regelen na een overlijden?", a: "Ja. We gaan respectvol en discreet met de woning en de spullen om. Jij bepaalt wat blijft en wat weg moet, en wij nemen alleen weg wat jij aangeeft. Je hoeft er niet bij te zijn. Op onze pagina over ontruimen na een overlijden lees je het stappenplan, wat je moet weten over de erfenis en wie de kosten betaalt." },
+  { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd. Bel 06 84 16 82 27 als je liever eerst even praat, of als je een vraag hebt die niet in de uitleg staat. Wil je meteen weten wat het kost, dan is het snelst om een paar foto's te maken. Dan zie je binnen 1 minuut je prijs, ook buiten kantooruren." },
   { q: "Wat kost een woningontruiming?", a: `Dat hangt af van de hoeveelheid spullen. Bij ons kost een ontruiming ${euro(KOSTEN[0].prijs)} voor een zorgkamer, ${euro(KOSTEN[3].prijs)} voor een appartement, ${euro(KOSTEN[4].prijs)} voor een tussenwoning en ${euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer. Met foto's zie je je eigen prijs.` },
-  { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs." },
-  { q: "Kunnen jullie ook de vloer verwijderen, behang eraf halen of gaatjes stoppen?", a: "Ja. Vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk en gordijnen verwijderen kies je als extra bij je prijsindicatie. Je ziet de prijs per onderdeel." },
-  { q: "In welke provincies werken jullie?", a: "In Zuid-Holland, Noord-Holland en Utrecht. Typ je stad, wijk of dorp bij 'Zoek uw plaats', of vul je adres in bij de aanvraag." },
-  { q: "Moet ik zelf aanwezig zijn bij de ontruiming?", a: "Dat spreken we af bij de boeking. Veel mensen komen bij de start of bij de oplevering, maar het hoeft niet." },
-  { q: "Wat doe ik met spullen die ik wil bewaren?", a: "Zet die vooraf apart. Wij nemen alleen weg wat jij aangeeft." },
+  { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs. Wij halen alles weg wat jij hebt aangegeven en maken de woning bezemschoon, klaar voor de verhuurder, de koper of de volgende bewoner. Wil je meer, zoals een vloer verwijderen of de muren schilderen, dan kies je dat als extra bij je prijsindicatie en zie je de prijs per onderdeel." },
+  { q: "Kunnen jullie ook de vloer verwijderen, behang eraf halen of gaatjes stoppen?", a: "Ja. Vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk en gordijnen verwijderen kies je als extra bij je prijsindicatie. Je ziet de prijs per onderdeel, per m², per gaatje of als vast bedrag, en je betaalt alleen voor wat je zelf aanvinkt. De bedragen komen bovenop de prijs voor het leeghalen. Op de pagina per werkzaamheid staan voorbeelden." },
+  { q: "In welke provincies werken jullie?", a: "In Zuid-Holland, Noord-Holland en Utrecht. Bij 'Zoek uw plaats' op de homepage typ je je stad, wijk of dorp, en ga je direct naar de juiste pagina. Staat jouw plaats er niet bij, vul dan je adres in bij de aanvraag. Dan zie je meteen of we er komen." },
+  { q: "Moet ik zelf aanwezig zijn bij de ontruiming?", a: "Nee, dat hoeft niet. Bij de boeking spreken we af hoe het gaat. Veel mensen komen bij de start om iets aan te wijzen, of bij de oplevering om de woning te zien, maar je mag ook helemaal wegblijven. Zet vooraf wel apart wat je wilt bewaren, en zorg dat wij in de woning kunnen. Wij nemen alleen weg wat jij hebt aangegeven." },
+  { q: "Wat doe ik met spullen die ik wil bewaren?", a: "Zet die vooraf apart, bijvoorbeeld in één kamer of in dozen, en laat ons bij de boeking weten waar ze staan. Denk aan foto's, papieren, sieraden en spullen met een herinnering. Wij nemen alleen weg wat jij hebt aangegeven, dus wat je apart zet blijft staan. Bij een overlijden raden we aan eerst met de andere erfgenamen af te stemmen wat blijft." },
 ];
 
 /** Een dienstenpagina in dezelfde vorm als de homepage: eigen kop, eigen tekst en eigen veelgestelde vragen. */
@@ -57,14 +58,14 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
   const faq = dienst
     ? [...dienst.faq, ...FAQ.filter((f) => !dienst.faq.some((d) => d.q === f.q))]
     : stad && wijk
-      ? [...wijkTekst(stad.naam, wijk).faq, ...FAQ]
+      ? [...wijkTekst(stad.naam, wijk).faq.map((f) => verrijkFaq(f, stad, wijk.naam)), ...FAQ]
       : stad
         ? [
           {
             q: `Wat kost een woningontruiming in ${stad.naam}?`,
             a: `Dat hangt af van de hoeveelheid spullen. Bij ons kost een appartement ${euro(KOSTEN[3].prijs)}, een tussenwoning ${euro(KOSTEN[4].prijs)} en een vrijstaande woning ${euro(KOSTEN[6].prijs)}, inclusief btw en bezemschoon opgeleverd. Met foto's zie je je eigen prijs binnen 1 minuut.`,
           },
-          ...(tekst?.faq ?? []),
+          ...(tekst?.faq ?? []).map((f) => verrijkFaq(f, stad)),
           ...FAQ,
         ].filter((f, i, a) => a.findIndex((x) => x.q === f.q) === i)
       : FAQ;

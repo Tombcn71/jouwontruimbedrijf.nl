@@ -105,11 +105,11 @@ const BASIS: Situatie[] = [
     faq: [
       { q: "Mag ik spullen weggooien voordat ik de erfenis heb aanvaard?", a: "Volgens de Rechtspraak geldt opruimen of weggooien van bezittingen van de overledene in principe als zuiver aanvaarden van de erfenis. Wil je dat voorkomen, laat spullen dan tijdelijk opslaan en vraag eerst advies aan een notaris of erfrechtadvocaat." },
       { q: "Wat is het verschil tussen zuiver en beneficiair aanvaarden?", a: "Bij zuiver aanvaarden krijg je alle bezittingen maar ben je ook aansprakelijk voor alle schulden. Bij beneficiair aanvaarden ben je niet aansprakelijk voor schulden boven het vermogen, maar je mag niets houden totdat alle schulden zijn betaald." },
-      { q: "Wie betaalt de ontruiming van de woning na een overlijden?", a: "De kosten van de ontruiming zijn volgens de Rechtspraak schulden van de nalatenschap. Het geld uit de nalatenschap mag daarvoor worden gebruikt. Bewaar de facturen." },
-      { q: "Wat kost een verklaring van erfrecht?", a: "Volgens de overheid tussen de € 298 en € 700, afhankelijk van de notaris, het aantal erfgenamen en hoe ingewikkeld de nalatenschap is." },
+      { q: "Wie betaalt de ontruiming van de woning na een overlijden?", a: "De kosten van de ontruiming zijn volgens de Rechtspraak schulden van de nalatenschap. Het geld uit de nalatenschap mag daarvoor worden gebruikt. Is er een executeur, dan regelt die de betaling. Bewaar de facturen: sommige kosten kun je aftrekken van de erfbelasting, en andere verreken je later met de andere erfgenamen." },
+      { q: "Wat kost een verklaring van erfrecht?", a: "Volgens de overheid kost een verklaring van erfrecht tussen de € 298 en € 700, afhankelijk van de notaris, het aantal erfgenamen en hoe ingewikkeld de nalatenschap is. De notaris stelt de verklaring op. Je hebt hem nodig om bij de rekeningen van de overledene te kunnen. Vraag de notaris vooraf om een prijsopgave." },
       { q: "Hoe snel moet de woning leeg zijn na een overlijden?", a: "Dat hangt af van de situatie. Bij een huurwoning zijn de erfgenamen volgens artikel 7:268 BW bevoegd de huur te beëindigen tegen het eind van de eerste maand na het overlijden. Bij een koopwoning bepalen de erfgenamen wanneer de woning leeg moet." },
-      { q: "Kan ik eerst spullen uitzoeken voordat de ontruiming begint?", a: "Ja, en dat raden we aan. Zet apart wat je wilt bewaren. Wij nemen alleen weg wat jij aangeeft." },
-      { q: "Moet ik er zelf bij zijn?", a: "Dat spreken we af bij de boeking. Veel mensen kiezen ervoor om er bij de start of bij de oplevering bij te zijn." },
+      { q: "Kan ik eerst spullen uitzoeken voordat de ontruiming begint?", a: "Ja, en dat raden we aan. Zet apart wat je wilt bewaren, zoals foto's, papieren, sieraden en spullen met een herinnering, en laat ons weten waar ze staan. Wij nemen alleen weg wat jij hebt aangegeven. Heb je de erfenis nog niet aanvaard, lees dan eerst op deze pagina wat opruimen juridisch betekent." },
+      { q: "Moet ik er zelf bij zijn?", a: "Nee, dat hoeft niet. Bij de boeking spreken we af hoe het gaat. Veel mensen kiezen ervoor om er bij de start of bij de oplevering bij te zijn, en anderen laten het helemaal aan ons over. Dat laatste kan ook als je ver weg woont. Wij nemen alleen weg wat jij hebt aangegeven." },
     ],
   },
   {
@@ -140,15 +140,15 @@ const BASIS: Situatie[] = [
     faq: [
       {
         q: "Wanneer moet een huurwoning leeg zijn?",
-        a: "Op de datum waarop de huur eindigt. Kijk in je huurcontract en in de afspraken met de verhuurder voor de precieze datum en voorwaarden.",
+        a: "Op de datum waarop de huur eindigt. Kijk in je huurcontract en in de afspraken met de verhuurder voor de precieze datum en de voorwaarden. Heb je de huur zelf opgezegd, dan staat de einddatum in de opzegging. Plan de ontruiming ruim voor die datum, zodat er nog tijd is om iets bij te werken als de verhuurder dat vraagt.",
       },
       {
         q: "Wat kost het ontruimen van een appartement?",
-        a: "Zie de tabel op deze pagina voor een prijs. Met foto's van jouw woning zie je je eigen prijs.",
+        a: "Bij ons kost een appartement van circa 30 m³ inboedel €895, inclusief btw, afvoer en een bezemschone oplevering. Je eigen prijs hangt af van wat er in jouw appartement staat, en van de verdieping en de lift. Maak een paar foto's, dan zie je binnen 1 minuut je prijs. Die staat vast na onze controle van je foto's.",
       },
       {
         q: "Halen jullie alles weg?",
-        a: "We halen weg wat jij aangeeft. Bespreek bij de boeking wat er mag blijven, bijvoorbeeld wat je verhuurder overneemt.",
+        a: "We halen weg wat jij aangeeft. Bespreek bij de boeking wat mag blijven, bijvoorbeeld wat je verhuurder overneemt, zoals vloerbedekking of gordijnen. Wat niet is afgesproken, blijft staan. Wil je dat ook de vloer, het behang of de gordijnen eruit gaan, dan kies je dat als extra bij je prijsindicatie en zie je de prijs per onderdeel.",
       },
     ],
   },
@@ -184,11 +184,11 @@ const BASIS: Situatie[] = [
     faq: [
       {
         q: "Hoe snel kan een woning leeg zijn?",
-        a: "Dat hangt af van de planning. Bel ons voor de eerstvolgende datum.",
+        a: "Dat hangt af van de planning en van de hoeveelheid spullen. Je ziet binnen 1 minuut je prijs en kunt direct een datum boeken. Is de eerstvolgende datum je te laat, bel ons dan op 06 84 16 82 27, dan kijken we wat er kan. Beloof je niets aan je verhuurder of koper voordat de datum bevestigd is.",
       },
       {
         q: "Hoeveel kost een snelle ontruiming?",
-        a: "De prijzen staan op deze pagina. Zie je eigen prijs met foto's van de woning.",
+        a: "De prijzen staan op deze pagina en zijn gebaseerd op de hoeveelheid spullen, ook als het snel moet. Bij ons kost een appartement €895 en een tussenwoning €1.452, inclusief btw, afvoer en een bezemschone oplevering. Voor jouw eigen prijs maak je een paar foto's, en die zie je binnen 1 minuut.",
       },
     ],
   },
@@ -220,15 +220,15 @@ const BASIS: Situatie[] = [
     faq: [
       {
         q: "Kan ik foto's sturen van een erg vervuilde woning?",
-        a: "Ja. Hoe completer de foto's, hoe beter wij kunnen inschatten wat er moet gebeuren. Je hoeft je nergens voor te schamen.",
+        a: "Ja. Hoe completer de foto's, hoe beter wij kunnen inschatten wat er moet gebeuren en wat het kost. Maak ze ook van de ruimtes waar je je het meest voor schaamt. Wij oordelen niet, en we hebben het eerder gezien. Is de situatie bijzonder, bijvoorbeeld veel afval of een lastige toegang, dan bespreken we dat voor de ontruiming met je.",
       },
       {
         q: "Is een vervuilde woning duurder om te ontruimen?",
-        a: "Vaak wel, omdat er meer afval is en het werk meer tijd kost. Met je foto's zie je de prijs voor jouw situatie.",
+        a: "Vaak wel, omdat er meer afval is en het werk meer tijd kost. Een volle woning vraagt meer ritten naar de afvoer en meer mankracht. Met je foto's zie je wat het voor jouw situatie wordt. Is de woning zo vol dat de foto's niet alles tonen, dan laten wij dat vooraf weten en passen we de prijs aan, voordat we beginnen.",
       },
       {
         q: "Hoe gaan jullie met de bewoner om?",
-        a: "Respectvol en zonder oordeel. We komen om te helpen en praten niemand aan.",
+        a: "Respectvol en zonder oordeel. We komen om te helpen, niet om iemand aan te spreken op zijn situatie. Is de bewoner erbij, dan nemen we de tijd om uit te leggen wat we doen. Wil iemand dat bepaalde spullen blijven, dan blijven ze. Zeg bij de boeking wat belangrijk is, dan houden we daar rekening mee.",
       },
     ],
   },

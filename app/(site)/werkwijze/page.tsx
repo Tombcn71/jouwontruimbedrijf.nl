@@ -57,13 +57,13 @@ const WERKWIJZE: Situatie = {
   ],
   woningen: [],
   faq: [
-    { q: "Hoe snel weet ik wat het kost?", a: "Binnen 1 minuut nadat je je foto's hebt gemaakt. Je ziet meteen je prijs, met per onderdeel wat erin zit." },
-    { q: "Moet iemand de woning komen bekijken?", a: "Nee. Je maakt zelf een paar foto's van de kamers, en wij controleren die. Er hoeft niemand langs te komen." },
-    { q: "Kan ik zelf de datum kiezen?", a: "Ja. Je kiest bij het boeken een datum die jou uitkomt." },
-    { q: "Moet ik zelf aanwezig zijn bij het leeghalen?", a: "Dat spreken we af bij de boeking. Veel mensen komen bij de start of bij de oplevering, maar het hoeft niet." },
-    { q: "Wat gebeurt er met spullen die ik wil bewaren?", a: "Die leg je vooraf apart. Wij nemen alleen weg wat jij hebt aangegeven." },
-    { q: "Zit de afvoer in de prijs?", a: "Ja. Voorrijkosten, afvoer en een bezemschone oplevering zitten in de prijs, inclusief 21% btw." },
-    { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd: 06 84 16 82 27." },
+    { q: "Hoe snel weet ik wat het kost?", a: "Binnen 1 minuut nadat je je foto's hebt gemaakt. Je ziet meteen je prijs, met per onderdeel wat erin zit: het team, de voorrijkosten, de afvoer en een bezemschone oplevering. Je kunt dat op elk moment doen, ook 's avonds of in het weekend, en je zit nergens aan vast. Pas als je een datum boekt, komt er een overeenkomst." },
+    { q: "Moet iemand de woning komen bekijken?", a: "Nee. Je maakt zelf een paar foto's van de kamers die leeg moeten, ook van de zolder, de berging en de schuur, en wij controleren die. Er hoeft niemand langs te komen en je hoeft geen afspraak te maken om een prijs te zien. Klopt er iets niet met de foto's, dan laten wij dat vooraf weten." },
+    { q: "Kan ik zelf de datum kiezen?", a: "Ja. Je kiest bij het boeken een datum die jou uitkomt, en je krijgt een bevestiging per e-mail. Zit je met een deadline, bijvoorbeeld een opleverdatum van je verhuurder, plan dan ruim van tevoren, zodat er nog tijd over is voor een controle. Moet het snel, kijk dan bij spoedontruiming of bel ons voor de eerstvolgende datum." },
+    { q: "Moet ik zelf aanwezig zijn bij het leeghalen?", a: "Nee, dat hoeft niet. Bij de boeking spreken we af hoe het gaat. Veel mensen komen bij de start om iets aan te wijzen, of bij de oplevering om de woning te zien, maar je mag ook helemaal wegblijven. Zet vooraf wel apart wat je wilt bewaren, en zorg dat wij in de woning kunnen. Wij nemen alleen weg wat jij hebt aangegeven." },
+    { q: "Wat gebeurt er met spullen die ik wil bewaren?", a: "Die leg je vooraf apart, bijvoorbeeld in één kamer, en je laat ons bij de boeking weten waar ze staan. Denk aan foto's, papieren, sieraden en spullen met een herinnering. Wij nemen alleen weg wat jij hebt aangegeven, dus wat je apart zet blijft staan. Bij een nalatenschap stem je eerst af met de andere erfgenamen." },
+    { q: "Zit de afvoer in de prijs?", a: "Ja. De voorrijkosten, de afvoer van wat weg moet en een bezemschone oplevering zitten in de prijs, inclusief 21% btw. Je krijgt dus geen aparte rekening voor de afvoer of de stortkosten. Alleen extra werkzaamheden die je zelf kiest, zoals een vloer verwijderen of de muren schilderen, komen daar bovenop, en daarvan zie je vooraf de prijs." },
+    { q: "Kan ik ook gewoon bellen?", a: "Ja, dat kan altijd. Bel 06 84 16 82 27 als je liever eerst even praat, of als je een vraag hebt die niet in de uitleg staat. Wil je meteen weten wat het kost, dan is het snelst om een paar foto's te maken. Dan zie je binnen 1 minuut je prijs, ook buiten kantooruren." },
   ],
 };
 

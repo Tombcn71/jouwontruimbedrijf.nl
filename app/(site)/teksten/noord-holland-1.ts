@@ -294,7 +294,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
       { q: "Moet ik de berging ook laten zien?", a: "Ja. Bergingen worden vaak vergeten. Neem ze mee in je foto's, dan klopt de prijs." },
       { q: "Wat kost een woningontruiming in Amstelveen?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Kan mijn familie de aanvraag doen als ik niet in Amstelveen woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
-      { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs." },
+      { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs. Wij halen alles weg wat jij hebt aangegeven en maken de woning bezemschoon, klaar voor de verhuurder, de koper of de volgende bewoner. Wil je meer, zoals een vloer verwijderen of de muren schilderen, dan kies je dat als extra bij je prijsindicatie en zie je de prijs per onderdeel." },
       { q: "Maakt een lift uit voor de prijs?", a: "Ja. Met een lift gaat het sneller dan met alleen een trap. Je geeft dat aan bij je foto's." },
       { q: "Moet ik zelf aanwezig zijn?", a: "Dat spreken we af bij de boeking. Veel mensen komen bij de start of bij de oplevering, maar het hoeft niet." },
     ],

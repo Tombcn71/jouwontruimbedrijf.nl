@@ -25,15 +25,15 @@ const FAQ = [
   },
   {
     q: "Waar hangt de prijs van een ontruiming van af?",
-    a: "Vooral van de hoeveelheid spullen, gemeten in kubieke meters (m³). Daarnaast spelen de verdieping, een lift, de afstand tot de parkeerplek en de hoeveelheid afval een rol.",
+    a: "Vooral van de hoeveelheid spullen, gemeten in kubieke meters (m³). Daarnaast spelen de verdieping, de aanwezigheid van een lift, de afstand tot de plek waar de bus kan staan en de hoeveelheid afval een rol. Een flat zonder lift kost meer tijd dan een gelijkvloerse woning met dezelfde inboedel. Op je foto's zien we dat, en je prijs houdt er rekening mee.",
   },
   {
     q: "Waarom bepaalt het aantal m³ de prijs meer dan het aantal m²?",
-    a: "Een grote woning met weinig spullen is sneller leeg dan een kleine woning die vol staat. Wat wij moeten weghalen, is het volume, dus rekenen we met m³.",
+    a: "Omdat wij het volume weghalen en niet de vloer. Een grote woning met weinig spullen is snel leeg, terwijl een kleine woning die vol staat veel tijd en meer ritten naar de afvoer kost. Daarom rekenen we met kubieke meters inboedel. Het aantal m² zegt alleen hoe groot de woning is, en niet hoeveel er in staat.",
   },
   {
     q: "Zit btw in de prijs?",
-    a: "Ja, alle bedragen op deze pagina zijn inclusief 21% btw. Voorrijkosten, afvoer en een bezemschone oplevering zitten ook in de prijs.",
+    a: "Ja, alle bedragen zijn inclusief 21% btw. Ook de voorrijkosten, de afvoer van wat weg moet en een bezemschone oplevering zitten in de prijs. De prijs die je in je prijsindicatie ziet, is dus het bedrag dat je betaalt, zonder extra regel voor btw of afvoer. Alleen de extra werkzaamheden die je zelf kiest, komen daar bovenop.",
   },
   {
     q: "Wie betaalt de ontruiming na een overlijden?",
@@ -41,7 +41,7 @@ const FAQ = [
   },
   {
     q: "Krijg ik de prijs ook zonder huisbezoek?",
-    a: "Ja. Je maakt een paar foto's van de kamers, onze AI herkent de spullen en rekent meteen een prijs uit. Dat is gratis en vrijblijvend.",
+    a: "Ja. Je maakt een paar foto's van de kamers die leeg moeten, onze AI herkent de spullen en rekent binnen 1 minuut je prijs uit. Er hoeft niemand langs te komen. Wij controleren je foto's voordat we beginnen, en laten het vooraf weten als er iets niet klopt. Zo staat je prijs vast, en je zit nergens aan vast.",
   },
   {
     q: "Is dit ook de definitieve prijs?",
