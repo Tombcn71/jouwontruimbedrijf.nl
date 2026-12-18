@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export type ZoekItem = { label: string; sub: string; href: string };
 export type ProvincieLijst = { naam: string; href: string; steden: { naam: string; href: string }[] };
@@ -8,8 +8,20 @@ export type ProvincieLijst = { naam: string; href: string; steden: { naam: strin
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 /** "Zoek uw plaats": een zoekveld voor steden, wijken en dorpen, met daaronder alle steden per provincie (inklapbaar). */
-export function PlaatsZoeker({ items, provincies }: { items: ZoekItem[]; provincies: ProvincieLijst[] }) {
+export function PlaatsZoeker({ provincies }: { provincies: ProvincieLijst[] }) {
   const [q, setQ] = useState("");
+  const [items, setItems] = useState<ZoekItem[]>([]);
+  const [geladen, setGeladen] = useState(false);
+  // De lijst met alle plaatsen laden we pas als iemand het zoekveld gebruikt, zodat de pagina snel blijft.
+  useEffect(() => {
+    if (!geladen) return;
+    let weg = false;
+    fetch("/plaatsen.json")
+      .then((r) => r.json())
+      .then((l: [string, string, string][]) => { if (!weg) setItems(l.map(([label, sub, href]) => ({ label, sub, href }))); })
+      .catch(() => {});
+    return () => { weg = true; };
+  }, [geladen]);
   const resultaten = useMemo(() => {
     const n = norm(q.trim());
     if (n.length < 2) return [];
@@ -35,7 +47,8 @@ export function PlaatsZoeker({ items, provincies }: { items: ZoekItem[]; provinc
           autoComplete="off"
           placeholder="Zoek uw stad, wijk of dorp…"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onFocus={() => setGeladen(true)}
+          onChange={(e) => { setGeladen(true); setQ(e.target.value); }}
           style={{ width: "100%", border: "1px solid #cbd5e1", borderRadius: 14, padding: "14px 18px", fontSize: 16, outlineColor: "#166534" }}
         />
         {q.trim().length >= 2 && (

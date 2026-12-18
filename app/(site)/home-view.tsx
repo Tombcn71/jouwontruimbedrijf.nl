@@ -12,6 +12,7 @@ import { PlaatsZoekerBlok } from "./plaats-zoeker-data";
 import { wijkTekst } from "./wijk-tekst";
 import { verrijkFaq } from "./faq-verrijk";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import type { Situatie } from "./situaties";
 import { KOSTEN as KOSTEN_RIJEN } from "./kosten-data";
 import { TEKSTEN } from "./steden-teksten";
@@ -54,6 +55,7 @@ export type Dienst = {
 };
 
 export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink; dienst?: Dienst }) {
+  preload("/hero.webp", { as: "image", fetchPriority: "high" });
   const tekst = stad ? TEKSTEN[stad.slug] : undefined;
   const faq = dienst
     ? [...dienst.faq, ...FAQ.filter((f) => !dienst.faq.some((d) => d.q === f.q))]
