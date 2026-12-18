@@ -115,41 +115,55 @@ const BASIS: Situatie[] = [
   {
     slug: "huurwoning-opleveren",
     kort: "Huurwoning opleveren",
-    title: "Huurwoning leeg opleveren: ontruimen zonder gedoe",
+    title: "Huurwoning leeg opleveren: wat moet eruit en wat kost het",
     description:
-      "Je huurwoning moet leeg terug naar de verhuurder? Wij halen alles weg, zodat je op tijd oplevert. Bekijk de prijzen en zie meteen je eigen prijs.",
+      "Je huurwoning moet leeg terug naar de verhuurder. Lees wat je moet opleveren, hoe de voor- en eindinspectie werkt en wat wij voor je doen.",
     sub: ["Je huurwoning moet leeg terug naar de verhuurder.", "Wij halen alles weg en leveren hem bezemschoon op."],
     h1: "Huurwoning leeg opleveren",
     intro:
-      "Als je de huur opzegt, moet je de woning leeg opleveren. Blijft er nog iets achter, dan krijg je vaak extra kosten van de verhuurder. Wij halen alles weg, zodat de woning leeg is op de dag dat je hem inlevert.",
+      "Als je de huur opzegt, moet je de woning opleveren aan je verhuurder. Blijft er iets achter, dan kan dat je geld kosten. Hier lees je waar je op moet letten, hoe de inspecties werken en wat wij voor je doen.",
     secties: [
       {
-        h2: "Wat verwacht de verhuurder?",
-        p: "Check in je huurcontract en in de afspraken met de verhuurder wat je moet achterlaten en in welke staat. Is er een opleverlijst, houd die dan bij de hand, zodat we weten wat er weg moet.",
+        h2: "Wat moet je opleveren?",
+        p: "In de regel lever je de woning op in de staat waarin je hem hebt gekregen. Die staat is vaak vastgelegd in de opnamestaat die je bij de start van de huur kreeg. Normale slijtage hoef je niet te herstellen, maar schade door gebruik en dingen die je zelf hebt aangebracht horen er meestal wel uit. Wat jouw verhuurder precies vraagt, staat in je huurcontract en de opnamestaat. Controleer dat, want wij kunnen niet beoordelen wat jij verplicht bent.",
       },
       {
-        h2: "Op tijd klaar",
-        p: "Plan de ontruiming ruim voor de opleverdatum. Dan is er nog tijd om iets bij te werken als dat nodig is.",
+        h2: "Voorinspectie en eindinspectie",
+        genummerd: true,
+        lijst: [
+          "Voorinspectie. Enkele weken voor het einde van de huur komt de verhuurder kijken wat er nog moet gebeuren. Je krijgt dan een lijst met punten.",
+          "Tijd om te herstellen. Tussen de voor- en de eindinspectie krijg je de kans om de gebreken op te lossen. Reken op een paar weken. Plan een ontruiming dus ruim voor de eindinspectie.",
+          "Eindinspectie. De verhuurder controleert of alles is gedaan. Pas na de eindinspectie kan de verhuurder herstelkosten vragen. Punten die bij de voorinspectie al zichtbaar waren en niet zijn opgelost, kunnen je dan geld kosten.",
+        ],
+      },
+      {
+        h2: "Wat doe je met spullen die achterblijven?",
+        p: "De nieuwe huurder is niet verplicht spullen over te nemen. Haal daarom alles weg vóór de einddatum van de huur, tenzij je met je verhuurder of de nieuwe huurder schriftelijk hebt afgesproken dat iets blijft. Leg zo'n afspraak vast, bijvoorbeeld in een e-mail. Wij halen alles weg wat jij aangeeft, en laten staan wat mag blijven.",
+      },
+      {
+        h2: "Extra werkzaamheden voor de oplevering",
+        p: "Sommige verhuurders vragen meer dan leeg en bezemschoon, bijvoorbeeld vloeren zonder lijmresten, muren zonder behang of gestopte gaatjes. Dat zijn voorwaarden van de verhuurder, niet iets wat voor iedereen geldt. Heb je het nodig, dan kun je het bij je prijsindicatie kiezen: vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk of gordijnen verwijderen. Je ziet de prijs per onderdeel.",
       },
       {
         h2: "Wat kost het?",
-        p: "De prijzen hieronder zijn voor een gemiddelde woning. Met een paar foto's zie je je eigen prijs binnen 1 minuut.",
+        p: "De prijs hangt af van de hoeveelheid spullen en van hoe moeilijk de woning bereikbaar is. Hieronder zie je wat een gemiddelde woning kost. Met een paar foto's zie je binnen 1 minuut je eigen prijs, en die staat vast na onze controle.",
       },
+      {
+        h2: "Zo werken wij",
+        p: "Je maakt foto's van de woning, ziet je prijs en kiest een datum ruim voor de eindinspectie. Wij halen alles weg wat jij aangeeft, voeren af wat weg moet en leveren de woning bezemschoon op. Je hoeft er niet bij te zijn.",
+      },
+    ],
+    bronnen: [
+      { naam: "Juridisch Loket: huurwoning opleveren", url: "https://www.juridischloket.nl/wonen-en-buren/huurwoning/huurwoning-opleveren/" },
+      { naam: "Kassa: zo lever je je huurwoning op", url: "https://www.bnnvara.nl/kassa/artikelen/zo-moet-jij-jouw-huurwoning-opleveren-als-je-verhuist" },
     ],
     woningen: [1, 3, 4, 5],
     faq: [
-      {
-        q: "Wanneer moet een huurwoning leeg zijn?",
-        a: "Op de datum waarop de huur eindigt. Kijk in je huurcontract en in de afspraken met de verhuurder voor de precieze datum en de voorwaarden. Heb je de huur zelf opgezegd, dan staat de einddatum in de opzegging. Plan de ontruiming ruim voor die datum, zodat er nog tijd is om iets bij te werken als de verhuurder dat vraagt.",
-      },
-      {
-        q: "Wat kost het ontruimen van een appartement?",
-        a: "Bij ons kost een appartement van circa 30 m³ inboedel €895, inclusief btw, afvoer en een bezemschone oplevering. Je eigen prijs hangt af van wat er in jouw appartement staat, en van de verdieping en de lift. Maak een paar foto's, dan zie je binnen 1 minuut je prijs. Die staat vast na onze controle van je foto's.",
-      },
-      {
-        q: "Halen jullie alles weg?",
-        a: "We halen weg wat jij aangeeft. Bespreek bij de boeking wat mag blijven, bijvoorbeeld wat je verhuurder overneemt, zoals vloerbedekking of gordijnen. Wat niet is afgesproken, blijft staan. Wil je dat ook de vloer, het behang of de gordijnen eruit gaan, dan kies je dat als extra bij je prijsindicatie en zie je de prijs per onderdeel.",
-      },
+      { q: "Wanneer moet een huurwoning leeg zijn?", a: "Op de datum waarop de huur eindigt. Kijk in je huurcontract en in de afspraken met de verhuurder voor de precieze datum en de voorwaarden. Heb je de huur zelf opgezegd, dan staat de einddatum in de opzegging. Plan de ontruiming ruim voor die datum, zodat er nog tijd is om iets bij te werken als de verhuurder dat vraagt." },
+      { q: "Wat kost het ontruimen van een appartement?", a: "Bij ons kost een appartement van circa 30 m³ inboedel €895, inclusief btw, afvoer en een bezemschone oplevering. Je eigen prijs hangt af van wat er in jouw appartement staat, en van de verdieping en de lift. Maak een paar foto's, dan zie je binnen 1 minuut je prijs. Die staat vast na onze controle van je foto's." },
+      { q: "Halen jullie alles weg?", a: "We halen weg wat jij aangeeft. Bespreek bij de boeking wat mag blijven, bijvoorbeeld wat je verhuurder overneemt, zoals vloerbedekking of gordijnen. Wat niet is afgesproken, blijft staan. Wil je dat ook de vloer, het behang of de gordijnen eruit gaan, dan kies je dat als extra bij je prijsindicatie en zie je de prijs per onderdeel." },
+      { q: "Wanneer is de voorinspectie?", a: "Enkele weken voor het einde van de huur. De verhuurder komt dan kijken wat je nog moet doen, en je krijgt daarna de kans om dat op te lossen voor de eindinspectie. Plan een ontruiming daarom niet op de laatste dag, maar ruim van tevoren. Dan is er nog tijd om iets bij te werken als de verhuurder dat vraagt." },
+      { q: "Wat als de verhuurder meer vraagt dan bezemschoon?", a: "Dan kun je extra werkzaamheden bij je prijsindicatie kiezen, zoals vloer verwijderen, behang verwijderen, gaatjes stoppen of schilderwerk. Je ziet de prijs per onderdeel en betaalt alleen voor wat je kiest. Twijfel je of de verhuurder dit mag vragen, kijk dan in je huurcontract of vraag het het Juridisch Loket." },
     ],
   },
   {
@@ -195,41 +209,48 @@ const BASIS: Situatie[] = [
   {
     slug: "vervuilde-woning",
     kort: "Vervuilde woning ontruimen",
-    title: "Vervuilde woning ontruimen: kosten en aanpak",
+    title: "Vervuilde woning ontruimen: kosten en aanpak, zonder oordeel",
     description:
-      "Een sterk vervuilde of volgestapelde woning leeghalen? Wij ruimen op zonder oordeel. Bekijk de prijzen en stuur foto's voor je eigen prijs.",
+      "Een sterk vervuilde of volgestapelde woning leeghalen? Wij ruimen op zonder oordeel. Lees hoe we het aanpakken, wanneer hulp nodig is en wat het kost.",
     sub: ["Een volle of vervuilde woning, daar hoef je je niet voor te schamen.", "Wij ruimen op, zonder oordeel."],
     h1: "Vervuilde woning ontruimen",
     intro:
-      "Een woning kan zo vol of vervuild raken dat je zelf niet meer weet waar je moet beginnen. Dat overkomt veel mensen, en je hoeft je er niet voor te schamen. Wij ruimen het op, zonder oordeel.",
+      "Een woning kan zo vol of vervuild raken dat je niet meer weet waar je moet beginnen. Dat overkomt veel mensen, en je hoeft je er niet voor te schamen. Hier lees je hoe wij het aanpakken en wanneer het verstandig is ook hulp van anderen te vragen.",
     secties: [
       {
         h2: "Hoe pakken we het aan?",
-        p: "Je stuurt foto's van de woning, ook van de ruimtes waar je je het meest voor schaamt. Zo zien we wat er speelt en kunnen we een goede inschatting maken. Daarna plannen we de ontruiming en halen we de woning leeg.",
+        genummerd: true,
+        lijst: [
+          "Foto's maken. Maak foto's van alle ruimtes, ook van de plekken waar je je het meest voor schaamt. Zo zien wij wat er speelt, en kunnen we een goede inschatting maken.",
+          "Prijs zien. Onze AI rekent met de foto's je prijs uit. Is de situatie bijzonder, bijvoorbeeld heel veel afval of een lastige toegang, dan bespreken wij dat met je voordat we beginnen.",
+          "Afspraken maken. We bepalen samen de datum en wat er blijft. Zet vooraf apart wat je wilt houden, zoals papieren en foto's.",
+          "Opruimen. Ons team haalt de woning leeg en voert het afval af, rustig en zonder oordeel.",
+          "Bezemschoon opleveren. De woning wordt leeg en bezemschoon opgeleverd. Diepe schoonmaak valt hier niet onder.",
+        ],
       },
       {
-        h2: "Waarom foto's belangrijk zijn",
-        p: "Bij een vervuilde woning zit er vaak meer in dan je op het eerste gezicht ziet. Hoe completer de foto's, hoe beter de prijs klopt. Is er veel afval of is de situatie bijzonder, dan bespreken we dat voor de ontruiming met je.",
+        h2: "Wanneer is hulp van de gemeente of zorg nodig?",
+        p: "Een woning kan vol raken om redenen die meer zijn dan rommel, zoals verzamelen, problemen met gezondheid of eenzaamheid. Gemeenten en woningcorporaties werken daarom vaak samen met zorg en hulpverleners bij ernstige woningvervuiling, en ontruimen tegen de wil van een bewoner is een laatste redmiddel. Hulpverleners mogen bovendien alleen met toestemming van de bewoner opruimen. Merk je dat dit bij jou of iemand in je omgeving speelt, vraag dan ook hulp aan je gemeente of huisarts. Opruimen helpt, maar het lost de oorzaak niet altijd op.",
       },
       {
         h2: "Wat kost het?",
-        p: "De prijzen hieronder gelden voor een woning met een gemiddelde inboedel. Bij een sterke vervuiling kan er meer afval zijn, en dan ligt de prijs hoger. Met je foto's zie je wat het voor jouw woning wordt.",
+        p: "De prijzen hieronder gelden voor een woning met een gemiddelde inboedel. Bij een sterke vervuiling is er meer afval en kost het meer tijd, en dan ligt de prijs hoger. Met je foto's zie je wat het voor jouw woning wordt, en die prijs staat vast na onze controle.",
       },
+      {
+        h2: "Hoe wij omgaan met de bewoner",
+        p: "Respectvol en zonder oordeel. We komen om te helpen, niet om iemand aan te spreken op zijn situatie. Is de bewoner erbij, dan nemen we de tijd om uit te leggen wat we doen. Wil iemand dat bepaalde spullen blijven, dan blijven ze. Zeg bij de boeking wat belangrijk is, dan houden we daar rekening mee.",
+      },
+    ],
+    bronnen: [
+      { naam: "Binnenlands Bestuur: eerst het hulpplan, dan pas poetsen", url: "https://www.binnenlandsbestuur.nl/sociaal/it-personeel/eerst-het-hulpplan-dan-pas-poetsen" },
+      { naam: "Binnenlands Bestuur: stijgend aantal meldingen hoarding en woningvervuiling", url: "https://www.binnenlandsbestuur.nl/sociaal/stijgend-aantal-meldingen-hoarding-en-woningvervuiling" },
     ],
     woningen: [1, 3, 4, 5],
     faq: [
-      {
-        q: "Kan ik foto's sturen van een erg vervuilde woning?",
-        a: "Ja. Hoe completer de foto's, hoe beter wij kunnen inschatten wat er moet gebeuren en wat het kost. Maak ze ook van de ruimtes waar je je het meest voor schaamt. Wij oordelen niet, en we hebben het eerder gezien. Is de situatie bijzonder, bijvoorbeeld veel afval of een lastige toegang, dan bespreken we dat voor de ontruiming met je.",
-      },
-      {
-        q: "Is een vervuilde woning duurder om te ontruimen?",
-        a: "Vaak wel, omdat er meer afval is en het werk meer tijd kost. Een volle woning vraagt meer ritten naar de afvoer en meer mankracht. Met je foto's zie je wat het voor jouw situatie wordt. Is de woning zo vol dat de foto's niet alles tonen, dan laten wij dat vooraf weten en passen we de prijs aan, voordat we beginnen.",
-      },
-      {
-        q: "Hoe gaan jullie met de bewoner om?",
-        a: "Respectvol en zonder oordeel. We komen om te helpen, niet om iemand aan te spreken op zijn situatie. Is de bewoner erbij, dan nemen we de tijd om uit te leggen wat we doen. Wil iemand dat bepaalde spullen blijven, dan blijven ze. Zeg bij de boeking wat belangrijk is, dan houden we daar rekening mee.",
-      },
+      { q: "Kan ik foto's sturen van een erg vervuilde woning?", a: "Ja. Hoe completer de foto's, hoe beter wij kunnen inschatten wat er moet gebeuren en wat het kost. Maak ze ook van de ruimtes waar je je het meest voor schaamt. Wij oordelen niet, en we hebben het eerder gezien. Is de situatie bijzonder, bijvoorbeeld veel afval of een lastige toegang, dan bespreken we dat voor de ontruiming met je." },
+      { q: "Is een vervuilde woning duurder om te ontruimen?", a: "Vaak wel, omdat er meer afval is en het werk meer tijd kost. Een volle woning vraagt meer ritten naar de afvoer en meer mankracht. Met je foto's zie je wat het voor jouw situatie wordt. Is de woning zo vol dat de foto's niet alles tonen, dan laten wij dat vooraf weten en passen we de prijs aan, voordat we beginnen." },
+      { q: "Hoe gaan jullie met de bewoner om?", a: "Respectvol en zonder oordeel. We komen om te helpen, niet om iemand aan te spreken op zijn situatie. Is de bewoner erbij, dan nemen we de tijd om uit te leggen wat we doen. Wil iemand dat bepaalde spullen blijven, dan blijven ze. Zeg bij de boeking wat belangrijk is, dan houden we daar rekening mee." },
+      { q: "Doen jullie ook een diepe schoonmaak?", a: "Nee. Wij halen de woning leeg en leveren hem bezemschoon op. Een diepe schoonmaak, bijvoorbeeld bij sterke vervuiling van wanden of vloeren, valt daar niet onder. Wil je dat de vloer eruit gaat of de muren opnieuw worden geschilderd, dan kun je dat als extra bij je prijsindicatie kiezen. Je ziet de prijs per onderdeel." },
     ],
   },
 ];
