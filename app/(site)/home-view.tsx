@@ -101,7 +101,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
       </a>
       <p className="liever" id="bellen">Liever meteen bellen? <a href="tel:+31684168227">06 84 16 82 27</a></p>
     </div>
-    <div className="foto" role="img" aria-label="Een lege, ontruimde woonkamer"></div>
+    <div className="foto"><img src="/hero.webp" alt="Een lege, ontruimde woonkamer" width={1000} height={563} fetchPriority="high" decoding="async" /></div>
   </div>
 
   <section className="mx-auto max-w-4xl px-5 pt-12 pb-4">
@@ -118,7 +118,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
   <section className="mx-auto max-w-6xl px-5 pt-14 pb-4">
     <div className="relative overflow-hidden rounded-3xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/banner.jpeg" alt="Twee ontruimers laden een bestelbus in een Nederlandse straat" className="h-[26rem] w-full object-cover object-right sm:h-[30rem]" />
+      <img src="/banner.webp" loading="lazy" decoding="async" width={1600} height={900} alt="Twee ontruimers laden een bestelbus in een Nederlandse straat" className="h-[26rem] w-full object-cover object-right sm:h-[30rem]" />
       <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/45 to-transparent" />
       <div className="absolute inset-0 flex max-w-lg flex-col justify-center p-8 text-white sm:p-12">
         <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/80">Hoe wij werken</p>
@@ -175,7 +175,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
           {dienst.situatie.bronnen && (
             <section className="faq">
               <h2>Bronnen</h2>
-              <p style={{ marginTop: 12 }}>Dit is algemene informatie en geen juridisch advies. Voor jouw situatie kun je terecht bij een notaris of het Juridisch Loket. Bronnen:</p>
+              <p style={{ marginTop: 12 }}>Dit is algemene informatie en geen juridisch advies. Voor jouw situatie kun je terecht bij een notaris of het Juridisch Loket. Bijgewerkt op 18 december 2026. Bronnen:</p>
               <ul style={{ marginTop: 10, paddingLeft: 20, display: "grid", gap: 6 }}>
                 {dienst.situatie.bronnen.map((b) => (
                   <li key={b.url}><a href={b.url} rel="noopener" style={{ textDecoration: "underline" }}>{b.naam}</a></li>

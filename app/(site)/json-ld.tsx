@@ -39,3 +39,20 @@ export function faqLd(items: { q: string; a: string }[]) {
     mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
   };
 }
+
+/** Artikel-gegevens voor uitlegpagina's: wie het schreef, wanneer het is bijgewerkt. */
+export function artikelLd(o: { titel: string; pad: string; beschrijving: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: o.titel,
+    description: o.beschrijving,
+    inLanguage: "nl-NL",
+    datePublished: "2026-12-17",
+    dateModified: "2026-12-18",
+    mainEntityOfPage: `${SITE_URL}${o.pad}`,
+    author: { "@type": "Organization", name: "Jouw Ontruimbedrijf", url: SITE_URL },
+    publisher: { "@id": `${SITE_URL}/#bedrijf` },
+    image: `${SITE_URL}/opengraph-image.png`,
+  };
+}

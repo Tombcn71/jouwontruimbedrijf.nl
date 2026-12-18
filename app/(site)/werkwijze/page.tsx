@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JsonLd, BEDRIJF_LD, faqLd } from "../json-ld";
+import { JsonLd, BEDRIJF_LD, faqLd, artikelLd } from "../json-ld";
 import { Knop, SiteFooter, SiteHeader } from "../chrome";
 import { Breadcrumbs } from "../breadcrumbs";
 import { DienstenBlok } from "../blokken";
@@ -80,6 +80,7 @@ export default function WerkwijzePagina() {
     <>
       <JsonLd data={BEDRIJF_LD} />
       <JsonLd data={faqLd(W.faq)} />
+      <JsonLd data={artikelLd({ titel: W.title, pad: "/werkwijze", beschrijving: W.description })} />
       <SiteHeader />
       <Breadcrumbs items={[{ naam: "Werkwijze", href: "/werkwijze" }]} />
 

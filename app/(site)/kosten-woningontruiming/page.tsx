@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { KOSTEN, euro } from "../kosten-data";
-import { JsonLd, BEDRIJF_LD, faqLd } from "../json-ld";
+import { JsonLd, BEDRIJF_LD, faqLd, artikelLd as maakArtikelLd } from "../json-ld";
 import { Knop, SiteFooter, SiteHeader } from "../chrome";
 import { Breadcrumbs } from "../breadcrumbs";
 import { DienstenBlok } from "../blokken";
@@ -71,6 +71,7 @@ export default function KostenPagina() {
     <>
       <JsonLd data={BEDRIJF_LD} />
       <JsonLd data={artikelLd} />
+      <JsonLd data={maakArtikelLd({ titel: "Wat kost een woningontruiming in 2026? Prijzen per type woning", pad: URL_PAGINA, beschrijving: "Wat kost een woningontruiming? Prijzen per woningtype, wat de prijs bepaalt en wat erin zit." })} />
       <JsonLd data={faqLd(FAQ)} />
       <SiteHeader />
       <Breadcrumbs items={[{ naam: "Kosten woningontruiming", href: URL_PAGINA }]} />
