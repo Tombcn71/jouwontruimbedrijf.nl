@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { STEDEN, stadBySlug } from "../../../steden";
 import { WIJKEN, wijkBySlug } from "../../../wijken";
 import { HomeView } from "../../../home-view";
+import { wijkMeta } from "../../../wijk-data";
 
 export const dynamicParams = false;
 
@@ -19,10 +20,10 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const wijk = stad && wijkBySlug(ss, ws);
   if (!stad || !wijk) return {};
   const url = `/woningontruiming/${stad.slug}/${wijk.slug}`;
-  const title = `Woningontruiming ${wijk.naam}, ${stad.naam}: kosten en direct je prijs`;
+  const { title, description } = wijkMeta(stad.slug, wijk.slug, wijk.naam, stad.naam);
   return {
     title,
-    description: `Woning ontruimen in ${wijk.naam} in ${stad.naam}? Maak een paar foto's en zie binnen 1 minuut je prijs. Bezemschoon opgeleverd.`,
+    description,
     alternates: { canonical: url },
     openGraph: { url, title, type: "article", images: OG_IMAGES },
   };

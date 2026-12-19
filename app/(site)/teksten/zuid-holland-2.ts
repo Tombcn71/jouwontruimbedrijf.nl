@@ -29,7 +29,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Leiden?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters, en van hoe moeilijk de woning bereikbaar is. In de Leidse binnenstad kan dat meer tijd kosten door de smalle trappen en de afstand tot de plek waar de bus kan staan. In de wijken buiten het centrum is de bereikbaarheid meestal beter.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -89,7 +89,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Dordrecht?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In de binnenstad kost een steile trap meer tijd dan een gelijkvloerse woning in een nieuwere wijk. Flats met een lift gaan sneller dan flats zonder lift.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -148,7 +148,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Zoetermeer?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een galerijflat spelen de verdieping, de lift en de afstand van de ingang tot de voordeur mee. In een rijtjeshuis telt vooral de zolder en de berging.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {

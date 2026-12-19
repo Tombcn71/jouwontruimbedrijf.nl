@@ -28,7 +28,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in Veenendaal?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een flat tellen de verdieping en de lift, bij een eengezinswoning de zolder en de berging.",
-        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "{prijsbereik}"
       ]
     },
     {
@@ -100,7 +100,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in Soest?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een flat tellen de verdieping en de lift, bij een ruimere woning de zolder, de berging en de tuin.",
-        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "{prijsbereik}"
       ]
     },
     {
@@ -176,7 +176,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in Woerden?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. In de dorpen tellen schuren en tuinberging mee, bij een flat de verdieping en de lift.",
-        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "{prijsbereik}"
       ]
     },
     {
@@ -252,7 +252,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in IJsselstein?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een flat tellen de verdieping en de lift, bij een eengezinswoning de zolder en de berging.",
-        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "{prijsbereik}"
       ]
     },
     {
@@ -324,7 +324,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
       "h2": "Wat kost een woningontruiming in Vijfheerenlanden?",
       "p": [
         "De prijs hangt af van de hoeveelheid spullen in kubieke meters. In de dorpen tellen schuren en tuinberging mee, in de steden bij een flat de verdieping en de lift.",
-        "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs."
+        "{prijsbereik}"
       ]
     },
     {

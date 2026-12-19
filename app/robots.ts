@@ -5,7 +5,7 @@ const DISALLOW = ["/dashboard", "/inloggen", "/admin", "/api/", "/boeken/", "/of
 
 /** Zoekmachines en AI-zoekbots mogen de hele site lezen, behalve het dashboard en persoonlijke pagina's. */
 export default function robots(): MetadataRoute.Robots {
-  const bots = ["Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot"];
+  const bots = ["Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot", "Applebot-Extended", "Perplexity-User", "DuckAssistBot", "Meta-ExternalAgent", "Meta-ExternalFetcher", "Amazonbot", "MistralAI-User", "cohere-ai", "YouBot"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: DISALLOW },

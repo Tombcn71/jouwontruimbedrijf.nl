@@ -30,7 +30,7 @@ export const DEN_HAAG_ROTTERDAM: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Den Haag?",
         p: [
           "De prijs van een ontruiming hangt vooral af van de hoeveelheid spullen, gemeten in kubieke meters. Daarna spelen een paar dingen mee die in Den Haag extra zwaar wegen. Een flat zonder lift is duurder dan een flat met een lift, omdat alles via het trappenhuis naar beneden moet. Een herenhuis met drie verdiepingen kost meer tijd dan een gelijkvloerse woning. En waar de bus kan staan, bepaalt hoe ver er gedragen moet worden.",
-          "Hieronder zie je de prijzen per woningtype. Ze zijn inclusief btw, voorrijkosten en afvoer, en de woning wordt bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs, en die is het enige getal dat telt.",
+          "{prijsbereik}",
         ],
       },
       {

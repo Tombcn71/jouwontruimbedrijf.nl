@@ -29,7 +29,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Amsterdam?",
         p: [
           "De prijs hangt vooral af van de hoeveelheid spullen in kubieke meters. In Amsterdam spelen daarnaast de verdieping, het wel of niet hebben van een lift en de bereikbaarheid mee. Een bovenwoning in een grachtenpand zonder lift, waarvan alles via het raam naar beneden moet, kost meer dan een gelijkvloers appartement.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -90,7 +90,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Haarlem?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In de binnenstad kost een steile trap meer tijd, bij een flat in Schalkwijk speelt de lift mee.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -150,7 +150,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Zaanstad?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In een flat in Zaandam tellen de verdieping en de lift mee, in een oud Zaans huis vooral de trap.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -209,7 +209,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Alkmaar?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In de binnenstad kost een steile trap meer tijd, bij een flat speelt de lift mee.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -268,7 +268,7 @@ export const NOORD_HOLLAND_1: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Amstelveen?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een appartement tellen de verdieping en de lift mee, bij een ruimere woning vooral de zolder, garage en tuinberging.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {

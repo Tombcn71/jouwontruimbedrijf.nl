@@ -28,7 +28,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Delft?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In het centrum kan een steile trap of een grotere afstand tot de bus meer tijd kosten. In de wijken buiten het centrum is de bereikbaarheid meestal beter.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -87,7 +87,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Gouda?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters en van hoe moeilijk de woning bereikbaar is. In de binnenstad kan een steile trap of een grotere afstand tot de bus meer tijd kosten dan een gelijkvloerse woning in een nieuwere wijk.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -146,7 +146,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Alphen aan den Rijn?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij woningen in de dorpen tellen schuren, kassen en tuinberging mee. Bij een flat spelen de verdieping en de lift mee.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -205,7 +205,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Schiedam?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij de flats in Groenoord en Nieuwland tellen de verdieping en de lift mee, bij een laagbouwwoning in Kethel of Woudhoek vooral de zolder en de berging.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {
@@ -264,7 +264,7 @@ export const ZUID_HOLLAND_3: Record<string, StadTekst> = {
         h2: "Wat kost een woningontruiming in Vlaardingen?",
         p: [
           "De prijs hangt af van de hoeveelheid spullen in kubieke meters. Bij een flat tellen de verdieping en de lift mee, bij een rijtjeshuis vooral de zolder en de berging.",
-          "Hieronder zie je de prijzen per woningtype, inclusief btw, voorrijkosten en afvoer, bezemschoon opgeleverd. Met foto's van jouw woning zie je je eigen prijs.",
+          "{prijsbereik}",
         ],
       },
       {

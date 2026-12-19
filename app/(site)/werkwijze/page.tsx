@@ -24,9 +24,7 @@ const WERKWIJZE: Situatie = {
       lijst: [
         "Maak foto's. Jij maakt een paar foto's van elke kamer die leeg moet, ook van de zolder, de berging, de schuur en de tuin. Wij hoeven niet langs te komen om te kijken: de foto's zijn genoeg.",
         "Zie je prijs. Onze AI herkent de spullen op je foto's, rekent het volume uit en toont binnen 1 minuut je prijs, met per onderdeel wat erin zit. Dat kost niets en je zit nergens aan vast.",
-        "Wij controleren. Voordat we beginnen, kijken wij je foto's na. Klopt er iets niet, bijvoorbeeld een kamer die er niet op stond, dan laten we dat vooraf weten en passen we de prijs aan. Zo staat je prijs vast.",
         "Kies een datum. Past de prijs bij je, dan boek je direct een datum die jou uitkomt. Je ontvangt een bevestiging per mail, met je offerte.",
-        "Zet apart wat je wilt bewaren. Foto's, papieren, sieraden en spullen met een herinnering leg je vooraf apart. Wij nemen alleen weg wat jij hebt aangegeven.",
         "Wij halen de woning leeg. Op de afgesproken dag komt ons team, haalt alles weg wat weg moet en voert het af. Je hoeft er niet bij te zijn, maar het mag wel.",
         "Bezemschone oplevering. De woning is leeg en bezemschoon, klaar voor de verhuurder, de koper of de volgende bewoner.",
       ],
