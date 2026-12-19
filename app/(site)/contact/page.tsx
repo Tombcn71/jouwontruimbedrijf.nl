@@ -26,6 +26,7 @@ export default async function Contact() {
       <ul>
         <li><strong>Handelsnaam:</strong> {b.naam}</li>
         <li><strong>Ingeschreven als:</strong> {b.juridisch}</li>
+        <li><strong>NIF / btw-nummer (Spanje):</strong> {b.nif}</li>
         <li><strong>Adres:</strong> {b.adres}</li>
         <li><strong>Werkgebied:</strong> Zuid-Holland, Noord-Holland en Utrecht. <a href="/werkgebied">Bekijk alle steden en wijken</a>.</li>
       </ul>

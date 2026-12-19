@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "./chrome";
 import { Breadcrumbs } from "./breadcrumbs";
 import { JsonLd, BEDRIJF_LD } from "./json-ld";
-import { BEDRIJF_ADRES, BEDRIJF_JURIDISCH } from "@/lib/site";
+import { BEDRIJF_ADRES, BEDRIJF_JURIDISCH, BEDRIJF_NIF } from "@/lib/site";
 
 /** Gegevens van het bedrijf achter de website. */
 export async function bedrijfsGegevens() {
-  return { naam: "Jouw Ontruimbedrijf", juridisch: BEDRIJF_JURIDISCH, adres: BEDRIJF_ADRES };
+  return { naam: "Jouw Ontruimbedrijf", juridisch: BEDRIJF_JURIDISCH, adres: BEDRIJF_ADRES, nif: BEDRIJF_NIF };
 }
 
 export function ProsePagina({ titel, crumb, href, intro, children }: { titel: string; crumb: string; href: string; intro?: string; children: ReactNode }) {
