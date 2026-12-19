@@ -69,7 +69,7 @@ export default async function BookingPage({
   const volume = Number(lead.totalVolumeM3);
 
   return (
-    <div className="min-h-dvh bg-slate-100 px-4 pt-6 pb-28 text-slate-900 sm:pt-10" style={{ "--accent": kleur } as React.CSSProperties}>
+    <div className="min-h-dvh bg-slate-100 px-4 pt-6 pb-44 text-slate-900 sm:pt-10" style={{ "--accent": kleur } as React.CSSProperties}>
       <div className="mx-auto max-w-2xl space-y-4 duration-500 animate-in fade-in lg:max-w-4xl">
         {/* Kop: bedrijf en offertegegevens */}
         <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
@@ -108,9 +108,6 @@ export default async function BookingPage({
               Bedankt voor je aanvraag. Hieronder vind je je offerte. Mocht je nog vragen hebben, neem dan gerust contact met ons op.
             </p>
           </div>
-          {!closed && deelUrl && toWhatsAppNumber(lead.customerPhone ?? "") && (
-            <WhatsAppOntvangen voornaam={lead.customerName.split(/\s+/)[0]} url={deelUrl} nummer={toWhatsAppNumber(lead.customerPhone ?? "") as string} />
-          )}
         </section>
 
         {/* Prijs */}
@@ -205,6 +202,9 @@ export default async function BookingPage({
         </p>
       </div>
 
+      {!closed && deelUrl && toWhatsAppNumber(lead.customerPhone ?? "") && (
+        <WhatsAppOntvangen leadId={lead.id} voornaam={lead.customerName.split(/\s+/)[0]} url={deelUrl} nummer={toWhatsAppNumber(lead.customerPhone ?? "") as string} />
+      )}
       {deelUrl && <OfferteDelen url={deelUrl} bedrijf={company.name} kleur={kleur} />}
     </div>
   );

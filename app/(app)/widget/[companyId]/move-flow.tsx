@@ -307,7 +307,7 @@ export function MoveFlow({
   );
   const fromAddress = addressText(from);
   const toAddress = addressText(to);
-  const [propertyType, setPropertyType] = useState<"huis" | "appartement">("huis");
+  const [propertyType, setPropertyType] = useState<"huis" | "appartement">("appartement");
   const [fromFloor, setFromFloor] = useState("");
   const [moveDate, setMoveDate] = useState(prefill ? demoMoveDate() : "");
   // Vandaag als JJJJ-MM-DD in de tijdzone van de klant: eerder kiezen kan niet.
@@ -841,6 +841,11 @@ export function MoveFlow({
           const link = new URL(offerteUrl, window.location.origin).toString();
           const tekst = `Hoi ${name.split(/\s+/)[0]}, hier is je offerte van Jouw Ontruimbedrijf: ${link}`;
           waVenster.location.href = `https://wa.me/${eigenNummer}?text=${encodeURIComponent(tekst)}`;
+          // Onthouden dat de offerte al naar WhatsApp is gegaan: de zwevende knop op de offertepagina verdwijnt dan.
+          try {
+            const leadId = new URL(offerteUrl, window.location.origin).pathname.split("/")[2];
+            if (leadId) localStorage.setItem(`wa-offerte-${leadId}`, "1");
+          } catch {}
         } else {
           waVenster.close();
         }
