@@ -1,3 +1,4 @@
+import { get } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { ensureDemoCompany, getCompanyById } from "@/lib/companies";
 import { isDemoCompany } from "@/lib/demo";
@@ -68,13 +69,14 @@ export async function POST(request: Request) {
   // Blob-URL's (echte aanvraag) — server-side ophalen voor Gemini.
   for (let i = 0; i < urls.length; i++) {
     try {
-      const r = await fetch(urls[i], { signal: AbortSignal.timeout(8000) });
-      if (!r.ok) continue;
-      const buffer = Buffer.from(await r.arrayBuffer());
+      // De opslag is privat: foto's lezen we met onze eigen toegang, niet via een open link.
+      const blob = await get(urls[i], { access: "private", abortSignal: AbortSignal.timeout(8000) });
+      if (!blob || blob.statusCode !== 200) continue;
+      const buffer = Buffer.from(await new Response(blob.stream).arrayBuffer());
       if (buffer.byteLength > MAX_PHOTO_BYTES) continue;
       photos.push({
         data: buffer.toString("base64"),
-        mimeType: r.headers.get("content-type") ?? "image/jpeg",
+        mimeType: blob.blob.contentType || "image/jpeg",
         room: rooms[files.length + i] ?? "Onbekende kamer",
       });
     } catch {
