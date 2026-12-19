@@ -291,7 +291,10 @@ export async function POST(request: Request) {
   // WhatsApp: alleen als de klant daar zelf voor koos. Een fout hier mag de offerte nooit blokkeren.
   let whatsappSent = false;
   if (parsed.whatsappOptIn && !demo) {
-    const wa = await sendWhatsAppTemplate({ to: parsed.customer.phone, params: [parsed.customer.name.split(/\s+/)[0]] });
+    // Welke gegevens het sjabloon verwacht, in volgorde: WHATSAPP_TEMPLATE_VARS="naam,link" (standaard).
+    const waga: Record<string, string> = { naam: parsed.customer.name.split(/\s+/)[0], link: acceptUrl ?? "" };
+    const vars = (process.env.WHATSAPP_TEMPLATE_VARS ?? "naam,link").split(",").map((v) => v.trim()).filter(Boolean);
+    const wa = await sendWhatsAppTemplate({ to: parsed.customer.phone, params: vars.map((v) => waga[v] ?? "") });
     whatsappSent = wa.ok;
     if (!wa.ok) console.warn("[whatsapp] niet verstuurd:", wa.reden);
   }
