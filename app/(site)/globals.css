@@ -124,3 +124,8 @@ footer.voet{margin-top:72px;padding:52px 20px 22px;background:#14532d;border-top
 .voet h3 a{padding:0}
 .voet-logo,.voet-onder a{padding:6px 0}
 nav[aria-label="Broodkruimels"] a{display:inline-block;padding:6px 2px}
+
+/* Knoppen binnen tekstpagina's houden hun witte tekst */
+.prose-pagina a.knop{color:#fff;text-decoration:none}
+.prose-pagina .knop strong{color:#fff}
+.prose-pagina .knop span{color:rgba(255,255,255,.85)}
