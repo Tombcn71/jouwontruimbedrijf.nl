@@ -16,7 +16,7 @@ export default async function Voorwaarden() {
     <ProsePagina titel="Algemene voorwaarden" crumb="Algemene voorwaarden" href="/algemene-voorwaarden" intro="Deze voorwaarden gelden voor het leeghalen van woningen via onze website. Laatst bijgewerkt op 18 december 2026.">
       <h2>1. Wie zijn wij?</h2>
       <p>
-        {b.naam} is een handelsnaam van {b.juridisch}, {b.adres}. Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Met &quot;wij&quot; bedoelen we {b.naam} en het bedrijf dat de ontruiming uitvoert. Met &quot;je&quot; bedoelen we degene die de woning laat ontruimen.
+        {b.naam} wordt aangeboden door {b.juridisch}, {b.adres}. Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Met &quot;wij&quot; bedoelen we {b.naam} en het bedrijf dat de ontruiming uitvoert. Met &quot;je&quot; bedoelen we degene die de woning laat ontruimen.
       </p>
 
       <h2>2. Prijsindicatie en offerte</h2>

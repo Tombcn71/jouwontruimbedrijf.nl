@@ -16,7 +16,7 @@ export default async function Privacy() {
     <ProsePagina titel="Privacyverklaring" crumb="Privacyverklaring" href="/privacyverklaring" intro="Hier lees je welke gegevens we verwerken als je een prijs aanvraagt of een ontruiming boekt, waarom we dat doen en wat je rechten zijn. Laatst bijgewerkt op 18 december 2026.">
       <h2>1. Wie is verantwoordelijk?</h2>
       <p>
-        {b.naam} is een handelsnaam van {b.juridisch}, {b.adres}. {b.naam} is verantwoordelijk voor de verwerking van je gegevens op deze website. Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a> of {PHONE_DISPLAY}.
+        {b.naam} wordt aangeboden door {b.juridisch}, {b.adres}. {b.juridisch} is verantwoordelijk voor de verwerking van je gegevens op deze website. Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a> of {PHONE_DISPLAY}.
       </p>
 
       <h2>2. Welke gegevens verwerken we?</h2>
@@ -24,6 +24,7 @@ export default async function Privacy() {
         <li><strong>Contactgegevens:</strong> je naam, e-mailadres en telefoonnummer.</li>
         <li><strong>Gegevens over de woning:</strong> het adres of de postcode en het huisnummer, de verdieping, of er een lift is, en de gewenste datum.</li>
         <li><strong>Foto&apos;s van de woning:</strong> die je zelf uploadt om een prijs te zien. Op foto&apos;s kan persoonlijke informatie staan, zoals post, foto&apos;s aan de muur of papieren. Maak daarom liever geen foto&apos;s van personen of van documenten.</li>
+        <li><strong>Berichten aan ons:</strong> wat je invult in het contactformulier, zoals je naam, e-mailadres, telefoonnummer en je vraag.</li>
         <li><strong>Gegevens over je aanvraag:</strong> de prijsindicatie, de offerte, de boeking, de factuur en je berichten aan ons.</li>
       </ul>
 
