@@ -9,6 +9,7 @@ import { InvoiceView, invoiceColor } from "@/app/(app)/dashboard/_invoice/invoic
 import { formatDate, formatDateTime, formatEuroCents } from "@/lib/format";
 import { confirmBooking } from "./actions";
 import { OfferteDelen } from "./offerte-delen";
+import { WhatsAppOntvangen } from "./whatsapp-ontvangen";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Je offerte", robots: { index: false } };
@@ -106,6 +107,9 @@ export default async function BookingPage({
               Bedankt voor je aanvraag. Hieronder vind je je offerte. Mocht je nog vragen hebben, neem dan gerust contact met ons op.
             </p>
           </div>
+          {!closed && lead.acceptToken && process.env.WHATSAPP_BUSINESS_NUMBER && (
+            <WhatsAppOntvangen leadId={lead.id} token={lead.acceptToken} nummer={process.env.WHATSAPP_BUSINESS_NUMBER} />
+          )}
         </section>
 
         {/* Prijs */}

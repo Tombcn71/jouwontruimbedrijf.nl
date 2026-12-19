@@ -290,7 +290,7 @@ export async function POST(request: Request) {
 
   // WhatsApp: alleen als de klant daar zelf voor koos. Een fout hier mag de offerte nooit blokkeren.
   let whatsappSent = false;
-  if (parsed.whatsappOptIn && !demo) {
+  if (parsed.whatsappOptIn && !demo && process.env.NEXT_PUBLIC_WHATSAPP_MODE !== "link") {
     // Welke gegevens het sjabloon verwacht, in volgorde: WHATSAPP_TEMPLATE_VARS="naam,link" (standaard).
     const waga: Record<string, string> = { naam: parsed.customer.name.split(/\s+/)[0], link: acceptUrl ?? "" };
     const vars = (process.env.WHATSAPP_TEMPLATE_VARS ?? "naam,link").split(",").map((v) => v.trim()).filter(Boolean);

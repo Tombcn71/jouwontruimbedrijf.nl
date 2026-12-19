@@ -1,4 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { getLeadForBooking, getRecentLeadByWhatsAppNumber, bookingUrl } from "@/lib/leads";
+import { leesOfferteRef, sendWhatsAppText, toWhatsAppNumber } from "@/lib/whatsapp";
 
 export const runtime = "nodejs";
 
@@ -24,5 +26,24 @@ export async function POST(request: Request) {
     if (a.length !== b.length || !timingSafeEqual(a, b)) return new Response("Ongeldig.", { status: 401 });
   }
   console.log("[whatsapp-webhook]", body.slice(0, 2000));
+  // Stuurt een klant ons via de knop op de offertepagina een bericht met zijn referentie, dan sturen we de link naar zijn offerte terug.
+  try {
+    const data = JSON.parse(body) as { entry?: { changes?: { value?: { messages?: { from?: string; type?: string; text?: { body?: string } }[] } }[] }[] };
+    for (const entry of data.entry ?? []) for (const change of entry.changes ?? []) for (const m of change.value?.messages ?? []) {
+      if (m.type !== "text" || !m.from || !m.text?.body) continue;
+      const ref = leesOfferteRef(m.text.body);
+      const vraagtOfferte = /stuur\s+mij\s+mijn\s+offerte/i.test(m.text.body);
+      if (!ref && !vraagtOfferte) continue;
+      // Met referentie (knop op de offertepagina) of op telefoonnummer (bericht dat bij het versturen van de aanvraag opende).
+      const lead = ref ? await getLeadForBooking(ref.leadId, ref.token) : await getRecentLeadByWhatsAppNumber(m.from, toWhatsAppNumber);
+      const url = lead ? bookingUrl(lead) : null;
+      if (!lead || !url) continue;
+      const voornaam = lead.customerName.split(/\s+/)[0];
+      const r = await sendWhatsAppText({ to: m.from, body: `Hoi ${voornaam}, hier is je offerte van Jouw Ontruimbedrijf:\n${url}\n\nJe ziet je prijs en kiest zelf de datum. Heb je een vraag? Stuur ons gerust een bericht.` });
+      if (!r.ok) console.warn("[whatsapp] offerte-antwoord niet verstuurd:", r.reden);
+    }
+  } catch (e) {
+    console.warn("[whatsapp-webhook] verwerken mislukt:", e instanceof Error ? e.message : e);
+  }
   return new Response("ok", { status: 200 });
 }

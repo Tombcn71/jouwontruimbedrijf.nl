@@ -737,6 +737,13 @@ export function MoveFlow({
   };
 
   async function submit() {
+    // WhatsApp-methode zonder sjabloon: op het moment van versturen opent WhatsApp met het bericht al klaar (dit moet direct in de klik gebeuren,
+    // anders blokkeert de browser het). De klant tikt op verzenden en onze webhook stuurt de link naar zijn offerte terug.
+    if (isClearance && waOptIn && !demo && process.env.NEXT_PUBLIC_WHATSAPP_MODE === "link" && process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) {
+      try {
+        window.open(`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent("Hoi, stuur mij mijn offerte.")}`, "_blank");
+      } catch {}
+    }
     setSubmitting(true);
     setError(null);
     // Bij een echte aanvraag gaan we naar de offerte: de knop blijft dan op "wordt berekend"

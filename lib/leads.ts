@@ -188,3 +188,11 @@ export async function getLeadStats(companyId: string): Promise<LeadStats> {
     }
   );
 }
+
+
+/** Laatste offerte (afgelopen 24 uur) van dit telefoonnummer, gevonden op nummer zoals WhatsApp het geeft (bijv. 31612345678). */
+export async function getRecentLeadByWhatsAppNumber(waNummer: string, toNummer: (tel: string) => string | null): Promise<Lead | null> {
+  const sinds = new Date(Date.now() - 24 * 3600 * 1000);
+  const rows = await db.select().from(leads).where(sql`${leads.createdAt} > ${sinds}`).orderBy(desc(leads.createdAt)).limit(200);
+  return rows.find((l) => l.customerPhone && toNummer(l.customerPhone) === waNummer && l.acceptToken) ?? null;
+}
