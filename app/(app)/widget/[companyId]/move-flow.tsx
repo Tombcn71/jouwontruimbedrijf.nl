@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
+import { toWhatsAppNumber } from "@/lib/whatsapp";
 import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { LeadSource } from "@/lib/leads";
 import { isValidPhone } from "@/lib/phone";
@@ -289,7 +290,6 @@ export function MoveFlow({
   const [email, setEmail] = useState(
     demo ? demoContact?.email || "" : preview ? "test@voorbeeld.nl" : "",
   );
-  const [waOptIn, setWaOptIn] = useState(false);
   const [phone, setPhone] = useState(
     demo
       ? demoContact?.phone && isValidPhone(demoContact.phone) ? demoContact.phone : ""
@@ -737,11 +737,12 @@ export function MoveFlow({
   };
 
   async function submit() {
-    // WhatsApp-methode zonder sjabloon: op het moment van versturen opent WhatsApp met het bericht al klaar (dit moet direct in de klik gebeuren,
-    // anders blokkeert de browser het). De klant tikt op verzenden en onze webhook stuurt de link naar zijn offerte terug.
-    if (isClearance && waOptIn && !demo && process.env.NEXT_PUBLIC_WHATSAPP_MODE === "link" && process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) {
+    // WhatsApp zonder Meta: bij het versturen openen we meteen een leeg venster (dat moet in de klik zelf, anders blokkeert de browser het).
+    // Zodra de offerte klaar is, laden we daarin een WhatsApp-chat met het eigen nummer van de klant, met de link al in het bericht.
+    let waVenster: Window | null = null;
+    if (isClearance && !demo && process.env.NEXT_PUBLIC_WHATSAPP_MODE === "link") {
       try {
-        window.open(`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent("Hoi, stuur mij mijn offerte.")}`, "_blank");
+        waVenster = window.open("", "_blank");
       } catch {}
     }
     setSubmitting(true);
@@ -770,7 +771,7 @@ export function MoveFlow({
             companyId: company.id,
             source,
             customer: { name, email, phone },
-            whatsappOptIn: waOptIn,
+            whatsappOptIn: false,
             ...(demo ? { prospect } : {}),
             details,
             works: {
@@ -834,6 +835,16 @@ export function MoveFlow({
       // (de laag op de site van de ontruimer). Relatief pad, zodat het op elk domein werkt.
       // Demo, preview en Test je tarieven hebben geen acceptUrl en tonen het resultaat hier.
       const offerteUrl = (data as Result).acceptUrl;
+      if (waVenster) {
+        const eigenNummer = toWhatsAppNumber(phone);
+        if (offerteUrl && eigenNummer) {
+          const link = new URL(offerteUrl, window.location.origin).toString();
+          const tekst = `Hoi ${name.split(/\s+/)[0]}, hier is je offerte van Jouw Ontruimbedrijf: ${link}`;
+          waVenster.location.href = `https://wa.me/${eigenNummer}?text=${encodeURIComponent(tekst)}`;
+        } else {
+          waVenster.close();
+        }
+      }
       if (offerteUrl) {
         try {
           sessionStorage.removeItem(draftKey); // offerte verstuurd: concept opruimen
@@ -1583,12 +1594,7 @@ export function MoveFlow({
           </span>
         )}
       </label>
-      {isClearance && (
-        <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-700">
-          <input type="checkbox" checked={waOptIn} onChange={(e) => setWaOptIn(e.target.checked)} className="mt-0.5 size-4" />
-          <span>Stuur mijn offerte ook via WhatsApp</span>
-        </label>
-      )}
+
         </>
       )}
     </div>

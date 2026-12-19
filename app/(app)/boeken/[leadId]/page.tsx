@@ -10,6 +10,7 @@ import { formatDate, formatDateTime, formatEuroCents } from "@/lib/format";
 import { confirmBooking } from "./actions";
 import { OfferteDelen } from "./offerte-delen";
 import { WhatsAppOntvangen } from "./whatsapp-ontvangen";
+import { toWhatsAppNumber } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Je offerte", robots: { index: false } };
@@ -107,8 +108,8 @@ export default async function BookingPage({
               Bedankt voor je aanvraag. Hieronder vind je je offerte. Mocht je nog vragen hebben, neem dan gerust contact met ons op.
             </p>
           </div>
-          {!closed && lead.acceptToken && process.env.WHATSAPP_BUSINESS_NUMBER && (
-            <WhatsAppOntvangen leadId={lead.id} token={lead.acceptToken} nummer={process.env.WHATSAPP_BUSINESS_NUMBER} />
+          {!closed && deelUrl && toWhatsAppNumber(lead.customerPhone ?? "") && (
+            <WhatsAppOntvangen voornaam={lead.customerName.split(/\s+/)[0]} url={deelUrl} nummer={toWhatsAppNumber(lead.customerPhone ?? "") as string} />
           )}
         </section>
 
