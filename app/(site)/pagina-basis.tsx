@@ -2,22 +2,11 @@ import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "./chrome";
 import { Breadcrumbs } from "./breadcrumbs";
 import { JsonLd, BEDRIJF_LD } from "./json-ld";
-import { getSoleCompany } from "@/lib/companies";
+import { BEDRIJF_ADRES, BEDRIJF_JURIDISCH } from "@/lib/site";
 
-/** Gegevens van het bedrijf uit het dashboard (Bedrijf). Ontbrekende velden worden weggelaten, nooit verzonnen. */
+/** Gegevens van het bedrijf achter de website. */
 export async function bedrijfsGegevens() {
-  try {
-    const c = await getSoleCompany();
-    const adres = c?.baseAddress ?? null;
-    return {
-      naam: "Jouw Ontruimbedrijf",
-      kvk: c?.kvkNumber || null,
-      btw: c?.vatNumber || null,
-      adres: adres && c?.basePostcode ? adres : null,
-    };
-  } catch {
-    return { naam: "Jouw Ontruimbedrijf", kvk: null, btw: null, adres: null };
-  }
+  return { naam: "Jouw Ontruimbedrijf", juridisch: BEDRIJF_JURIDISCH, adres: BEDRIJF_ADRES };
 }
 
 export function ProsePagina({ titel, crumb, href, intro, children }: { titel: string; crumb: string; href: string; intro?: string; children: ReactNode }) {

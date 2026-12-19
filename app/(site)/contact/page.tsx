@@ -24,10 +24,9 @@ export default async function Contact() {
 
       <h2>Bedrijfsgegevens</h2>
       <ul>
-        <li><strong>Naam:</strong> {b.naam}</li>
-        {b.adres && <li><strong>Adres:</strong> {b.adres}</li>}
-        {b.kvk && <li><strong>KvK-nummer:</strong> {b.kvk}</li>}
-        {b.btw && <li><strong>Btw-nummer:</strong> {b.btw}</li>}
+        <li><strong>Handelsnaam:</strong> {b.naam}</li>
+        <li><strong>Ingeschreven als:</strong> {b.juridisch}</li>
+        <li><strong>Adres:</strong> {b.adres}</li>
         <li><strong>Werkgebied:</strong> Zuid-Holland, Noord-Holland en Utrecht. <a href="/werkgebied">Bekijk alle steden en wijken</a>.</li>
       </ul>
 

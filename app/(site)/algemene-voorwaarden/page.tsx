@@ -16,7 +16,7 @@ export default async function Voorwaarden() {
     <ProsePagina titel="Algemene voorwaarden" crumb="Algemene voorwaarden" href="/algemene-voorwaarden" intro="Deze voorwaarden gelden voor het leeghalen van woningen via onze website. Laatst bijgewerkt op 18 december 2026.">
       <h2>1. Wie zijn wij?</h2>
       <p>
-        {b.naam}{b.kvk ? `, KvK-nummer ${b.kvk}` : ""}{b.btw ? `, btw-nummer ${b.btw}` : ""}. Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Met &quot;wij&quot; bedoelen we {b.naam} en het bedrijf dat de ontruiming uitvoert. Met &quot;je&quot; bedoelen we degene die de woning laat ontruimen.
+        {b.naam} is een handelsnaam van {b.juridisch}, {b.adres}. Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Met &quot;wij&quot; bedoelen we {b.naam} en het bedrijf dat de ontruiming uitvoert. Met &quot;je&quot; bedoelen we degene die de woning laat ontruimen.
       </p>
 
       <h2>2. Prijsindicatie en offerte</h2>
@@ -55,7 +55,7 @@ export default async function Voorwaarden() {
       <p>Hoe we met je gegevens omgaan, lees je in onze <a href="/privacyverklaring">privacyverklaring</a>.</p>
 
       <h2>11. Toepasselijk recht</h2>
-      <p>Op deze voorwaarden en op onze overeenkomsten is Nederlands recht van toepassing.</p>
+      <p>Op deze voorwaarden en op onze overeenkomsten is Nederlands recht van toepassing. De dwingende regels ter bescherming van consumenten blijven altijd gelden.</p>
     </ProsePagina>
   );
 }

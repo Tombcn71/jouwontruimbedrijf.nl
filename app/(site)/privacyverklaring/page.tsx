@@ -16,8 +16,7 @@ export default async function Privacy() {
     <ProsePagina titel="Privacyverklaring" crumb="Privacyverklaring" href="/privacyverklaring" intro="Hier lees je welke gegevens we verwerken als je een prijs aanvraagt of een ontruiming boekt, waarom we dat doen en wat je rechten zijn. Laatst bijgewerkt op 18 december 2026.">
       <h2>1. Wie is verantwoordelijk?</h2>
       <p>
-        {b.naam} is verantwoordelijk voor de verwerking van je gegevens op deze website.
-        {b.kvk ? ` KvK-nummer: ${b.kvk}.` : ""}{b.adres ? ` Adres: ${b.adres}.` : ""} Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a> of {PHONE_DISPLAY}.
+        {b.naam} is een handelsnaam van {b.juridisch}, {b.adres}. {b.naam} is verantwoordelijk voor de verwerking van je gegevens op deze website. Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a> of {PHONE_DISPLAY}.
       </p>
 
       <h2>2. Welke gegevens verwerken we?</h2>
@@ -75,7 +74,7 @@ export default async function Privacy() {
         <li>de verwerking te beperken of er bezwaar tegen te maken,</li>
         <li>je gegevens in een gangbaar formaat mee te krijgen.</li>
       </ul>
-      <p>Mail ons op <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We reageren zo snel mogelijk, en uiterlijk binnen een maand. Ben je niet tevreden over hoe wij met je gegevens omgaan, dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+      <p>Mail ons op <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We reageren zo snel mogelijk, en uiterlijk binnen een maand. Ben je niet tevreden over hoe wij met je gegevens omgaan, dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" rel="noopener">Autoriteit Persoonsgegevens</a> in Nederland, of bij de Spaanse toezichthouder, de <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
 
       <h2>10. Wijzigingen</h2>
       <p>Wijzigen we deze verklaring, dan zetten we de nieuwe versie op deze pagina, met de datum van de laatste wijziging bovenaan.</p>
