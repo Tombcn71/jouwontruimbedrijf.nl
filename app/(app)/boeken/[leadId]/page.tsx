@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check, Download, Phone } from "lucide-react";
 import { getCompanyById } from "@/lib/companies";
-import { bookingUrl, getLeadForBooking } from "@/lib/leads";
+import { bookingUrl, shortBookingUrl, getLeadForBooking } from "@/lib/leads";
 import { offerteGeldigTot, offerteReferentie } from "@/lib/offerte";
 import { invoiceFromLead } from "@/lib/invoices";
 import { InvoiceView, invoiceColor } from "@/app/(app)/dashboard/_invoice/invoice-view";
@@ -11,6 +11,7 @@ import { confirmBooking } from "./actions";
 import { OfferteDelen } from "./offerte-delen";
 import { WhatsAppOntvangen } from "./whatsapp-ontvangen";
 import { toWhatsAppNumber } from "@/lib/whatsapp";
+import { offerteWhatsAppTekst } from "@/lib/offerte-bericht";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Je offerte", robots: { index: false } };
@@ -203,7 +204,11 @@ export default async function BookingPage({
       </div>
 
       {!closed && deelUrl && toWhatsAppNumber(lead.customerPhone ?? "") && (
-        <WhatsAppOntvangen leadId={lead.id} voornaam={lead.customerName.split(/\s+/)[0]} url={deelUrl} nummer={toWhatsAppNumber(lead.customerPhone ?? "") as string} />
+        <WhatsAppOntvangen
+          leadId={lead.id}
+          nummer={toWhatsAppNumber(lead.customerPhone ?? "") as string}
+          tekst={offerteWhatsAppTekst({ voornaam: lead.customerName.split(/\s+/)[0], totalCents: lead.totalCents, moveDate: lead.moveDate, url: shortBookingUrl(lead) ?? deelUrl })}
+        />
       )}
       {deelUrl && <OfferteDelen url={deelUrl} bedrijf={company.name} kleur={kleur} />}
     </div>

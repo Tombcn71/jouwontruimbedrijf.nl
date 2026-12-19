@@ -18,7 +18,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/boeken/[leadId]/
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${offerteBestandsnaam(lead)}"`,
+      "Content-Disposition": `inline; filename="${offerteBestandsnaam(lead)}"`,
       "Cache-Control": "private, no-store",
       "X-Robots-Tag": "noindex",
     },

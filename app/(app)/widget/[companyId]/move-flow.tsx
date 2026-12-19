@@ -2,6 +2,7 @@
 
 import { track } from "@vercel/analytics";
 import { toWhatsAppNumber } from "@/lib/whatsapp";
+import { offerteWhatsAppTekst } from "@/lib/offerte-bericht";
 import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { LeadSource } from "@/lib/leads";
 import { isValidPhone } from "@/lib/phone";
@@ -132,6 +133,8 @@ type Result = {
   emailSent: boolean;
   /** Link "Ja, ik wil boeken" (niet bij demo/preview). */
   acceptUrl?: string | null;
+  /** Korte link voor WhatsApp. */
+  shortUrl?: string | null;
   /** Wagens, ploeg en uren (verhuizen); voor het slotscherm van de demo. */
   planning?: MovePlanning;
 };
@@ -838,8 +841,8 @@ export function MoveFlow({
       if (waVenster) {
         const eigenNummer = toWhatsAppNumber(phone);
         if (offerteUrl && eigenNummer) {
-          const link = new URL(offerteUrl, window.location.origin).toString();
-          const tekst = `Hoi ${name.split(/\s+/)[0]}, hier is je offerte van Jouw Ontruimbedrijf: ${link}`;
+          const link = (data as Result).shortUrl || new URL(offerteUrl, window.location.origin).toString();
+          const tekst = offerteWhatsAppTekst({ voornaam: name.split(/\s+/)[0], totalCents: (data as Result).totalCents, moveDate, url: link });
           waVenster.location.href = `https://wa.me/${eigenNummer}?text=${encodeURIComponent(tekst)}`;
           // Onthouden dat de offerte al naar WhatsApp is gegaan: de zwevende knop op de offertepagina verdwijnt dan.
           try {
@@ -871,7 +874,7 @@ export function MoveFlow({
   }
 
   const inputCls =
-    "w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5";
+    "w-full rounded-xl border border-slate-300 px-4 py-3 text-base outline-none focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5";
 
   const stepperControl = (value: string, onChange: (v: string) => void, min = 0) => {
     const n = Number(value) || 0;
@@ -961,7 +964,7 @@ export function MoveFlow({
       <div className="text-center">
         {!roomPickerOpen && preview ? (
           <>
-            <h2 className="text-3xl font-bold tracking-tight">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
               Test je{" "}
               <span className="text-(--accent)">
                 tarieven
@@ -974,7 +977,7 @@ export function MoveFlow({
           </>
         ) : !roomPickerOpen ? (
           <>
-            <h2 className="text-3xl font-bold tracking-tight">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
               <span className="text-(--accent)">
                 Scan
               </span>{" "}
@@ -1001,7 +1004,7 @@ export function MoveFlow({
             >
               ‹ Andere woning
             </button>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
               <span className="text-(--accent)">
                 {sampleHome.title}
               </span>{" "}
@@ -1029,7 +1032,7 @@ export function MoveFlow({
                 ‹ Andere methode
               </button>
             )}
-            <h2 className="mt-2 text-3xl font-bold tracking-tight">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
               Maak foto&apos;s van elke{" "}
               <span className="text-(--accent)">
                 ruimte
@@ -1405,7 +1408,7 @@ export function MoveFlow({
       <span className={`mx-auto flex size-16 items-center justify-center rounded-full text-white ${ACCENT_BG}`}>
         <CircleCheck className="size-8" />
       </span>
-      <h2 className="mt-5 text-3xl font-bold tracking-tight">
+      <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
         Je verhuizing is <span className="text-(--accent)">geboekt!</span>
       </h2>
       <p className="mt-3 font-semibold">{gekozenVerhuizer.name}</p>
@@ -1435,7 +1438,7 @@ export function MoveFlow({
     <div className="space-y-4">
       {marktKeuze && fase === "lijst" && (
         <div>
-          <h2 className="text-center text-3xl font-bold tracking-tight">
+          <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
             Kies je <span className="text-(--accent)">verhuizer</span>
           </h2>
           {!verhuizers ? (
@@ -1517,7 +1520,7 @@ export function MoveFlow({
       )}
       {marktKeuze && fase === "contact" && gekozenVerhuizer && (
         <div>
-          <h2 className="text-center text-3xl font-bold tracking-tight">
+          <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
             Bijna <span className="text-(--accent)">geboekt</span>
           </h2>
           <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-center text-sm">
@@ -1546,7 +1549,7 @@ export function MoveFlow({
         <>
       {chrome && (
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             {onspot ? "Gegevens van de " : "Jouw "}
             <span className="text-(--accent)">
               {onspot ? "klant" : "gegevens"}
@@ -1609,7 +1612,7 @@ export function MoveFlow({
   const inventarisBody = (
     <div className="space-y-5">
       <div className="text-center">
-        <h2 className="text-3xl font-bold tracking-tight">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
           Check {onspot ? "de" : "je"}{" "}
           <span className="text-(--accent)">
             inboedel
@@ -1793,7 +1796,7 @@ export function MoveFlow({
     <div className="space-y-5">
       {chrome && (
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             {isClearance ? "Waar is de " : onspot ? "Waar gaat de " : "Waar ga je "}
             <span className="text-(--accent)">
               {isClearance ? "ontruiming" : onspot ? "klant" : "naartoe"}
@@ -1875,7 +1878,7 @@ export function MoveFlow({
           We stemmen de definitieve datum met je af.
         </span>
         <input
-          className={`${inputCls} mt-2`}
+          className={`${inputCls} mt-2 block h-12 min-w-0 max-w-full appearance-none text-left text-base [&::-webkit-date-and-time-value]:text-left`}
           type="date"
           min={todayIso}
           value={moveDate}
@@ -1919,7 +1922,7 @@ export function MoveFlow({
     <div className="space-y-3">
       {chrome && (
         <div className="mb-2 text-center">
-          <h2 className="text-3xl font-bold tracking-tight">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             {onspot ? "Wat" : "Nog wat"}{" "}
             <span className="text-(--accent)">
               extra&apos;s
@@ -2376,7 +2379,7 @@ export function MoveFlow({
     }
 
     return (
-      <div className="flex h-dvh flex-col bg-white px-5 py-4 text-slate-900">
+      <div className="flex h-dvh flex-col bg-white px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-slate-900">
         {hiddenFileInput}
 
         {/* Topbalk */}
@@ -2426,7 +2429,7 @@ export function MoveFlow({
           </div>
         )}
 
-        <div ref={stepScrollRef} className="flex-1 overflow-y-auto pb-4 pt-16">
+        <div ref={stepScrollRef} className="flex-1 overflow-y-auto pb-4 pt-6 sm:pt-16">
           {step === 0 && fancyFotosBody}
           {step === 1 && inventarisBody}
           {step === 2 && adressenBody}

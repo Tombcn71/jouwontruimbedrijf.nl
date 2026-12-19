@@ -196,3 +196,24 @@ export async function getRecentLeadByWhatsAppNumber(waNummer: string, toNummer: 
   const rows = await db.select().from(leads).where(sql`${leads.createdAt} > ${sinds}`).orderBy(desc(leads.createdAt)).limit(200);
   return rows.find((l) => l.customerPhone && toNummer(l.customerPhone) === waNummer && l.acceptToken) ?? null;
 }
+
+
+/** Korte offerte-link voor WhatsApp: code uit het begin van het offerte-id en de sleutel, zodat de link kort blijft. */
+export function shortBookingUrl(lead: Pick<Lead, "id" | "acceptToken">): string | null {
+  if (!lead.acceptToken) return null;
+  const code = lead.id.replace(/-/g, "").slice(0, 8) + lead.acceptToken.replace(/-/g, "").slice(0, 12);
+  return `${appUrl()}/o/${code}`;
+}
+
+/** Lead via de korte code; null als er geen of meer dan één past. */
+export async function getLeadByShortCode(code: string): Promise<Lead | null> {
+  if (!/^[0-9a-f]{20}$/i.test(code)) return null;
+  const idDeel = code.slice(0, 8).toLowerCase();
+  const tokenDeel = code.slice(8).toLowerCase();
+  const rows = await db
+    .select()
+    .from(leads)
+    .where(and(sql`replace(${leads.id}::text, '-', '') like ${idDeel + "%"}`, sql`replace(${leads.acceptToken}, '-', '') like ${tokenDeel + "%"}`))
+    .limit(2);
+  return rows.length === 1 ? rows[0] : null;
+}

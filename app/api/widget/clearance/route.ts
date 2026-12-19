@@ -8,6 +8,7 @@ import { isDemoCompany } from "@/lib/demo";
 import { bookingUrl, createLead } from "@/lib/leads";
 import { calculatePrice, clearanceTariffs, floorTypeRate, isRushDate } from "@/lib/pricing";
 import { sendQuoteEmails } from "@/lib/email";
+import { shortBookingUrl } from "@/lib/leads";
 import { sendWhatsAppTemplate } from "@/lib/whatsapp";
 import { approachKm } from "@/lib/route";
 import {
@@ -299,5 +300,5 @@ export async function POST(request: Request) {
     if (!wa.ok) console.warn("[whatsapp] niet verstuurd:", wa.reden);
   }
 
-  return json({ ...responseBody, emailSent: emailResult.sent, whatsappSent, acceptUrl });
+  return json({ ...responseBody, emailSent: emailResult.sent, whatsappSent, acceptUrl, shortUrl: shortBookingUrl(lead) });
 }
