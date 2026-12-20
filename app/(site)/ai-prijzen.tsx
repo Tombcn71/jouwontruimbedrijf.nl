@@ -72,9 +72,9 @@ export function AiPrijzen({ naam, extra, zonderLink }: { naam?: string; extra?: 
               <p className="mt-2 text-sm text-slate-700">
                 Google AI zegt:{" "}
                 <span className="whitespace-nowrap rounded-md bg-[#dcfce7] px-1.5 py-0.5 text-base font-bold text-[#166534]">{euro(lo)} – {euro(hi)}</span>
-                <span className="ml-1 whitespace-nowrap font-semibold text-[#166534]">
+                <span className="ml-1 font-semibold text-[#166534]">
                   · {Math.abs(verschil) <= 1 ? "wij rekenen het gemiddelde:" : `wij rekenen ${Math.abs(verschil)}% ${verschil < 0 ? "onder" : "boven"} gemiddeld:`}{" "}
-                  <span className="rounded-full bg-[#166534] px-2.5 py-0.5 text-base font-bold text-white">{euro(r.ons)}</span>
+                  <span className="inline-block whitespace-nowrap rounded-full bg-[#166534] px-2.5 py-0.5 text-base font-bold text-white">{euro(r.ons)}</span>
                 </span>
               </p>
             </div>

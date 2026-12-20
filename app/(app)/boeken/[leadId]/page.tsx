@@ -120,8 +120,8 @@ export default async function BookingPage({
           </div>
           {volume > 0 && (
             <div className="mt-4 flex items-baseline justify-between gap-4 rounded-xl bg-slate-50 px-4 py-3">
-              <span className="text-sm text-slate-600">Hoeveelheid spullen</span>
-              <span className="text-xl font-bold tabular-nums">{volume.toLocaleString("nl-NL", { maximumFractionDigits: 1 })} m³</span>
+              <span className="text-sm text-slate-600">Hoeveelheid inboedel</span>
+              <span className="text-xl font-bold tabular-nums">{Math.max(1, Math.ceil(volume)).toLocaleString("nl-NL")} m³</span>
             </div>
           )}
           <ul className="mt-4 divide-y divide-slate-100 text-sm">
@@ -182,20 +182,6 @@ export default async function BookingPage({
             </div>
           ) : (
             <>
-              <h2 className="font-bold">Klopt het en wil je doorgaan?</h2>
-              <p className="mt-1 text-sm text-slate-600">
-                Geef akkoord, dan neemt {company.name} contact met je op om de details te bevestigen.
-              </p>
-              <form action={confirmBooking} className="mt-4">
-                <input type="hidden" name="leadId" value={lead.id} />
-                <input type="hidden" name="t" value={token} />
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-(--accent) px-6 py-3.5 font-semibold text-white shadow-md transition hover:brightness-95"
-                >
-                  Ja, ik wil boeken
-                </button>
-              </form>
               {company.phone && (
                 <a href={`tel:${company.phone}`} className="mt-3 flex items-center justify-center gap-2 text-sm text-slate-600 underline">
                   <Phone className="size-4" /> Liever eerst even bellen? {company.phone}
