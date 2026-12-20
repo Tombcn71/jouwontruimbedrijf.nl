@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /**
- * Zwevende, ronde groene knop onderaan de offertepagina (volle breedte met marge, boven de deelbalk): opent WhatsApp met een chat naar het eigen nummer van de klant, bericht al klaar.
+ * Zwevende, ronde groene knop onderaan de offertepagina (volle breedte met marge, onderaan): opent WhatsApp met een chat naar het eigen nummer van de klant, bericht al klaar.
  * Geen Meta-sjabloon nodig. Zodra de offerte in WhatsApp is gezet, verdwijnt de knop, ook als je terugkomt (ook op iPhone).
  */
 export function WhatsAppOntvangen({ leadId, tekst, nummer }: { leadId: string; tekst: string; nummer: string }) {
@@ -31,7 +31,7 @@ export function WhatsAppOntvangen({ leadId, tekst, nummer }: { leadId: string; t
   if (!zichtbaar) return null;
   const href = `https://wa.me/${nummer}?text=${encodeURIComponent(tekst)}`;
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[80px] z-50 px-4 print:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom,0px))] print:hidden">
       <a
         href={href}
         target="_blank"

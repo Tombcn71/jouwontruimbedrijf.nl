@@ -4,7 +4,6 @@ import { ArrowRight, CalendarDays, Inbox, Lock, Phone, Trophy, Wallet } from "lu
 import { requireCompany } from "@/lib/current-company";
 import { getLeadStats, listLeadsForCompany } from "@/lib/leads";
 import { isLeadLocked } from "@/lib/plans";
-import { profileGaps } from "@/lib/profile-check";
 import { formatEuroCents, formatDateTime } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,8 +34,6 @@ export default async function DashboardOverviewPage() {
     listLeadsForCompany(company.id, 5),
   ]);
   const teBellen = (await listLeadsForCompany(company.id, 100)).filter((l) => l.status === "akkoord");
-
-  const gaps = profileGaps(company);
 
   const kpis = [
     { label: "Boekingen totaal", value: String(stats.total), icon: Inbox },
@@ -76,29 +73,6 @@ export default async function DashboardOverviewPage() {
                       <Phone className="size-4" /> Bel {l.customerPhone}
                     </a>
                   )}
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-      )}
-
-      {stats.total > 0 && gaps.length > 0 && (
-        <Card className="mb-4 border-amber-300 bg-amber-50">
-          <CardHeader>
-            <CardTitle>Maak je gegevens af</CardTitle>
-            <CardDescription className="text-slate-800">
-              Dit heb je nodig voor je offertes en facturen.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-2">
-              {gaps.map((g) => (
-                <li key={g.key}>
-                  <Link href={g.href} className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm font-medium ring-1 ring-amber-200">
-                    {g.label}
-                    <ArrowRight className="size-4 text-muted-foreground" />
-                  </Link>
                 </li>
               ))}
             </ul>

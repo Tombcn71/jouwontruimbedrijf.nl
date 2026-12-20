@@ -8,7 +8,6 @@ import { invoiceFromLead } from "@/lib/invoices";
 import { InvoiceView, invoiceColor } from "@/app/(app)/dashboard/_invoice/invoice-view";
 import { formatDate, formatDateTime, formatEuroCents } from "@/lib/format";
 import { confirmBooking } from "./actions";
-import { OfferteDelen } from "./offerte-delen";
 import { WhatsAppOntvangen } from "./whatsapp-ontvangen";
 import { toWhatsAppNumber } from "@/lib/whatsapp";
 import { offerteWhatsAppTekst } from "@/lib/offerte-bericht";
@@ -70,7 +69,7 @@ export default async function BookingPage({
   const volume = Number(lead.totalVolumeM3);
 
   return (
-    <div className="min-h-dvh bg-slate-100 px-4 pt-6 pb-44 text-slate-900 sm:pt-10" style={{ "--accent": kleur } as React.CSSProperties}>
+    <div className="min-h-dvh bg-slate-100 px-4 pt-6 pb-32 text-slate-900 sm:pt-10" style={{ "--accent": kleur } as React.CSSProperties}>
       <div className="mx-auto max-w-2xl space-y-4 duration-500 animate-in fade-in lg:max-w-4xl">
         {/* Kop: bedrijf en offertegegevens */}
         <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
@@ -209,7 +208,6 @@ export default async function BookingPage({
           tekst={offerteWhatsAppTekst({ voornaam: lead.customerName.split(/\s+/)[0], totalCents: lead.totalCents, moveDate: lead.moveDate, url: shortBookingUrl(lead) ?? deelUrl })}
         />
       )}
-      {deelUrl && <OfferteDelen url={deelUrl} bedrijf={company.name} kleur={kleur} />}
     </div>
   );
 }

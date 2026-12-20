@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { createContext, useActionState, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { AdresZoek } from "@/app/_components/adres-zoek";
@@ -19,6 +19,9 @@ import { Label } from "@/components/ui/label";
 
 const initialState: SettingsFormState = { status: "idle" };
 
+/** De laatst verstuurde waarden: het formulier springt na opslaan (ook bij een fout) niet terug naar de oude of lege waarde. */
+const WaardenCtx = createContext<Record<string, string>>({});
+
 function Field({
   label,
   name,
@@ -34,10 +37,12 @@ function Field({
   type?: string;
   hint?: string;
 }) {
+  const vals = useContext(WaardenCtx);
+  const waarde = vals[name] ?? defaultValue;
   return (
     <div className="grid gap-1.5">
       <Label htmlFor={name}>{label}</Label>
-      <Input id={name} type={type} name={name} defaultValue={defaultValue} aria-invalid={!!error} />
+      <Input key={waarde ?? ""} id={name} type={type} name={name} defaultValue={waarde} aria-invalid={!!error} />
       {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
       {error ? <p className="text-xs text-destructive">{error}</p> : null}
     </div>
@@ -67,6 +72,7 @@ export function SettingsForm({ company }: { company: Company }) {
   }, []);
 
   return (
+    <WaardenCtx.Provider value={state.values ?? {}}>
     <form action={formAction} className="space-y-4">
       <Card>
         <CardHeader>
@@ -125,7 +131,7 @@ export function SettingsForm({ company }: { company: Company }) {
                         type="radio"
                         name="defaultExecutor"
                         value={i}
-                        defaultChecked={(company.defaultExecutor ?? 0) === i}
+                        defaultChecked={state.values?.defaultExecutor !== undefined ? Number(state.values.defaultExecutor) === i : (company.defaultExecutor ?? 0) === i}
                       />
                       Voert standaard uit
                     </label>
@@ -225,5 +231,6 @@ export function SettingsForm({ company }: { company: Company }) {
         )}
       </div>
     </form>
+    </WaardenCtx.Provider>
   );
 }

@@ -37,6 +37,8 @@ export type SettingsFormState = {
   status: "idle" | "success" | "error";
   message?: string;
   errors?: Record<string, string>;
+  /** De ingevulde waarden, zodat het formulier ze behoudt (ook bij een foutmelding). */
+  values?: Record<string, string>;
 };
 
 export async function updateCompany(
@@ -44,6 +46,8 @@ export async function updateCompany(
   formData: FormData,
 ): Promise<SettingsFormState> {
   const company = await requireAdminCompany();
+  const values: Record<string, string> = {};
+  for (const [k, v] of formData.entries()) if (typeof v === "string") values[k] = v;
 
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
@@ -51,7 +55,7 @@ export async function updateCompany(
     for (const issue of parsed.error.issues) {
       errors[String(issue.path[0])] = issue.message;
     }
-    return { status: "error", message: "Controleer de gemarkeerde velden.", errors };
+    return { status: "error", message: "Controleer de gemarkeerde velden.", errors, values };
   }
 
   const d = parsed.data;
@@ -63,6 +67,8 @@ export async function updateCompany(
   let defaultExecutor = 0;
   for (const i of [0, 1]) {
     const name = String(formData.get(`ex${i}Name`) ?? "").trim().slice(0, 120);
+    const kvk0 = String(formData.get(`ex${i}Kvk`) ?? "").trim(), vat0 = String(formData.get(`ex${i}Vat`) ?? "").trim(), iban0 = String(formData.get(`ex${i}Iban`) ?? "").trim();
+    if (!name && (kvk0 || vat0 || iban0)) { exErrors[`ex${i}Name`] = "Vul de naam van het bedrijf in, anders kunnen we de gegevens niet opslaan."; continue; }
     if (!name) continue;
     const kvk = String(formData.get(`ex${i}Kvk`) ?? "").replace(/\s/g, "");
     const vat = String(formData.get(`ex${i}Vat`) ?? "").replace(/[\s.]/g, "").toUpperCase();
@@ -74,7 +80,7 @@ export async function updateCompany(
     executors.push({ name, kvkNumber: kvk, vatNumber: vat, iban });
   }
   if (Object.keys(exErrors).length > 0) {
-    return { status: "error", message: "Controleer de gemarkeerde velden.", errors: exErrors };
+    return { status: "error", message: "Controleer de gemarkeerde velden.", errors: exErrors, values };
   }
 
   // Vestigingsadres: leeg = geen aanrijkilometers; anders moet het bestaan.
@@ -95,6 +101,7 @@ export async function updateCompany(
         status: "error",
         message: "Controleer de gemarkeerde velden.",
         errors: { basePostcode: "Dit adres bestaat niet. Controleer postcode en huisnummer." },
+        values,
       };
     }
     base = {
@@ -124,5 +131,5 @@ export async function updateCompany(
   revalidatePath("/dashboard/instellingen");
   revalidatePath("/dashboard/tarieven");
   revalidatePath("/dashboard");
-  return { status: "success", message: "Bedrijfsgegevens opgeslagen." };
+  return { status: "success", message: "Bedrijfsgegevens opgeslagen.", values };
 }
