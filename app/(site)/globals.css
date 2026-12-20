@@ -107,6 +107,9 @@ footer.voet{margin-top:72px;padding:52px 20px 22px;background:#14532d;border-top
 .sn-paneel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 18px 30px rgba(15,23,42,.14);padding:8px 20px 24px;max-height:calc(100vh - 64px);overflow:auto;z-index:40;display:flex;flex-direction:column}
 .sn-kop{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#64748b;margin:16px 0 4px}
 .sn-paneel a{color:#0f172a;text-decoration:none;font-size:16px;padding:9px 0;border-bottom:1px solid #f1f5f9}
+.sn-sub{font-size:13px;font-weight:700;color:#166534;margin:12px 0 2px}
+.sn-steden{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.sn-paneel .sn-steden a{font-size:15px;padding:8px 0}
 .sn-paneel .sn-paneel-tel{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:#166534;color:#fff;border-radius:12px;padding:13px;font-weight:700;border:0}
 @media(min-width:900px){.sn-desk{display:flex}.sn-mob{display:none}.sn-paneel{display:none}}
 
@@ -129,3 +132,5 @@ nav[aria-label="Broodkruimels"] a{display:inline-block;padding:6px 2px}
 .prose-pagina a.knop{color:#fff;text-decoration:none}
 .prose-pagina .knop strong{color:#fff}
 .prose-pagina .knop span{color:rgba(255,255,255,.85)}
+.tegels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;list-style:none;padding:0;margin:0}
+@media(min-width:640px){.tegels{grid-template-columns:repeat(3,1fr)}}

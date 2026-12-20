@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Inbox, Lock, Trophy, Wallet } from "lucide-react";
+import { ArrowRight, CalendarDays, Inbox, Lock, Phone, Trophy, Wallet } from "lucide-react";
 import { requireCompany } from "@/lib/current-company";
 import { getLeadStats, listLeadsForCompany } from "@/lib/leads";
 import { isLeadLocked } from "@/lib/plans";
@@ -34,6 +34,7 @@ export default async function DashboardOverviewPage() {
     getLeadStats(company.id),
     listLeadsForCompany(company.id, 5),
   ]);
+  const teBellen = (await listLeadsForCompany(company.id, 100)).filter((l) => l.status === "akkoord");
 
   const gaps = profileGaps(company);
 
@@ -47,6 +48,40 @@ export default async function DashboardOverviewPage() {
   return (
     <>
       <PageHeader title="Overzicht" description={`Welkom terug bij ${company.name}.`} />
+
+      {teBellen.length > 0 && (
+        <Card className="mb-4 border-red-300 bg-red-50">
+          <CardHeader>
+            <CardTitle>
+              {teBellen.length === 1 ? "Nieuwe boeking, bel direct" : `${teBellen.length} nieuwe boekingen, bel direct`}
+            </CardTitle>
+            <CardDescription className="text-slate-800">Deze klanten hebben akkoord gegeven en wachten op je telefoontje.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              {teBellen.map((l) => (
+                <li key={l.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-white px-3 py-2.5 ring-1 ring-red-200">
+                  <Link href={`/dashboard/leads/${l.id}`} className="min-w-0 text-sm">
+                    <span className="block font-semibold">{l.customerName}</span>
+                    <span className="text-muted-foreground">
+                      {formatEuroCents(l.totalCents)}
+                      {l.acceptedAt ? ` · ${formatDateTime(l.acceptedAt)}` : ""}
+                    </span>
+                  </Link>
+                  {l.customerPhone && (
+                    <a
+                      href={`tel:${l.customerPhone.replace(/[^\d+]/g, "")}`}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#166534] px-5 py-2.5 text-sm font-bold text-white"
+                    >
+                      <Phone className="size-4" /> Bel {l.customerPhone}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
 
       {stats.total > 0 && gaps.length > 0 && (
         <Card className="mb-4 border-amber-300 bg-amber-50">

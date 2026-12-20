@@ -352,11 +352,11 @@ export default async function LeadDetailPage({
             <CardDescription>{lead.photoUrls.length} foto&apos;s · klik om te vergroten</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-3">
-            {lead.photoUrls.map((url, i) => (
-              <a key={i} href={url} target="_blank" rel="noreferrer">
+            {lead.photoUrls.map((_url, i) => (
+              <a key={i} href={`/api/foto/${lead.id}/${i}`} target="_blank" rel="noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={url}
+                  src={`/api/foto/${lead.id}/${i}`}
                   alt={`Foto ${i + 1}`}
                   className="size-28 rounded-lg border object-cover transition hover:opacity-90"
                 />

@@ -157,7 +157,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
           </section>
           {dienst.situatie.secties.map((sec) => (
             <div key={sec.h2}>
-              <section className="faq">
+              {!(sec.h2 === "Wat kost het?" && !dienst.situatie?.tarief) && (<section className="faq">
                 <h2>{sec.h2}</h2>
                 {sec.p && <p style={{ marginTop: 12 }}>{sec.p}</p>}
                 {sec.lijst && (sec.genummerd ? (
@@ -184,8 +184,8 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
                     })}
                   </ul>
                 ))}
-              </section>
-              {sec.h2 === "Wat kost het?" && (dienst.situatie?.tarief ? <TariefTabel tarief={dienst.situatie.tarief} /> : <PrijsBlok />)}
+              </section>)}
+              {sec.h2 === "Wat kost het?" && (dienst.situatie?.tarief ? <TariefTabel tarief={dienst.situatie.tarief} /> : <PrijsBlok extra={sec.p} />)}
             </div>
           ))}
           {dienst.situatie.bronnen && (
@@ -235,27 +235,20 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
 
   {stad && !wijk && tekst && (
     <>
-      <section className="faq">
-        <div style={{ border: "1px solid #bbf7d0", background: "#f0fdf4", borderRadius: 14, padding: "16px 18px" }}>
-          <p style={{ fontWeight: 700, color: "#14532d" }}>In het kort: woningontruiming in {stad.naam}</p>
-          <ul style={{ marginTop: 8, paddingLeft: 20, display: "grid", gap: 4 }}>
-            <li>Prijs: van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
-            <li>Maak een paar foto&apos;s en zie binnen 1 minuut je eigen prijs. Er hoeft niemand langs te komen.</li>
-            <li>De woning wordt bezemschoon opgeleverd. Je kiest zelf de datum.</li>
-          </ul>
-        </div>
-      </section>
-      {tekst.secties.map((sec) => (
-        <div key={sec.h2}>
-          <section className="faq">
-            <h2>{sec.h2}</h2>
-            {sec.p.map((t, i) => (
-              <p key={i} style={{ marginTop: 12 }}>{t.replace("{prijsbereik}", `Bij ons kost een woningontruiming tussen ${euro(Math.min(...KOSTEN.map((k) => k.prijs)))} en ${euro(Math.max(...KOSTEN.map((k) => k.prijs)))}, afhankelijk van het woningtype en de hoeveelheid spullen.`)}</p>
-            ))}
-          </section>
-                    {sec.h2.startsWith("Wat kost") && <PrijsBlok naam={stad.naam} />}
-        </div>
-      ))}
+      {tekst.secties.map((sec) =>
+        sec.h2.startsWith("Wat kost") ? (
+          <PrijsBlok key={sec.h2} naam={stad.naam} extra={sec.p.find((t) => !t.includes("{prijsbereik}"))} />
+        ) : (
+          <div key={sec.h2}>
+            <section className="faq">
+              <h2>{sec.h2}</h2>
+              {sec.p.map((t, i) => (
+                <p key={i} style={{ marginTop: 12 }}>{t}</p>
+              ))}
+            </section>
+          </div>
+        ),
+      )}
       <Stappen naam={stad.naam} />
       <WijkKnoppen stad={stad} uitleg />
       <section className="faq">
@@ -268,18 +261,6 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
 
   {!stad && !dienst && (
     <>
-      <section className="faq">
-        <div style={{ border: "1px solid #bbf7d0", background: "#f0fdf4", borderRadius: 14, padding: "16px 18px" }}>
-          <p style={{ fontWeight: 700, color: "#14532d" }}>In het kort: woningontruiming met een prijs vooraf</p>
-          <ul style={{ marginTop: 8, paddingLeft: 20, display: "grid", gap: 4 }}>
-            <li>Maak een paar foto&apos;s en zie binnen 1 minuut je prijs. Er hoeft niemand langs te komen.</li>
-            <li>Je prijs staat vast, na een controle van je foto&apos;s.</li>
-            <li>Prijs van {euro(KOSTEN[0].prijs)} voor een zorgkamer tot {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer.</li>
-            <li>De woning wordt bezemschoon opgeleverd. Je kiest zelf de datum.</li>
-          </ul>
-        </div>
-      </section>
-
       <PrijsBlok />
       <Stappen />
 
@@ -294,13 +275,6 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
           <li><a href="/ontruimen/spoedontruiming" style={{ textDecoration: "underline", fontWeight: 600 }}>Spoedontruiming.</a> Als de woning snel leeg moet.</li>
           <li><a href="/ontruimen/vervuilde-woning" style={{ textDecoration: "underline", fontWeight: 600 }}>Een volle of vervuilde woning.</a> Zonder oordeel.</li>
         </ul>
-      </section>
-
-      <section className="faq">
-        <h2>Wat kost het?</h2>
-        <p style={{ marginTop: 12 }}>
-          De prijs hangt vooral af van de hoeveelheid spullen, gemeten in kubieke meters, en van hoe moeilijk de woning bereikbaar is. Alle prijzen op deze pagina zijn inclusief btw. Lees op de pagina <a href="/kosten-woningontruiming" style={{ textDecoration: "underline", fontWeight: 600 }}>wat een woningontruiming kost</a> waar de prijs van afhangt en wat erin zit.
-        </p>
       </section>
     </>
   )}

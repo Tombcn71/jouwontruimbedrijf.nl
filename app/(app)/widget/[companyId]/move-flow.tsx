@@ -108,7 +108,7 @@ function demoMoveDate(): string {
   return d.toLocaleDateString("sv-SE");
 }
 
-type Photo = { id: string; file: Blob; url: string; room: string; blobUrl?: string };
+type Photo = { id: string; file: Blob; url: string; room: string; blobUrl?: string; thumb?: string };
 
 type PriceLine = { label: string; amountCents: number; detail?: string };
 type InventoryItem = {
@@ -216,6 +216,21 @@ async function downscale(file: Blob, maxSize = 1280, quality = 0.8): Promise<Blo
     return blob ?? file;
   } catch {
     return file;
+  }
+}
+
+/** Klein voorbeeldplaatje (data-url) voor een opgeslagen concept, zodat we de privé-opslag niet hoeven te lezen. */
+async function maakThumb(blob: Blob): Promise<string | undefined> {
+  try {
+    const klein = await downscale(blob, 160, 0.6);
+    return await new Promise<string>((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result));
+      r.onerror = () => rej(r.error);
+      r.readAsDataURL(klein);
+    });
+  } catch {
+    return undefined;
   }
 }
 
@@ -397,7 +412,7 @@ export function MoveFlow({
   useEffect(() => {
     if (demo || preview) return;
     let draft: {
-      photos: { id: string; room: string; blobUrl: string }[];
+      photos: { id: string; room: string; blobUrl: string; thumb?: string }[];
       customRooms: string[];
     } | null = null;
     try {
@@ -410,7 +425,7 @@ export function MoveFlow({
     // server); daarna pas opslaan, anders overschrijft de lege start het concept.
     queueMicrotask(() => {
       if (draft?.photos.length) {
-        setPhotos(draft.photos.map((p) => ({ ...p, url: p.blobUrl, file: new Blob() })));
+        setPhotos(draft.photos.map((p) => ({ ...p, url: p.thumb ?? p.blobUrl, file: new Blob() })));
         setCustomRooms(draft.customRooms ?? []);
         setPhotoMethod("gallery");
       }
@@ -428,7 +443,7 @@ export function MoveFlow({
       }
       const saved = photos
         .filter((p) => p.blobUrl)
-        .map((p) => ({ id: p.id, room: p.room, blobUrl: p.blobUrl! }));
+        .map((p) => ({ id: p.id, room: p.room, blobUrl: p.blobUrl!, thumb: p.thumb }));
       if (saved.length) {
         sessionStorage.setItem(draftKey, JSON.stringify({ photos: saved, customRooms }));
       } else {
@@ -446,7 +461,7 @@ export function MoveFlow({
       for (const file of Array.from(list).slice(0, 14)) {
         const blob = await downscale(file);
         const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-        const photo: Photo = { id, file: blob, url: URL.createObjectURL(blob), room };
+        const photo: Photo = { id, file: blob, url: URL.createObjectURL(blob), room, thumb: await maakThumb(blob) };
         // Echte aanvraag: foto direct naar Vercel Blob (buiten de serverless-limiet om).
         if (!demo && !preview) {
           try {

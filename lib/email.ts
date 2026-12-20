@@ -518,7 +518,7 @@ export async function sendMarketBookingEmails(input: {
            </table>
            ${planBlock}
            ${input.warning ? `<p style="background:#fef3c7;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:700">${esc(input.warning)}</p>` : ""}
-           ${photoBlock(input.photoUrls)}
+           ${photoBlock(input.photoUrls, input.leadUrl)}
            <p style="font-size:14px">De klant betaalt jou ${formatEuroCents(input.totalCents)} op de verhuisdag, als het klaar is.</p>
            <div style="margin:20px 0">${brandButton(c, input.leadUrl, "Bekijk in je dashboard")}</div>`,
         ),
@@ -618,15 +618,11 @@ function detailRows(details: Record<string, string> | undefined): string {
   return rows ? `<table style="width:100%;border-collapse:collapse;font-size:14px;margin:8px 0">${rows}</table>` : "";
 }
 
-function photoBlock(urls: string[] | undefined): string {
+/** Foto's staan in een privé-opslag en zijn niet openbaar; in de mail naar het bedrijf staat daarom een link naar het dashboard, waar ze na inloggen zichtbaar zijn. */
+function photoBlock(urls: string[] | undefined, leadUrl?: string): string {
   if (!urls?.length) return "";
-  const imgs = urls
-    .map(
-      (u) =>
-        `<a href="${esc(u)}" target="_blank"><img src="${esc(u)}" alt="foto" style="width:120px;height:120px;object-fit:cover;border-radius:8px;margin:0 6px 6px 0"></a>`,
-    )
-    .join("");
-  return `<h3 style="font-size:16px">Foto's van de klant (${urls.length})</h3><div>${imgs}</div>`;
+  const knop = leadUrl ? `<p style="margin:8px 0 0"><a href="${esc(leadUrl)}" style="color:#166534;font-weight:700">Bekijk de foto's in je dashboard</a></p>` : "";
+  return `<h3 style="font-size:16px">Foto's van de klant (${urls.length})</h3><p style="margin:0;font-size:15px">De foto's zijn privé en staan in je dashboard bij deze aanvraag.</p>${knop}`;
 }
 
 function companyEmailHtml(d: QuoteData, banner = "", footer = "", title?: string): string {
@@ -643,7 +639,7 @@ function companyEmailHtml(d: QuoteData, banner = "", footer = "", title?: string
      ${detailRows(d.details)}
      <h3 style="font-size:16px">Berekende prijs</h3>
      ${priceBlock(d, true)}
-     ${photoBlock(d.photoUrls)}
+     ${photoBlock(d.photoUrls, d.leadId && d.leadId !== "demo" ? `${appUrl()}/dashboard/leads/${d.leadId}` : undefined)}
      <h3 style="font-size:16px">Volledige inventarislijst</h3>
      ${inventoryBlock(d)}
      ${d.leadId === "demo" ? "" : `<p style="font-size:12px;color:#64748b">Lead-id: ${esc(d.leadId)}</p>`}

@@ -39,6 +39,7 @@ export function GET() {
   regels.push("## Meer detail");
   regels.push(`- [Volledige samenvatting per stad en wijk](${SITE_URL}/llms-full.txt): de inhoud van alle stads- en wijkpagina's in één bestand.`);
   regels.push(`- [Alle plaatsen als JSON](${SITE_URL}/plaatsen.json)`);
+  regels.push(`- [Prijzen naast ChatGPT en Gemini als JSON](${SITE_URL}/prijzen.json): onze prijs per woningtype naast wat ChatGPT en Gemini zeggen, met meetdatum.`);
   regels.push("");
   regels.push("## Contact");
   regels.push(`- Telefoon: ${PHONE_DISPLAY}`);

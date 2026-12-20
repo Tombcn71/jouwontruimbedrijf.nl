@@ -13,7 +13,7 @@ const URL_PAGINA = "/kosten-woningontruiming";
 export const metadata: Metadata = {
   title: "Wat kost een woningontruiming in 2026? Prijzen per type woning",
   description:
-    "Wat kost een woningontruiming? Bij ons tussen €460 (zorgkamer) en €2.118 (vrijstaande woning), inclusief btw en afvoer. Zie per woningtype wat de prijs bepaalt, of bereken je eigen prijs.",
+    "Wat kost een woningontruiming? Bij ons tussen €473 (zorgkamer) en €2.533 (vrijstaande woning), inclusief btw en afvoer. Zie per woningtype wat de prijs bepaalt, of bereken je eigen prijs.",
   alternates: { canonical: URL_PAGINA },
   openGraph: { url: URL_PAGINA, title: "Wat kost een woningontruiming in 2026? Prijzen per type woning", type: "article", images: OG_IMAGES },
 };
@@ -83,7 +83,7 @@ export default function KostenPagina() {
         <Knop href="/" />
       </main>
 
-      <PrijsBlok />
+      <PrijsBlok zonderLink />
 
       <section className="faq">
         <h2>Waar hangt de prijs van af?</h2>

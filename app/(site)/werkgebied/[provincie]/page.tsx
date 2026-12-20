@@ -37,9 +37,11 @@ export default async function ProvinciePagina({ params }: { params: Promise<{ pr
           In {p} halen we woningen leeg in {steden.length} steden. Maak een paar foto&apos;s van de kamers die leeg moeten, zie binnen 1 minuut je prijs en boek direct. Kies hieronder je stad voor de woningcijfers en de wijken.
         </p>
         <Knop />
-        <ul className="mt-10 grid gap-2 sm:grid-cols-2">
+        <ul className="tegels" style={{ marginTop: 40 }}>
           {steden.map((s) => (
-            <li key={s.slug}><a className="font-semibold underline" href={`/woningontruiming/${s.slug}`}>Woningontruiming {s.naam}</a></li>
+            <li key={s.slug}>
+                    <a className="block rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 font-semibold text-[#166534] no-underline transition hover:border-[#166534] hover:bg-[#dcfce7]" href={`/woningontruiming/${s.slug}`}><span className="sr-only">Woningontruiming </span>{s.naam}</a>
+                  </li>
           ))}
         </ul>
       </main>

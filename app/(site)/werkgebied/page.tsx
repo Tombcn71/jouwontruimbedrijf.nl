@@ -27,11 +27,11 @@ export default function Werkgebied() {
           if (!lijst.length) return null;
           return (
             <section key={p} className="mt-12">
-              <h2 className="text-2xl font-bold"><a href={`/werkgebied/${provincieSlug(p)}`} className="underline">{p}</a></h2>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              <h2 className="text-2xl font-bold"><a href={`/werkgebied/${provincieSlug(p)}`}>{p}</a></h2>
+              <ul className="tegels" style={{ marginTop: 16 }}>
                 {lijst.map((s) => (
                   <li key={s.slug}>
-                    <a className="font-semibold underline" href={`/woningontruiming/${s.slug}`}>Woningontruiming {s.naam}</a>
+                    <a className="block rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 font-semibold text-[#166534] no-underline transition hover:border-[#166534] hover:bg-[#dcfce7]" href={`/woningontruiming/${s.slug}`}><span className="sr-only">Woningontruiming </span>{s.naam}</a>
                   </li>
                 ))}
               </ul>

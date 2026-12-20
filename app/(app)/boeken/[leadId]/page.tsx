@@ -143,6 +143,19 @@ export default async function BookingPage({
           <p className="mt-3 text-xs text-slate-500">
             Automatisch berekend op basis van je foto&apos;s. {company.name} bevestigt de definitieve prijs met je.
           </p>
+          {!closed && !accepted && (
+            <form action={confirmBooking} className="mt-5">
+              <input type="hidden" name="leadId" value={lead.id} />
+              <input type="hidden" name="t" value={token} />
+              <button
+                type="submit"
+                className="w-full rounded-full bg-(--accent) px-6 py-4 text-lg font-bold text-white shadow-md transition hover:brightness-95 active:scale-[0.99]"
+              >
+                Ja, ik wil boeken
+              </button>
+              <p className="mt-2 text-center text-xs text-slate-500">{company.name} belt je daarna om de details te bevestigen.</p>
+            </form>
+          )}
         </section>
 
         {/* Akkoord */}
@@ -180,7 +193,7 @@ export default async function BookingPage({
                   type="submit"
                   className="w-full rounded-full bg-(--accent) px-6 py-3.5 font-semibold text-white shadow-md transition hover:brightness-95"
                 >
-                  Akkoord geven
+                  Ja, ik wil boeken
                 </button>
               </form>
               {company.phone && (

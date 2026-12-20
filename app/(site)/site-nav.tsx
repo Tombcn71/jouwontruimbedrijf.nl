@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { WerkgebiedMenu } from "./werkgebied-menu";
+import { PROVINCIES, STEDEN } from "./steden";
 
 type Link = { href: string; titel: string };
 type Prov = { naam: string; href: string };
@@ -109,7 +110,18 @@ export function SiteNav({ diensten, extra, provincies, telefoon, telefoonTekst, 
           <p className="sn-kop">Extra werkzaamheden</p>
           {extra.map((d) => <a key={d.href} href={d.href} onClick={() => setOpen(false)}>{d.titel}</a>)}
           <p className="sn-kop">Werkgebied</p>
-          {provincies.map((p) => <a key={p.href} href={p.href} onClick={() => setOpen(false)}>{p.naam}</a>)}
+          {PROVINCIES.map((prov) => {
+            const lijst = STEDEN.filter((st) => st.provincie === prov);
+            if (!lijst.length) return null;
+            return (
+              <div key={prov}>
+                <p className="sn-sub">{prov}</p>
+                <div className="sn-steden">
+                  {lijst.map((st) => <a key={st.slug} href={`/woningontruiming/${st.slug}`} onClick={() => setOpen(false)}>{st.naam}</a>)}
+                </div>
+              </div>
+            );
+          })}
           <a href="/werkgebied" onClick={() => setOpen(false)}>Alle steden en wijken</a>
           <p className="sn-kop">Meer</p>
           <a href="/werkwijze" onClick={() => setOpen(false)}>Werkwijze</a>

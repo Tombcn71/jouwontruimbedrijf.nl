@@ -160,7 +160,7 @@ const BASIS: Situatie[] = [
     woningen: [1, 3, 4, 5],
     faq: [
       { q: "Wanneer moet een huurwoning leeg zijn?", a: "Op de datum waarop de huur eindigt. Kijk in je huurcontract en in de afspraken met de verhuurder voor de precieze datum en de voorwaarden. Heb je de huur zelf opgezegd, dan staat de einddatum in de opzegging. Plan de ontruiming ruim voor die datum, zodat er nog tijd is om iets bij te werken als de verhuurder dat vraagt." },
-      { q: "Wat kost het ontruimen van een appartement?", a: "Bij ons kost een appartement van circa 30 m³ inboedel €895, inclusief btw, afvoer en een bezemschone oplevering. Je eigen prijs hangt af van wat er in jouw appartement staat, en van de verdieping en de lift. Maak een paar foto's, dan zie je binnen 1 minuut je prijs. Die staat vast na onze controle van je foto's." },
+      { q: "Wat kost het ontruimen van een appartement?", a: "Bij ons kost een appartement van circa 30 m³ inboedel €1.052, inclusief btw, afvoer en een bezemschone oplevering. Je eigen prijs hangt af van wat er in jouw appartement staat, en van de verdieping en de lift. Maak een paar foto's, dan zie je binnen 1 minuut je prijs. Die staat vast na onze controle van je foto's." },
       { q: "Halen jullie alles weg?", a: "We halen weg wat jij aangeeft. Bespreek bij de boeking wat mag blijven, bijvoorbeeld wat je verhuurder overneemt, zoals vloerbedekking of gordijnen. Wat niet is afgesproken, blijft staan. Wil je dat ook de vloer, het behang of de gordijnen eruit gaan, dan kies je dat als extra bij je prijsindicatie en zie je de prijs per onderdeel." },
       { q: "Wanneer is de voorinspectie?", a: "Enkele weken voor het einde van de huur. De verhuurder komt dan kijken wat je nog moet doen, en je krijgt daarna de kans om dat op te lossen voor de eindinspectie. Plan een ontruiming daarom niet op de laatste dag, maar ruim van tevoren. Dan is er nog tijd om iets bij te werken als de verhuurder dat vraagt." },
       { q: "Wat als de verhuurder meer vraagt dan bezemschoon?", a: "Dan kun je extra werkzaamheden bij je prijsindicatie kiezen, zoals vloer verwijderen, behang verwijderen, gaatjes stoppen of schilderwerk. Je ziet de prijs per onderdeel en betaalt alleen voor wat je kiest. Twijfel je of de verhuurder dit mag vragen, kijk dan in je huurcontract of vraag het het Juridisch Loket." },
@@ -202,7 +202,7 @@ const BASIS: Situatie[] = [
       },
       {
         q: "Hoeveel kost een snelle ontruiming?",
-        a: "De prijzen staan op deze pagina en zijn gebaseerd op de hoeveelheid spullen, ook als het snel moet. Bij ons kost een appartement €895 en een tussenwoning €1.452, inclusief btw, afvoer en een bezemschone oplevering. Voor jouw eigen prijs maak je een paar foto's, en die zie je binnen 1 minuut.",
+        a: "De prijzen staan op deze pagina en zijn gebaseerd op de hoeveelheid spullen, ook als het snel moet. Bij ons kost een appartement €1.052 en een tussenwoning €1.720, inclusief btw, afvoer en een bezemschone oplevering. Voor jouw eigen prijs maak je een paar foto's, en die zie je binnen 1 minuut.",
       },
     ],
   },

@@ -6,6 +6,7 @@ import { KOSTEN } from "@/app/(site)/kosten-data";
 import { STAPPEN } from "@/app/(site)/stappen";
 import { wijkTekst } from "@/app/(site)/wijk-tekst";
 import { CBS_BRON } from "@/app/(site)/wijk-data";
+import { AI_GEMETEN_TEKST, AI_PRIJZEN } from "@/app/(site)/ai-prijzen-data";
 
 export const dynamic = "force-static";
 
@@ -26,6 +27,10 @@ export function GET() {
   r.push("## Prijzen (inclusief btw, voorrijkosten en afvoer)");
   for (const k of KOSTEN) r.push(`- ${k.woning} (circa ${k.m3} m³ inboedel): ${euro(k.prijs)}`);
   r.push("De prijs hangt vooral af van de hoeveelheid inboedel in m³. De prijs staat vast na een controle van de foto's.");
+  r.push("");
+  r.push("## Onze prijs naast ChatGPT en Gemini (vraag: Wat kost een ontruiming van een woning van [m²] m²?)");
+  for (const p of AI_PRIJZEN) r.push(`- ${p.woning} (${p.m2} m²): onze prijs ${euro(p.ons)}; ChatGPT ${p.ai.chatgpt ? `${euro(p.ai.chatgpt[0])} tot ${euro(p.ai.chatgpt[1])}` : "–"}; Gemini ${p.ai.gemini ? `${euro(p.ai.gemini[0])} tot ${euro(p.ai.gemini[1])}` : "–"}`);
+  r.push(AI_GEMETEN_TEKST + " Het zijn schattingen van deze modellen, geen marktprijzen.");
   r.push("");
   r.push("## Diensten");
   for (const s of SITUATIES) r.push(`- ${s.kort} (${SITE_URL}/ontruimen/${s.slug}): ${s.description}`);
