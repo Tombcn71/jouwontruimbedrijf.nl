@@ -1,0 +1,142 @@
+{
+  "toelichting": "Echte Google AI Overviews, door Tom zelf gezocht en hier overgenomen (niet via de API gemeten). Vraag: wat kost een ontruiming van een woning van X m²? Gebruik dit als controle op ai-meting.json.",
+  "gezocht": "2026-12-20",
+  "metingen": [
+    {
+      "m2": 135,
+      "min": 1200,
+      "max": 3000,
+      "opmerking": "Overview noemt grofweg 1.200 tot 3.000, vaak incl. arbeid en transport; check of btw en stortkosten erbij zitten. Uurtarief 40-60. Bron genoemd: Slimster."
+    },
+    {
+      "m2": 75,
+      "min": 800,
+      "max": 1500,
+      "uitschieters": [
+        500,
+        2100
+      ],
+      "opmerking": "Overview noemt gemiddeld ongeveer 800 tot 1.500 exclusief extra's, uitschieters 500 tot 2.100. Vervuild/hoarding 2.500-6.000+ excl. btw. Uurtarief 40-60 incl. btw. Bronnen genoemd: Slimster, Woningontruiming Kosten, watkosteenwoningontruiming.nl."
+    },
+    {
+      "m2": 25,
+      "min": 200,
+      "max": 750,
+      "uitschieters": [
+        600,
+        1000
+      ],
+      "opmerking": "Zorgkamer/studio. Overview noemt meestal ongeveer 200 tot 750; met spoed/extra afvoer/schoonmaak 600 tot 1.000+. Uurtarief 40-60 incl. btw. Bronnen genoemd: Kosten-Ontruiming gids, Slimster, Ontruimers Vergelijken."
+    },
+    {
+      "m2": 35,
+      "min": 350,
+      "max": 1000,
+      "opmerking": "Studio/zorgkamer. Overview noemt meestal grofweg 350 tot 1.000; kleine woning/studio (30-50 m2) vaak 350-800 met uitschieters tot circa 1.000. Uurtarief 40-60 incl. btw."
+    },
+    {
+      "m2": 60,
+      "min": 500,
+      "max": 1500,
+      "opmerking": "Seniorenflat. Overview noemt meestal grofweg 500 tot 1.500; kleine woning/appartement (50-65 m2) ongeveer 500-1.200. Uurtarief 40-60 incl. btw. Bron genoemd: Slimster."
+    },
+    {
+      "m2": 75,
+      "min": 750,
+      "max": 1800,
+      "opmerking": "Tweede meting 75 m2. Overview noemt meestal grofweg 750 tot 1.800. Uurtarief 40-60 incl. btw. Bronnen genoemd: Prijsinfo Woningontruiming 2025, Slimster, watkosteenwoningontruiming.nl."
+    },
+    {
+      "m2": 120,
+      "min": 1000,
+      "max": 3000,
+      "opmerking": "Tussenwoning. Overview noemt meestal grofweg 1.000 tot 3.000; eengezinswoning/rijtjeshuis (ca. 120 m2) vaak 1.000-2.100, rekenvoorbeeld 1.250 (1.380 met stortkosten min opkoopwaarde). Grote woning/vrijstaand (100-200 m2) 1.500-3.000+. Uurtarief 40-60 incl. btw."
+    },
+    {
+      "m2": 135,
+      "min": 1200,
+      "max": 3000,
+      "uitschieters": [
+        3000,
+        4000
+      ],
+      "opmerking": "Tweede meting 135 m2, zelfde bereik als de eerste. Grote woning (100-200 m2) vaak 1.200-3.000, uitschieters 4.000+ bij vrijstaand met veel inboedel. Voorbeeld eengezinswoning 120 m2 circa 1.380 netto incl. stortkosten, deels gecompenseerd door opkoop. Uurtarief 40-60 incl. btw."
+    },
+    {
+      "m2": 180,
+      "min": 1500,
+      "max": 3500,
+      "opmerking": "Vrijstaande woning/grote eengezinswoning/herenhuis. Overview noemt gemiddeld 1.500 tot 3.500. Spoedtoeslag 10-30%."
+    }
+  ],
+  "vergelijking_api_meting": {
+    "135": [
+      1200,
+      3000
+    ],
+    "75": [
+      800,
+      2200
+    ],
+    "25": [
+      250,
+      750
+    ],
+    "35": [
+      400,
+      1200
+    ],
+    "60": [
+      600,
+      1800
+    ],
+    "120": [
+      1200,
+      3000
+    ],
+    "180": [
+      1800,
+      4500
+    ]
+  },
+  "inboedelvolume_google_ai": {
+    "toelichting": "Antwoord van Google AI (door Tom gevraagd met onze woninglijst erin) op 2026-12-20: inboedelvolume gemiddeld 0,25 tot 0,32 m3 per m2 woonoppervlak (Nederlandse branchegemiddelden). Let op: dit gaat over verhuisvolume; een ontruiming omvat ook berging, zolder, schuur en afval.",
+    "m3": {
+      "25": [
+        6,
+        8,
+        7
+      ],
+      "35": [
+        8,
+        12,
+        10
+      ],
+      "60": [
+        15,
+        20,
+        18
+      ],
+      "75": [
+        20,
+        30,
+        25
+      ],
+      "120": [
+        35,
+        45,
+        38
+      ],
+      "135": [
+        40,
+        50,
+        45
+      ],
+      "180": [
+        50,
+        60,
+        55
+      ]
+    }
+  }
+}

@@ -14,7 +14,7 @@ export function GET() {
     gemeten: AI_META.gemeten,
     modellen: { chatgpt: AI_META.chatgpt, gemini: AI_META.gemini },
     herhalingenPerVraag: AI_META.herhalingen,
-    uitleg: "De bedragen van ChatGPT en Gemini zijn de mediaan van de bereiken die zij gaven; het zijn schattingen van die modellen, geen marktprijzen.",
+    uitleg: "Google AI: de bereiken uit de AI-zoekresultaten (AI Overview) van Google op de gemeten datum; bij 75 en 135 m² het gemiddelde van twee zoekopdrachten. ChatGPT: de mediaan van vijf antwoorden via de API. Het zijn schattingen van die systemen, geen marktprijzen.",
     prijzen: AI_PRIJZEN.map((r) => ({
       woningtype: r.woning,
       oppervlakteM2: r.m2,

@@ -25,11 +25,11 @@ export function GET() {
   STAPPEN.forEach((s, i) => r.push(`${i + 1}. ${s.naam}: ${s.tekst}`));
   r.push("");
   r.push("## Prijzen (inclusief btw, voorrijkosten en afvoer)");
-  for (const k of KOSTEN) r.push(`- ${k.woning} (circa ${k.m3} m³ inboedel): ${euro(k.prijs)}`);
+  for (const k of KOSTEN) r.push(`- ${k.woning} (normaal gevuld): ${euro(k.prijs)}`);
   r.push("De prijs hangt vooral af van de hoeveelheid inboedel in m³. De prijs staat vast na een controle van de foto's.");
   r.push("");
-  r.push("## Onze prijs naast ChatGPT en Gemini (vraag: Wat kost een ontruiming van een woning van [m²] m²?)");
-  for (const p of AI_PRIJZEN) r.push(`- ${p.woning} (${p.m2} m²): onze prijs ${euro(p.ons)}; ChatGPT ${p.ai.chatgpt ? `${euro(p.ai.chatgpt[0])} tot ${euro(p.ai.chatgpt[1])}` : "–"}; Gemini ${p.ai.gemini ? `${euro(p.ai.gemini[0])} tot ${euro(p.ai.gemini[1])}` : "–"}`);
+  r.push("## Onze prijs naast Google AI en ChatGPT (vraag: Wat kost een ontruiming van een woning van [m²] m²?)");
+  for (const p of AI_PRIJZEN) r.push(`- ${p.woning} (${p.m2} m²): onze prijs ${euro(p.ons)}; ChatGPT ${p.ai.chatgpt ? `${euro(p.ai.chatgpt[0])} tot ${euro(p.ai.chatgpt[1])}` : "–"}; Google AI ${p.ai.gemini ? `${euro(p.ai.gemini[0])} tot ${euro(p.ai.gemini[1])}` : "–"}`);
   r.push(AI_GEMETEN_TEKST + " Het zijn schattingen van deze modellen, geen marktprijzen.");
   r.push("");
   r.push("## Diensten");

@@ -7,7 +7,7 @@ import { TariffForm } from "./tariff-form";
 // gemeten (zie sample-homes); studio, hoekwoning, zorgkamer en seniorenflat in dezelfde verhouding (± 0,4 m³ per m²).
 const WONINGEN = [
   { title: "Zorgkamer / verzorgingshuis", areaM2: 25, m3: 10 },
-  { title: "Seniorenflat / seniorenwoning", areaM2: 60, m3: 25 },
+  { title: "Flat / seniorenwoning", areaM2: 60, m3: 25 },
   { title: "Studio", areaM2: 35, m3: 14 },
   { title: "Appartement", areaM2: 75, m3: 30 },
   { title: "Tussenwoning", areaM2: 120, m3: 50 },

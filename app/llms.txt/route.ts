@@ -15,7 +15,7 @@ export function GET() {
   regels.push("> Woningontruiming met een AI-prijsindicatie in Zuid-Holland, Noord-Holland en Utrecht. De klant maakt een paar foto's van de kamers die leeg moeten, ziet binnen 1 minuut zijn prijs en boekt direct een datum. De woning wordt bezemschoon opgeleverd. Alle prijzen zijn inclusief 21% btw.");
   regels.push("");
   regels.push("## Prijzen (inclusief btw, voorrijkosten en afvoer)");
-  for (const k of KOSTEN) regels.push(`- ${k.woning} (circa ${k.m3} m³ inboedel): ${euro(k.prijs)}`);
+  for (const k of KOSTEN) regels.push(`- ${k.woning} (normaal gevuld): ${euro(k.prijs)}`);
   regels.push("");
   regels.push("De prijs hangt vooral af van de hoeveelheid inboedel in m³. De prijs van de klant staat vast na een controle van zijn foto's.");
   regels.push("");
@@ -39,7 +39,7 @@ export function GET() {
   regels.push("## Meer detail");
   regels.push(`- [Volledige samenvatting per stad en wijk](${SITE_URL}/llms-full.txt): de inhoud van alle stads- en wijkpagina's in één bestand.`);
   regels.push(`- [Alle plaatsen als JSON](${SITE_URL}/plaatsen.json)`);
-  regels.push(`- [Prijzen naast ChatGPT en Gemini als JSON](${SITE_URL}/prijzen.json): onze prijs per woningtype naast wat ChatGPT en Gemini zeggen, met meetdatum.`);
+  regels.push(`- [Prijzen naast Google AI en ChatGPT als JSON](${SITE_URL}/prijzen.json): onze prijs per woningtype naast wat Google AI en ChatGPT zeggen, met meetdatum.`);
   regels.push("");
   regels.push("## Contact");
   regels.push(`- Telefoon: ${PHONE_DISPLAY}`);

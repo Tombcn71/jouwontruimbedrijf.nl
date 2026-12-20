@@ -1,102 +1,103 @@
 {
- "gemeten": "2026-12-20",
- "modellen": {
-  "chatgpt": "gpt-5.4",
-  "gemini": "gemini-3.8-flash"
- },
- "herhalingen": 5,
- "vraag": "Wat kost een ontruiming van een woning van [m²] m²?",
- "rijen": [
-  {
-   "m2": 25,
-   "ai": {
-    "chatgpt": [
-     500,
-     1500
-    ],
-    "gemini": [
-     250,
-     750
-    ]
-   }
+  "gemeten": "2026-12-20",
+  "modellen": {
+    "chatgpt": "gpt-5.4",
+    "gemini": "gemini-3.8-flash"
   },
-  {
-   "m2": 35,
-   "ai": {
-    "chatgpt": [
-     500,
-     1500
-    ],
-    "gemini": [
-     400,
-     1200
-    ]
-   }
-  },
-  {
-   "m2": 60,
-   "ai": {
-    "chatgpt": [
-     800,
-     2500
-    ],
-    "gemini": [
-     600,
-     1800
-    ]
-   }
-  },
-  {
-   "m2": 75,
-   "ai": {
-    "chatgpt": [
-     900,
-     2250
-    ],
-    "gemini": [
-     800,
-     2200
-    ]
-   }
-  },
-  {
-   "m2": 120,
-   "ai": {
-    "chatgpt": [
-     1800,
-     4200
-    ],
-    "gemini": [
-     1200,
-     3000
-    ]
-   }
-  },
-  {
-   "m2": 135,
-   "ai": {
-    "chatgpt": [
-     2000,
-     5000
-    ],
-    "gemini": [
-     1200,
-     3000
-    ]
-   }
-  },
-  {
-   "m2": 180,
-   "ai": {
-    "chatgpt": [
-     2500,
-     6000
-    ],
-    "gemini": [
-     1800,
-     4500
-    ]
-   }
-  }
- ]
+  "herhalingen": 5,
+  "vraag": "Wat kost een ontruiming van een woning van [m²] m²?",
+  "rijen": [
+    {
+      "m2": 25,
+      "ai": {
+        "chatgpt": [
+          500,
+          1500
+        ],
+        "gemini": [
+          200,
+          750
+        ]
+      }
+    },
+    {
+      "m2": 35,
+      "ai": {
+        "chatgpt": [
+          500,
+          1500
+        ],
+        "gemini": [
+          350,
+          1000
+        ]
+      }
+    },
+    {
+      "m2": 60,
+      "ai": {
+        "chatgpt": [
+          800,
+          2500
+        ],
+        "gemini": [
+          500,
+          1500
+        ]
+      }
+    },
+    {
+      "m2": 75,
+      "ai": {
+        "chatgpt": [
+          900,
+          2250
+        ],
+        "gemini": [
+          775,
+          1650
+        ]
+      }
+    },
+    {
+      "m2": 120,
+      "ai": {
+        "chatgpt": [
+          1800,
+          4200
+        ],
+        "gemini": [
+          1000,
+          3000
+        ]
+      }
+    },
+    {
+      "m2": 135,
+      "ai": {
+        "chatgpt": [
+          2000,
+          5000
+        ],
+        "gemini": [
+          1200,
+          3000
+        ]
+      }
+    },
+    {
+      "m2": 180,
+      "ai": {
+        "chatgpt": [
+          2500,
+          6000
+        ],
+        "gemini": [
+          1500,
+          3500
+        ]
+      }
+    }
+  ],
+  "gemini_bron": "Echte Google AI Overviews, op 2026-12-20 door Tom gezocht (zie ai-overview-echt.json); bij 75 en 135 m2 het gemiddelde van twee zoekopdrachten. ChatGPT is gemeten via de API."
 }

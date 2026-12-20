@@ -20,7 +20,7 @@ export function stadLd(stad: Stad) {
         name: k.woning,
         priceCurrency: "EUR",
         price: k.prijs,
-        description: `Prijs inclusief btw voor een ontruiming van circa ${k.m3} m³ inboedel in ${stad.naam}, bezemschoon opgeleverd.`,
+        description: `Prijs inclusief btw voor een ontruiming van een normaal gevulde woning in ${stad.naam}, bezemschoon opgeleverd.`,
       })),
     },
     {

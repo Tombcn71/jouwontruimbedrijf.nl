@@ -13,7 +13,7 @@ const URL_PAGINA = "/kosten-woningontruiming";
 export const metadata: Metadata = {
   title: "Wat kost een woningontruiming in 2026? Prijzen per type woning",
   description:
-    "Wat kost een woningontruiming? Bij ons tussen €473 (zorgkamer) en €2.533 (vrijstaande woning), inclusief btw en afvoer. Zie per woningtype wat de prijs bepaalt, of bereken je eigen prijs.",
+    "Wat kost een woningontruiming? Bij ons tussen €475 (zorgkamer) en €2.500 (vrijstaande woning), inclusief btw en afvoer. Zie per woningtype wat de prijs bepaalt, of bereken je eigen prijs.",
   alternates: { canonical: URL_PAGINA },
   openGraph: { url: URL_PAGINA, title: "Wat kost een woningontruiming in 2026? Prijzen per type woning", type: "article", images: OG_IMAGES },
 };
@@ -62,7 +62,7 @@ const artikelLd = {
     name: k.woning,
     price: k.prijs,
     priceCurrency: "EUR",
-    description: `Prijs inclusief btw voor een ontruiming van circa ${k.m3} m³ inboedel.`,
+    description: `Prijs inclusief btw voor een ontruiming van een normaal gevulde woning.`,
   })),
 };
 

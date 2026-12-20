@@ -8,7 +8,7 @@ import meting from "./data/ai-meting.json";
  */
 export type AiNaam = "chatgpt" | "gemini";
 
-export type PrijsRij = { woning: string; m2: number; ons: number; ai: Partial<Record<AiNaam, [number, number]>> };
+export type PrijsRij = { woning: string; m2: number; m3: number; ons: number; ai: Partial<Record<AiNaam, [number, number]>> };
 
 /** De AI van Google (Gemini) staat voorop, ChatGPT is het tweede tabblad. Voor bezoekers heet Gemini hier Google AI. */
 export const AI_TABS: { id: AiNaam; label: string; logo: string }[] = [
@@ -18,7 +18,7 @@ export const AI_TABS: { id: AiNaam; label: string; logo: string }[] = [
 
 const perM2 = new Map(meting.rijen.map((r) => [r.m2, r.ai as Partial<Record<AiNaam, [number, number]>>]));
 
-export const AI_PRIJZEN: PrijsRij[] = KOSTEN.map((k) => ({ woning: k.woning, m2: k.m2, ons: k.prijs, ai: perM2.get(k.m2) ?? {} }));
+export const AI_PRIJZEN: PrijsRij[] = KOSTEN.map((k) => ({ woning: k.woning, m2: k.m2, m3: k.m3, ons: k.prijs, ai: perM2.get(k.m2) ?? {} }));
 
 export const AI_META = {
   gemeten: meting.gemeten,
