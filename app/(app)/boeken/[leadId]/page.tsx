@@ -150,7 +150,7 @@ export default async function BookingPage({
                 type="submit"
                 className="w-full rounded-full bg-(--accent) px-6 py-4 text-lg font-bold text-white shadow-md transition hover:brightness-95 active:scale-[0.99]"
               >
-                Ja, ik wil boeken
+                Ja, ik ga akkoord
               </button>
               <p className="mt-2 text-center text-xs text-slate-500">{company.name} belt je daarna om de details te bevestigen.</p>
             </form>
