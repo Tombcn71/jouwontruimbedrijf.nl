@@ -1,8 +1,6 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { toWhatsAppNumber } from "@/lib/whatsapp";
-import { offerteWhatsAppTekst } from "@/lib/offerte-bericht";
 import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { LeadSource } from "@/lib/leads";
 import { isValidPhone } from "@/lib/phone";
@@ -755,14 +753,6 @@ export function MoveFlow({
   };
 
   async function submit() {
-    // WhatsApp zonder Meta: bij het versturen openen we meteen een leeg venster (dat moet in de klik zelf, anders blokkeert de browser het).
-    // Zodra de offerte klaar is, laden we daarin een WhatsApp-chat met het eigen nummer van de klant, met de link al in het bericht.
-    let waVenster: Window | null = null;
-    if (isClearance && !demo && process.env.NEXT_PUBLIC_WHATSAPP_MODE === "link") {
-      try {
-        waVenster = window.open("", "_blank");
-      } catch {}
-    }
     setSubmitting(true);
     setError(null);
     // Bij een echte aanvraag gaan we naar de offerte: de knop blijft dan op "wordt berekend"
@@ -853,21 +843,6 @@ export function MoveFlow({
       // (de laag op de site van de ontruimer). Relatief pad, zodat het op elk domein werkt.
       // Demo, preview en Test je tarieven hebben geen acceptUrl en tonen het resultaat hier.
       const offerteUrl = (data as Result).acceptUrl;
-      if (waVenster) {
-        const eigenNummer = toWhatsAppNumber(phone);
-        if (offerteUrl && eigenNummer) {
-          const link = (data as Result).shortUrl || new URL(offerteUrl, window.location.origin).toString();
-          const tekst = offerteWhatsAppTekst({ voornaam: name.split(/\s+/)[0], totalCents: (data as Result).totalCents, moveDate, url: link });
-          waVenster.location.href = `https://wa.me/${eigenNummer}?text=${encodeURIComponent(tekst)}`;
-          // Onthouden dat de offerte al naar WhatsApp is gegaan: de zwevende knop op de offertepagina verdwijnt dan.
-          try {
-            const leadId = new URL(offerteUrl, window.location.origin).pathname.split("/")[2];
-            if (leadId) localStorage.setItem(`wa-offerte-${leadId}`, "1");
-          } catch {}
-        } else {
-          waVenster.close();
-        }
-      }
       if (offerteUrl) {
         try {
           sessionStorage.removeItem(draftKey); // offerte verstuurd: concept opruimen
