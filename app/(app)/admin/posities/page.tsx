@@ -197,9 +197,8 @@ export default async function PositiesPagina({ searchParams }: { searchParams: P
                   <TableRow>
                     <TableHead className="w-10">#</TableHead>
                     <TableHead>Zoekwoord</TableHead>
-                    <TableHead>Onze pagina</TableHead>
-                    <TableHead className="text-right">Positie</TableHead>
                     <TableHead>In Google op</TableHead>
+                    <TableHead className="text-right">Positie</TableHead>
                     <TableHead>Verandering</TableHead>
                     <TableHead className="text-right">Vertoningen</TableHead>
                   </TableRow>
@@ -209,20 +208,8 @@ export default async function PositiesPagina({ searchParams }: { searchParams: P
                     <TableRow key={r.woord}>
                       <TableCell className="tabular-nums text-muted-foreground">{i + 1}</TableCell>
                       <TableCell className="font-medium">{r.woord}</TableCell>
-                      <TableCell className="text-sm">
-                        <a className="font-medium underline" href={r.pagina} target="_blank" rel="noreferrer">{r.pagina.replace(/^https?:\/\/[^/]+/, "") || "/"}</a>
-                        {r.paginas.length > 1 && (
-                          <div className="mt-1 space-y-0.5 text-xs text-muted-foreground">
-                            <div>Ook getoond:</div>
-                            {r.paginas.slice(1, 4).map((x) => (
-                              <div key={x.pagina}>{x.pagina.replace(/^https?:\/\/[^/]+/, "")} (positie {Math.round(x.pos)})</div>
-                            ))}
-                            {r.paginas.length > 4 && <div>en {r.paginas.length - 4} meer</div>}
-                          </div>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right text-lg font-semibold tabular-nums">{Math.round(r.pos)}</TableCell>
                       <TableCell><PaginaBadge pos={r.pos} /></TableCell>
+                      <TableCell className="text-right text-lg font-semibold tabular-nums">{Math.round(r.pos)}</TableCell>
                       <TableCell><Verandering v={r.verschil} /></TableCell>
                       <TableCell className="text-right tabular-nums text-muted-foreground">{r.imp}</TableCell>
                     </TableRow>
