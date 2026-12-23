@@ -10,7 +10,7 @@ const IGNORE = /\.(png|jpe?g|gif|svg|webp)$|@(example|sentry|wixpress|domain|ema
 const WA_NUMBER = /(?:wa\.me\/|whatsapp\.com\/send\/?\?phone=|whatsapp:\/\/send\/?\?phone=)\+?(\d[\d\s-]{7,16}\d)/i;
 
 // Een online offerteroute: calculator/configurator of een offerte- of prijsformulier.
-const CALCULATOR = /prijs\s?calculator|ontruim\w*\s?calculator|configurator|calculator|bereken\s+(uw|je|jouw|de)?\s*(prijs|kosten|offerte)|prijs\s+berekenen|kosten\s+berekenen|prijsindicatie\s+(berekenen|aanvragen)/i;
+const CALCULATOR = /prijs\s?calculator|ontruim\w*\s?calculator|configurator|calculator|bereken\s+(uw|je|jouw|de)?\s*(prijs|kosten|offerte)|prijs\s+berekenen|kosten\s+berekenen|offerte\s+(berekenen|aanvragen)/i;
 
 export type SiteScan = { email: string | null; whatsapp: string | null; calculator: boolean };
 

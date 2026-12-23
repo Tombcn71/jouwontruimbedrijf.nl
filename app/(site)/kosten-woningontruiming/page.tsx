@@ -33,7 +33,7 @@ const FAQ = [
   },
   {
     q: "Zit btw in de prijs?",
-    a: "Ja, alle bedragen zijn inclusief 21% btw. Ook de voorrijkosten, de afvoer van wat weg moet en een bezemschone oplevering zitten in de prijs. De prijs die je in je prijsindicatie ziet, is dus het bedrag dat je betaalt, zonder extra regel voor btw of afvoer. Alleen de extra werkzaamheden die je zelf kiest, komen daar bovenop.",
+    a: "Ja, alle bedragen zijn inclusief 21% btw. Ook de voorrijkosten, de afvoer van wat weg moet en een bezemschone oplevering zitten in de prijs. De prijs die je in je offerte ziet, is dus het bedrag dat je betaalt, zonder extra regel voor btw of afvoer. Alleen de extra werkzaamheden die je zelf kiest, komen daar bovenop.",
   },
   {
     q: "Wie betaalt de ontruiming na een overlijden?",

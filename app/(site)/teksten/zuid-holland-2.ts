@@ -22,7 +22,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
         h2: "Wanneer schakel je in Leiden een ontruimer in?",
         p: [
           "De meest voorkomende reden is een kamer of klein appartement dat een student of jonge huurder leeg moet opleveren. Daarnaast gaat het om huizen na een overlijden. Ook huurwoningen van de drie corporaties in Leiden, Portaal, De Sleutels en Ons Doel, moeten leeg worden teruggegeven.",
-          "Bij een overlijden is de familie vaak niet in Leiden. Zij kunnen de foto's door iemand ter plaatse laten maken en de prijsindicatie zelf aanvragen. Spullen die je wilt bewaren, zet je vooraf apart.",
+          "Bij een overlijden is de familie vaak niet in Leiden. Zij kunnen de foto's door iemand ter plaatse laten maken en de offerte zelf aanvragen. Spullen die je wilt bewaren, zet je vooraf apart.",
         ],
       },
       {
@@ -54,7 +54,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
     faq: [
       { q: "Kunnen jullie een studentenkamer in Leiden leeghalen?", a: "Ja. Voor een kamer of klein appartement zie je met een paar foto's binnen 1 minuut je prijs." },
       { q: "Kan de bus voor de deur staan in de Leidse binnenstad?", a: "Niet altijd. We bespreken vooraf waar we kunnen staan en hoe ver er gedragen moet worden." },
-      { q: "Kan mijn familie de aanvraag doen als ik niet in Leiden woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
+      { q: "Kan mijn familie de aanvraag doen als ik niet in Leiden woon?", a: "Ja. Iedereen kan de foto's maken en de offerte aanvragen." },
       { q: "Wat kost het om een appartement in Leiden leeg te halen?", a: "Zie de prijzen op deze pagina. Met foto's van jouw woning zie je je eigen prijs." },
       { q: "Kunnen jullie de woning bezemschoon opleveren aan Portaal, De Sleutels of Ons Doel?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
       { q: "Hoeveel tijd kost een ontruiming in Leiden?", a: "Dat hangt af van de hoeveelheid spullen en de bereikbaarheid. Bij de boeking spreken we een datum af." },
@@ -116,7 +116,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
       { q: "Wat kost een tussenwoning in Dordrecht?", a: "De prijzen staan op deze pagina. Met foto's zie je de prijs voor jouw woning." },
       { q: "Moet ik zelf aanwezig zijn in Dordrecht?", a: "Dat spreken we af bij de boeking. Veel mensen komen bij de start of bij de oplevering, maar het hoeft niet." },
       { q: "Kunnen jullie de woning bezemschoon opleveren aan Woonbron of Trivire?", a: "Ja, een bezemschone oplevering zit in de prijs. Wat jouw verhuurder verder vraagt, controleer je in je huurcontract." },
-      { q: "Kan mijn familie de aanvraag doen als ik niet in Dordrecht woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
+      { q: "Kan mijn familie de aanvraag doen als ik niet in Dordrecht woon?", a: "Ja. Iedereen kan de foto's maken en de offerte aanvragen." },
       { q: "Hoe werkt het met de berging en de zolder?", a: "Neem ze mee in je foto's. Ze tellen mee in de prijs." },
     ],
   },
@@ -173,7 +173,7 @@ export const ZUID_HOLLAND_2: Record<string, StadTekst> = {
     faq: [
       { q: "Wat kost het om een galerijflat in Zoetermeer leeg te halen?", a: "Dat hangt af van de hoeveelheid spullen en de lift. Op deze pagina zie je de prijzen per woningtype." },
       { q: "Werken jullie ook in Oosterheem?", a: "Ja, in alle wijken van Zoetermeer, ook in Oosterheem en Rokkeveen." },
-      { q: "Kan mijn familie de foto's laten maken als ik ver weg woon?", a: "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen." },
+      { q: "Kan mijn familie de foto's laten maken als ik ver weg woon?", a: "Ja. Iedereen kan de foto's maken en de offerte aanvragen." },
       { q: "Moet ik de berging ook laten zien?", a: "Ja. Bergingen worden vaak vergeten. Neem ze mee in je foto's, dan klopt de prijs." },
       { q: "Wordt de flat bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs." },
       { q: "Moet ik zelf aanwezig zijn?", a: "Dat spreken we af bij de boeking. Veel mensen komen bij de start of bij de oplevering, maar het hoeft niet." },

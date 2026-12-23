@@ -14,7 +14,7 @@ type CompanyPublic = {
   serviceType: "verhuizen" | "ontruimen" | "beide";
 };
 
-/** De ontruimwidget: de klant maakt foto's en krijgt een prijsindicatie. */
+/** De ontruimwidget: de klant maakt foto's en krijgt een offerte. */
 export function Widget({
   company,
   demo = false,

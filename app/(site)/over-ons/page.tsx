@@ -5,7 +5,7 @@ import { Knop } from "../chrome";
 
 export const metadata: Metadata = {
   title: "Over ons | Jouw Ontruimbedrijf",
-  description: "Wie zijn wij en hoe werken we? Een woning leeghalen met een AI-prijsindicatie: een paar foto's, meteen je prijs en direct boeken.",
+  description: "Wie zijn wij en hoe werken we? Een woning leeghalen met een AI-offerte: een paar foto's, meteen je prijs en direct boeken.",
   openGraph: { images: OG_IMAGES },
   alternates: { canonical: "/over-ons" },
 };

@@ -11,7 +11,7 @@ export const BEDRIJF_LD = {
   "@id": `${SITE_URL}/#bedrijf`,
   name: "Jouw Ontruimbedrijf",
   url: SITE_URL,
-  description: "Woningontruiming met een AI-prijsindicatie: maak foto's, zie meteen je prijs en boek direct.",
+  description: "Woningontruiming met een AI-offerte: maak foto's, zie meteen je prijs en boek direct.",
   telephone: PHONE_TEL,
   email: EMAIL,
   areaServed: { "@type": "Country", name: "Nederland" },

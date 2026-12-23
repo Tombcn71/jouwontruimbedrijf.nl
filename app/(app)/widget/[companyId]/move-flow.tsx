@@ -1550,7 +1550,7 @@ export function MoveFlow({
               ? "De offerte komt bij je leads en wordt naar de klant gemaild."
               : demo
                 ? "Vul je eigen e-mailadres in. Je krijgt meteen twee mails: de offerte zoals je klant hem krijgt, en de aanvraag zoals jij hem binnenkrijgt."
-                : "Vul je naam en e-mail in — je prijsindicatie verschijnt op het scherm en komt ook in je mailbox."}
+                : "Vul je naam en e-mail in — je offerte verschijnt op het scherm en komt ook in je mailbox."}
           </p>
         </div>
       )}
@@ -2081,7 +2081,7 @@ export function MoveFlow({
   const resultaatBody = result && (
     <div className="space-y-5">
       <div className={`rounded-2xl p-5 text-white ${fillClass}`} style={fillStyle}>
-        <p className="text-sm opacity-90">Je offerte-indicatie</p>
+        <p className="text-sm opacity-90">Je offerte</p>
         <p className="mt-1 text-3xl font-bold tabular-nums">{fmt(result.totalCents)}</p>
         <p className="mt-1 text-sm opacity-90">incl. btw · {m3(result.totalVolumeM3, 1)} m³ inboedel</p>
       </div>

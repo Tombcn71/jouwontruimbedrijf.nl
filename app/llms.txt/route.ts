@@ -12,7 +12,7 @@ export function GET() {
   const regels: string[] = [];
   regels.push("# Jouw Ontruimbedrijf");
   regels.push("");
-  regels.push("> Woningontruiming met een AI-prijsindicatie in Zuid-Holland, Noord-Holland en Utrecht. De klant maakt een paar foto's van de kamers die leeg moeten, ziet binnen 1 minuut zijn prijs en boekt direct een datum. De woning wordt bezemschoon opgeleverd. Alle prijzen zijn inclusief 21% btw.");
+  regels.push("> Woningontruiming met een AI-offerte in Zuid-Holland, Noord-Holland en Utrecht. De klant maakt een paar foto's van de kamers die leeg moeten, ziet binnen 1 minuut zijn prijs en boekt direct een datum. De woning wordt bezemschoon opgeleverd. Alle prijzen zijn inclusief 21% btw.");
   regels.push("");
   regels.push("## Prijzen (inclusief btw, voorrijkosten en afvoer)");
   for (const k of KOSTEN) regels.push(`- ${k.woning} (normaal gevuld): ${euro(k.prijs)}`);

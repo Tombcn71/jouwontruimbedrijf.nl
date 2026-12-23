@@ -19,7 +19,7 @@ export default async function Voorwaarden() {
         {b.naam} wordt aangeboden door {b.juridisch}, {b.adres}. Je bereikt ons via <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Met &quot;wij&quot; bedoelen we {b.naam} en het bedrijf dat de ontruiming uitvoert. Met &quot;je&quot; bedoelen we degene die de woning laat ontruimen.
       </p>
 
-      <h2>2. Prijsindicatie en offerte</h2>
+      <h2>2. Offerte en offerte</h2>
       <p>Je maakt foto&apos;s van de kamers die leeg moeten. Een AI-model berekent op basis daarvan het volume en je prijs. Wij controleren je foto&apos;s voordat we beginnen. Je prijs staat vast na onze controle.</p>
       <p>Blijkt bij die controle dat de foto&apos;s niet kloppen met de situatie, bijvoorbeeld doordat een ruimte ontbreekt, dan laten we dat vooraf weten en passen we de prijs aan. Je beslist dan zelf of je doorgaat.</p>
       <p>Alle prijzen op de website zijn inclusief btw, tenzij er iets anders staat.</p>

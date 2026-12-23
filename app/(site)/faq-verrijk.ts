@@ -25,10 +25,10 @@ export function verrijkFaq(f: Faq, stad: Stad, plaats?: string): Faq {
   }
 
   if (/^Kunnen jullie de woning bezemschoon opleveren/.test(q))
-    return { q, a: `Ja, een bezemschone oplevering zit in de prijs. Wij halen weg wat jij hebt aangegeven en leveren de woning leeg en bezemschoon op, klaar voor de verhuurder in ${naam}. Wat je verhuurder verder vraagt, bijvoorbeeld vloeren of gordijnen die eruit moeten, controleer je in je huurcontract. Extra werkzaamheden kies je bij je prijsindicatie, met de prijs per onderdeel.` };
+    return { q, a: `Ja, een bezemschone oplevering zit in de prijs. Wij halen weg wat jij hebt aangegeven en leveren de woning leeg en bezemschoon op, klaar voor de verhuurder in ${naam}. Wat je verhuurder verder vraagt, bijvoorbeeld vloeren of gordijnen die eruit moeten, controleer je in je huurcontract. Extra werkzaamheden kies je bij je offerte, met de prijs per onderdeel.` };
 
   if (/^Wordt de woning bezemschoon/.test(q))
-    return { q, a: `Ja, een bezemschone oplevering zit in de prijs. Wij halen alles weg wat jij hebt aangegeven en maken de woning bezemschoon, klaar voor de verhuurder, de koper of de volgende bewoner. Wil je meer, zoals een vloer verwijderen of de muren schilderen, dan kies je dat als extra bij je prijsindicatie en zie je de prijs per onderdeel.` };
+    return { q, a: `Ja, een bezemschone oplevering zit in de prijs. Wij halen alles weg wat jij hebt aangegeven en maken de woning bezemschoon, klaar voor de verhuurder, de koper of de volgende bewoner. Wil je meer, zoals een vloer verwijderen of de muren schilderen, dan kies je dat als extra bij je offerte en zie je de prijs per onderdeel.` };
 
   if (/berging|kelder/i.test(q) && /^(Moet|Halen)/.test(q))
     return { q, a: `Ja, als je die laat zien in je foto's. Bergingen en kelderboxen worden vaak vergeten, terwijl er soms veel in staat. Neem ze mee in je foto's van ${naam}, dan klopt je prijs en zijn er geen verrassingen op de dag zelf. Wij nemen alleen weg wat jij hebt aangegeven, dus wat je wilt houden blijft staan.` };

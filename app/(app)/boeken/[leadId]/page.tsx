@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Check, Download, Phone } from "lucide-react";
+import { Check, Download } from "lucide-react";
 import { getCompanyById } from "@/lib/companies";
 import { bookingUrl, shortBookingUrl, getLeadForBooking } from "@/lib/leads";
 import { offerteGeldigTot, offerteReferentie } from "@/lib/offerte";
@@ -69,6 +69,23 @@ export default async function BookingPage({
   const deelUrl = bookingUrl(lead) ?? "";
   const pdfUrl = `/boeken/${lead.id}/pdf?t=${encodeURIComponent(token)}`;
   const volume = Number(lead.totalVolumeM3);
+  // Overzicht per kamer; de losse 'inhoud van kasten (verhuisdozen)' voegen we samen tot één regel.
+  const kamers = (() => {
+    const perKamer = new Map<string, { m3: number; items: Map<string, number>; dozen: number }>();
+    for (const it of lead.inventory ?? []) {
+      const naam = it.room?.trim() || "Overig";
+      const k = perKamer.get(naam) ?? { m3: 0, items: new Map(), dozen: 0 };
+      k.m3 += it.quantity * it.volumeM3;
+      if (/verhuisdozen/i.test(it.name)) k.dozen += it.quantity;
+      else k.items.set(it.name, (k.items.get(it.name) ?? 0) + it.quantity);
+      perKamer.set(naam, k);
+    }
+    return [...perKamer.entries()].map(([naam, k]) => ({
+      naam,
+      m3: k.m3,
+      regels: [...[...k.items.entries()].map(([n, q]) => (q > 1 ? `${q}× ${n}` : n)), ...(k.dozen ? [`${k.dozen} verhuisdozen met losse spullen`] : [])],
+    }));
+  })();
 
   return (
     <div className="min-h-dvh bg-slate-100 px-4 pt-6 pb-32 text-slate-900 sm:pt-10" style={{ "--accent": kleur } as React.CSSProperties}>
@@ -82,19 +99,16 @@ export default async function BookingPage({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={company.logoUrl} alt={company.name} className="mb-3 h-14 w-auto max-w-[200px] object-contain" />
               ) : (
-                <span
-                  className="mb-3 flex size-14 items-center justify-center rounded-xl text-2xl font-bold text-white"
-                  style={{ background: kleur }}
-                >
-                  {company.name.trim().charAt(0).toUpperCase()}
-                </span>
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke={kleur} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mb-3">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                  <path d="M15 18H9" />
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
               )}
               <p className="text-lg font-bold" style={{ color: kleur }}>{company.name}</p>
               {uitvoerder && <p className="text-xs text-slate-500">{uitvoerder}</p>}
-              {company.baseAddress && <p className="text-sm text-slate-500">{company.baseAddress}</p>}
-              {company.phone && <p className="text-sm text-slate-500">{company.phone}</p>}
-              <p className="text-sm text-slate-500">{company.email}</p>
-              {company.kvkNumber && <p className="text-sm text-slate-500">KvK {company.kvkNumber}</p>}
             </div>
             <div className="sm:text-right">
               <h1 className="text-2xl font-bold tracking-tight">Offerte</h1>
@@ -106,9 +120,9 @@ export default async function BookingPage({
             </div>
           </div>
           <div className="border-t border-slate-100 px-6 py-5 text-sm leading-relaxed text-slate-600">
-            <p className="font-semibold text-slate-900">Beste {lead.customerName},</p>
+            <p className="font-semibold text-slate-900">Hoi {lead.customerName.split(/\s+/)[0]},</p>
             <p className="mt-2">
-              Bedankt voor je aanvraag. Hieronder vind je je offerte. Mocht je nog vragen hebben, neem dan gerust contact met ons op.
+              Bedankt voor je aanvraag! Hieronder staat je offerte. Ga je akkoord, dan nemen we vandaag nog contact met je op, meestal al binnen een kwartier, om het zo snel mogelijk te organiseren. We zijn flexibel in de planning en regelen het op een moment dat jou uitkomt. Er komt niemand langs voor een opname en je hoeft er niet voor thuis te blijven: wij hebben alles al gezien op je foto&apos;s.
             </p>
           </div>
         </section>
@@ -126,24 +140,46 @@ export default async function BookingPage({
               <span className="text-xl font-bold tabular-nums">{Math.max(1, Math.ceil(volume)).toLocaleString("nl-NL")} m³</span>
             </div>
           )}
-          <ul className="mt-4 divide-y divide-slate-100 text-sm">
-            {lead.priceBreakdown.map((l, i) => (
-              <li key={i} className="flex justify-between gap-4 py-2">
-                <span className="text-slate-600">{l.label}</span>
-                <span className="shrink-0 tabular-nums">{formatEuroCents(l.amountCents)}</span>
-              </li>
-            ))}
-            <li className="flex justify-between gap-4 py-2 text-slate-500">
-              <span>Btw</span>
-              <span className="tabular-nums">{formatEuroCents(lead.vatCents)}</span>
-            </li>
-          </ul>
-          <div className="mt-1 flex items-baseline justify-between gap-4 border-t-2 border-slate-900 pt-3">
-            <span className="font-bold">Prijsindicatie incl. btw</span>
-            <span className="text-2xl font-bold tabular-nums" style={{ color: kleur }}>{formatEuroCents(lead.totalCents)}</span>
+          <div className="mt-5 flex items-baseline justify-between gap-4 border-t-2 border-slate-900 pt-4">
+            <span className="font-bold">Totaalprijs incl. btw</span>
+            <span className="text-3xl font-bold tabular-nums" style={{ color: kleur }}>{formatEuroCents(lead.totalCents)}</span>
           </div>
-          <p className="mt-3 text-xs text-slate-500">
-            Automatisch berekend op basis van je foto&apos;s. {company.name} bevestigt de definitieve prijs met je.
+          <p className="mt-2 text-sm text-slate-600">Inclusief voorrijkosten, afvoer en btw.</p>
+
+          <details className="mt-4 rounded-xl border border-slate-200 px-4 py-3 text-sm">
+            <summary className="cursor-pointer font-semibold text-slate-700">Specificatie van de prijs</summary>
+            <ul className="mt-3 divide-y divide-slate-100">
+              {lead.priceBreakdown.map((l, i) => (
+                <li key={i} className="flex justify-between gap-4 py-2">
+                  <span className="text-slate-600">{l.label}</span>
+                  <span className="shrink-0 tabular-nums">{formatEuroCents(l.amountCents)}</span>
+                </li>
+              ))}
+              <li className="flex justify-between gap-4 py-2 text-slate-500">
+                <span>Btw</span>
+                <span className="tabular-nums">{formatEuroCents(lead.vatCents)}</span>
+              </li>
+            </ul>
+          </details>
+
+          {kamers.length > 0 && (
+            <details className="mt-3 rounded-xl border border-slate-200 px-4 py-3 text-sm">
+              <summary className="cursor-pointer font-semibold text-slate-700">Wat we hebben gezien (kijk dit even na)</summary>
+              <div className="mt-3 space-y-3">
+                {kamers.map((k) => (
+                  <div key={k.naam}>
+                    <p className="flex justify-between gap-4 font-semibold text-slate-800">
+                      <span>{k.naam}</span>
+                      <span className="tabular-nums text-slate-500">{k.m3.toLocaleString("nl-NL", { maximumFractionDigits: 1 })} m³</span>
+                    </p>
+                    <p className="mt-0.5 text-slate-600">{k.regels.join(", ")}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+          <p className="mt-4 text-sm font-medium text-slate-800">
+            Kijk nog één keer na of alles klopt bij &ldquo;Wat we hebben gezien&rdquo;. Een stoel meer of minder is geen punt, een vergeten kamer of berging wel. Komt er niets bij, dan is dit je eindprijs.
           </p>
           {!closed && !accepted && (
             <form action={confirmBooking} className="mt-5">
@@ -155,7 +191,7 @@ export default async function BookingPage({
               >
                 Ja, ik ga akkoord
               </button>
-              <p className="mt-2 text-center text-xs text-slate-500">{company.name} belt je daarna om de details te bevestigen.</p>
+              <p className="mt-2 text-center text-xs text-slate-500">Wij nemen vandaag nog contact met je op.</p>
             </form>
           )}
         </section>
@@ -183,25 +219,16 @@ export default async function BookingPage({
               </div>
             </div>
           ) : (
-            <>
-              {company.phone && (
-                <a href={`tel:${company.phone}`} className="mt-3 flex items-center justify-center gap-2 text-sm text-slate-600 underline">
-                  <Phone className="size-4" /> Liever eerst even bellen? {company.phone}
-                </a>
-              )}
-            </>
+            <></>
           )}
           <a
             href={pdfUrl}
-            className="mt-4 flex items-center justify-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold transition hover:bg-slate-50"
+            className="mt-4 flex items-center justify-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold transition first:mt-0 hover:bg-slate-50"
           >
             <Download className="size-4" /> Download als pdf
           </a>
         </section>
 
-        <p className="text-center text-xs text-slate-500">
-          Vragen? <a href={`mailto:${company.email}`} className="underline">{company.email}</a>
-        </p>
       </div>
 
       {!closed && deelUrl && toWhatsAppNumber(lead.customerPhone ?? "") && (

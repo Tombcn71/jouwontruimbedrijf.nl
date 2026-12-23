@@ -142,7 +142,7 @@ const BASIS: Situatie[] = [
       },
       {
         h2: "Extra werkzaamheden voor de oplevering",
-        p: "Sommige verhuurders vragen meer dan leeg en bezemschoon, bijvoorbeeld vloeren zonder lijmresten, muren zonder behang of gestopte gaatjes. Dat zijn voorwaarden van de verhuurder, niet iets wat voor iedereen geldt. Heb je het nodig, dan kun je het bij je prijsindicatie kiezen: vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk of gordijnen verwijderen. Je ziet de prijs per onderdeel.",
+        p: "Sommige verhuurders vragen meer dan leeg en bezemschoon, bijvoorbeeld vloeren zonder lijmresten, muren zonder behang of gestopte gaatjes. Dat zijn voorwaarden van de verhuurder, niet iets wat voor iedereen geldt. Heb je het nodig, dan kun je het bij je offerte kiezen: vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk of gordijnen verwijderen. Je ziet de prijs per onderdeel.",
       },
       {
         h2: "Wat kost het?",
@@ -161,9 +161,9 @@ const BASIS: Situatie[] = [
     faq: [
       { q: "Wanneer moet een huurwoning leeg zijn?", a: "Op de datum waarop de huur eindigt. Kijk in je huurcontract en in de afspraken met de verhuurder voor de precieze datum en de voorwaarden. Heb je de huur zelf opgezegd, dan staat de einddatum in de opzegging. Plan de ontruiming ruim voor die datum, zodat er nog tijd is om iets bij te werken als de verhuurder dat vraagt." },
       { q: "Wat kost het ontruimen van een appartement?", a: "Bij ons kost een normaal gevuld appartement €1.210, inclusief btw, afvoer en een bezemschone oplevering. Je eigen prijs hangt af van wat er in jouw appartement staat, en van de verdieping en de lift. Maak een paar foto's, dan zie je binnen 1 minuut je prijs. Die staat vast na onze controle van je foto's." },
-      { q: "Halen jullie alles weg?", a: "We halen weg wat jij aangeeft. Bespreek bij de boeking wat mag blijven, bijvoorbeeld wat je verhuurder overneemt, zoals vloerbedekking of gordijnen. Wat niet is afgesproken, blijft staan. Wil je dat ook de vloer, het behang of de gordijnen eruit gaan, dan kies je dat als extra bij je prijsindicatie en zie je de prijs per onderdeel." },
+      { q: "Halen jullie alles weg?", a: "We halen weg wat jij aangeeft. Bespreek bij de boeking wat mag blijven, bijvoorbeeld wat je verhuurder overneemt, zoals vloerbedekking of gordijnen. Wat niet is afgesproken, blijft staan. Wil je dat ook de vloer, het behang of de gordijnen eruit gaan, dan kies je dat als extra bij je offerte en zie je de prijs per onderdeel." },
       { q: "Wanneer is de voorinspectie?", a: "Enkele weken voor het einde van de huur. De verhuurder komt dan kijken wat je nog moet doen, en je krijgt daarna de kans om dat op te lossen voor de eindinspectie. Plan een ontruiming daarom niet op de laatste dag, maar ruim van tevoren. Dan is er nog tijd om iets bij te werken als de verhuurder dat vraagt." },
-      { q: "Wat als de verhuurder meer vraagt dan bezemschoon?", a: "Dan kun je extra werkzaamheden bij je prijsindicatie kiezen, zoals vloer verwijderen, behang verwijderen, gaatjes stoppen of schilderwerk. Je ziet de prijs per onderdeel en betaalt alleen voor wat je kiest. Twijfel je of de verhuurder dit mag vragen, kijk dan in je huurcontract of vraag het het Juridisch Loket." },
+      { q: "Wat als de verhuurder meer vraagt dan bezemschoon?", a: "Dan kun je extra werkzaamheden bij je offerte kiezen, zoals vloer verwijderen, behang verwijderen, gaatjes stoppen of schilderwerk. Je ziet de prijs per onderdeel en betaalt alleen voor wat je kiest. Twijfel je of de verhuurder dit mag vragen, kijk dan in je huurcontract of vraag het het Juridisch Loket." },
     ],
   },
   {
@@ -175,7 +175,7 @@ const BASIS: Situatie[] = [
     sub: ["Moet de woning snel leeg? Zie binnen 1 minuut je prijs.", "Boek direct, of bel ons voor de eerstvolgende datum."],
     h1: "Spoedontruiming nodig",
     intro:
-      "Soms moet een woning snel leeg: de sleutel moet over een paar dagen in, of een koper wacht. Met onze prijsindicatie zie je meteen wat het kost, zonder te wachten op een offerte of huisbezoek.",
+      "Soms moet een woning snel leeg: de sleutel moet over een paar dagen in, of een koper wacht. Met onze offerte zie je meteen wat het kost, zonder te wachten op een offerte of huisbezoek.",
     secties: [
       {
         h2: "Zo ga je snel",
@@ -250,7 +250,7 @@ const BASIS: Situatie[] = [
       { q: "Kan ik foto's sturen van een erg vervuilde woning?", a: "Ja. Hoe completer de foto's, hoe beter wij kunnen inschatten wat er moet gebeuren en wat het kost. Maak ze ook van de ruimtes waar je je het meest voor schaamt. Wij oordelen niet, en we hebben het eerder gezien. Is de situatie bijzonder, bijvoorbeeld veel afval of een lastige toegang, dan bespreken we dat voor de ontruiming met je." },
       { q: "Is een vervuilde woning duurder om te ontruimen?", a: "Vaak wel, omdat er meer afval is en het werk meer tijd kost. Een volle woning vraagt meer ritten naar de afvoer en meer mankracht. Met je foto's zie je wat het voor jouw situatie wordt. Is de woning zo vol dat de foto's niet alles tonen, dan laten wij dat vooraf weten en passen we de prijs aan, voordat we beginnen." },
       { q: "Hoe gaan jullie met de bewoner om?", a: "Respectvol en zonder oordeel. We komen om te helpen, niet om iemand aan te spreken op zijn situatie. Is de bewoner erbij, dan nemen we de tijd om uit te leggen wat we doen. Wil iemand dat bepaalde spullen blijven, dan blijven ze. Zeg bij de boeking wat belangrijk is, dan houden we daar rekening mee." },
-      { q: "Doen jullie ook een diepe schoonmaak?", a: "Nee. Wij halen de woning leeg en leveren hem bezemschoon op. Een diepe schoonmaak, bijvoorbeeld bij sterke vervuiling van wanden of vloeren, valt daar niet onder. Wil je dat de vloer eruit gaat of de muren opnieuw worden geschilderd, dan kun je dat als extra bij je prijsindicatie kiezen. Je ziet de prijs per onderdeel." },
+      { q: "Doen jullie ook een diepe schoonmaak?", a: "Nee. Wij halen de woning leeg en leveren hem bezemschoon op. Een diepe schoonmaak, bijvoorbeeld bij sterke vervuiling van wanden of vloeren, valt daar niet onder. Wil je dat de vloer eruit gaat of de muren opnieuw worden geschilderd, dan kun je dat als extra bij je offerte kiezen. Je ziet de prijs per onderdeel." },
     ],
   },
 ];

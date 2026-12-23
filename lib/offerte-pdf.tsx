@@ -35,10 +35,6 @@ function OffertePdf({ company, lead }: { company: Company; lead: Lead }) {
           <View>
             <Text style={[s.naam, { color: kleur }]}>{company.name}</Text>
             {uitvoerderNaam(company, lead.executorIdx) && <Text style={[s.grijs, { fontSize: 8 }]}>{uitvoerderNaam(company, lead.executorIdx)}</Text>}
-            {company.baseAddress && <Text style={s.grijs}>{company.baseAddress}</Text>}
-            {company.phone && <Text style={s.grijs}>{company.phone}</Text>}
-            <Text style={s.grijs}>{company.email}</Text>
-            {company.website && <Text style={s.grijs}>{company.website}</Text>}
           </View>
           <View>
             <Text style={s.titel}>Offerte</Text>
@@ -77,15 +73,13 @@ function OffertePdf({ company, lead }: { company: Company; lead: Lead }) {
             <Text>{formatEuroCents(lead.vatCents)}</Text>
           </View>
           <View style={[s.som, { marginTop: 6 }]}>
-            <Text style={[s.vet, { fontSize: 13, color: kleur }]}>Prijsindicatie incl. btw</Text>
+            <Text style={[s.vet, { fontSize: 13, color: kleur }]}>Totaalprijs incl. btw</Text>
             <Text style={[s.vet, { fontSize: 13, color: kleur }]}>{formatEuroCents(lead.totalCents)}</Text>
           </View>
         </View>
 
         <Text style={s.noot}>
-          Deze prijsindicatie is automatisch berekend op basis van foto&apos;s van de woning. {company.name} bevestigt de
-          definitieve prijs met u. Vragen? Neem contact op via {company.phone ? `${company.phone} of ` : ""}
-          {company.email}.
+          Kijk nog één keer na of alles klopt bij wat we op uw foto&apos;s hebben gezien. Een stoel meer of minder is geen punt, een vergeten kamer of berging wel. Komt er niets bij, dan is dit de eindprijs.
         </Text>
       </Page>
     </Document>

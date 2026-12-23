@@ -41,7 +41,7 @@ const WERKWIJZE: Situatie = {
     },
     {
       h2: "Extra werkzaamheden",
-      p: "Moet er meer gebeuren dan leeghalen? Kies het erbij bij je prijsindicatie en zie per onderdeel wat het kost: vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk en gordijnen verwijderen. Je betaalt alleen voor wat je zelf aanvinkt.",
+      p: "Moet er meer gebeuren dan leeghalen? Kies het erbij bij je offerte en zie per onderdeel wat het kost: vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk en gordijnen verwijderen. Je betaalt alleen voor wat je zelf aanvinkt.",
     },
     {
       h2: "Wat je van ons mag verwachten",

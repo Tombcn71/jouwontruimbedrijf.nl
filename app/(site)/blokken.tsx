@@ -42,7 +42,7 @@ export function DienstenBlok({ plaats }: { plaats?: string }) {
       {EXTRA_DIENSTEN.length > 0 && (
         <>
           <h3 style={{ marginTop: 40, fontSize: 22, fontWeight: 700, textAlign: "center" }}>Extra werkzaamheden</h3>
-          <p style={{ marginTop: 6, fontSize: 15, color: "#64748b", textAlign: "center" }}>Kies ze erbij bij je prijsindicatie.</p>
+          <p style={{ marginTop: 6, fontSize: 15, color: "#64748b", textAlign: "center" }}>Kies ze erbij bij je offerte.</p>
           <Kaarten lijst={EXTRA_DIENSTEN} />
         </>
       )}

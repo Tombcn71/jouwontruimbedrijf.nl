@@ -61,7 +61,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in Veenendaal woon?",
-      "a": "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen."
+      "a": "Ja. Iedereen kan de foto's maken en de offerte aanvragen."
     },
     {
       "q": "Wordt de woning bezemschoon opgeleverd?",
@@ -137,7 +137,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in Soest woon?",
-      "a": "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen."
+      "a": "Ja. Iedereen kan de foto's maken en de offerte aanvragen."
     },
     {
       "q": "Wordt de woning bezemschoon opgeleverd?",
@@ -213,7 +213,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in Woerden woon?",
-      "a": "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen."
+      "a": "Ja. Iedereen kan de foto's maken en de offerte aanvragen."
     },
     {
       "q": "Wordt de woning bezemschoon opgeleverd?",
@@ -285,7 +285,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in IJsselstein woon?",
-      "a": "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen."
+      "a": "Ja. Iedereen kan de foto's maken en de offerte aanvragen."
     },
     {
       "q": "Wordt de woning bezemschoon opgeleverd?",
@@ -357,7 +357,7 @@ export const UTRECHT_2: Record<string, StadTekst> = {
     },
     {
       "q": "Kan mijn familie de aanvraag doen als ik niet in Vijfheerenlanden woon?",
-      "a": "Ja. Iedereen kan de foto's maken en de prijsindicatie aanvragen."
+      "a": "Ja. Iedereen kan de foto's maken en de offerte aanvragen."
     },
     {
       "q": "Wordt de woning bezemschoon opgeleverd?",

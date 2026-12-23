@@ -175,7 +175,7 @@ function customerEmailHtml(d: QuoteData, banner = "", footer = ""): string {
   if (!banner && !footer) {
     return plainMail([
       `Beste ${esc(d.customer.name)},`,
-      `Bedankt voor je aanvraag bij ${esc(d.company.name)}. Je prijsindicatie is ${formatEuroCents(d.totalCents)} incl. btw.`,
+      `Bedankt voor je aanvraag bij ${esc(d.company.name)}. Je offerte is ${formatEuroCents(d.totalCents)} incl. btw.`,
       `${esc(d.company.name)} neemt binnenkort contact met je op.`,
       `Met vriendelijke groet,<br>${esc(d.company.name)}`,
     ]);
@@ -187,9 +187,9 @@ function customerEmailHtml(d: QuoteData, banner = "", footer = ""): string {
      <p style="font-size:14px">Bedankt voor je aanvraag bij ${esc(d.company.name)}. Op basis van de foto's die je hebt geüpload hebben we automatisch een inschatting gemaakt van je inboedel en de kosten.</p>
      ${d.acceptUrl ? bookButton(d) : ""}
      ${moveSummary(d)}
-     <h3 style="font-size:16px">Prijsindicatie</h3>
+     <h3 style="font-size:16px">Offerte</h3>
      ${priceBlock(d)}
-     <p style="font-size:13px;color:#64748b">Dit is een automatische indicatie op basis van foto-analyse en geen bindende offerte. ${esc(d.company.name)} neemt binnenkort contact met je op om de details te bevestigen.</p>
+     <p style="font-size:13px;color:#64748b">Kijk nog één keer na of alles klopt. Een stoel meer of minder is geen punt, een vergeten kamer of berging wel. Komt er niets bij, dan is dit je eindprijs. Ga je akkoord, dan nemen we vandaag nog contact met je op om het zo snel mogelijk te organiseren.</p>
      ${signatureBlock(d.company)}
      ${footer}`,
   );
@@ -247,7 +247,7 @@ export async function sendQuoteFollowUp(input: {
     html: baseLayout(
       c,
       `<p style="font-size:14px">Beste ${esc(input.customerName)},</p>
-       <p style="font-size:14px">Een paar dagen geleden kreeg je van ons een offerte-indicatie voor je ${what}${when}: <strong>${formatEuroCents(input.totalCents)}</strong> incl. btw.</p>
+       <p style="font-size:14px">Een paar dagen geleden kreeg je van ons een offerte voor je ${what}${when}: <strong>${formatEuroCents(input.totalCents)}</strong> incl. btw.</p>
        <p style="font-size:14px">${contact}</p>
        ${bookButtonHtml(c, input.acceptUrl)}
        ${signatureBlock(c)}`,

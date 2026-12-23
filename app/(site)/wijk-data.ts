@@ -120,7 +120,7 @@ export function wijkCijfers(stad: string, slug: string, naam: string, metAfsluit
 
 const prijs = (naam: string) => KOSTEN.find((k) => k.woning === naam)!.prijs;
 
-/** Prijsindicatie die past bij de woningen die in deze wijk het meest voorkomen (CBS-woningtype). */
+/** Offerte die past bij de woningen die in deze wijk het meest voorkomen (CBS-woningtype). */
 export function wijkPrijsZin(stad: string, slug: string, naam: string): string | null {
   const r = RIJEN[`${stad}/${slug}`];
   if (!r || r.mg == null || r.eg == null) return null;
@@ -162,7 +162,7 @@ export function wijkSecties(stad: string, slug: string, naam: string, stadNaam: 
     });
   if (veelHuur)
     doen.push({
-      tekst: `Moet je een huurwoning in ${naam} opleveren, dan zorgen wij dat de woning leeg en bezemschoon is, zodat je hem zonder gedoe aan de verhuurder kunt teruggeven. Vraagt de verhuurder meer, dan kun je bij je prijsindicatie extra werkzaamheden kiezen, zoals vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk of gordijnen verwijderen.`,
+      tekst: `Moet je een huurwoning in ${naam} opleveren, dan zorgen wij dat de woning leeg en bezemschoon is, zodat je hem zonder gedoe aan de verhuurder kunt teruggeven. Vraagt de verhuurder meer, dan kun je bij je offerte extra werkzaamheden kiezen, zoals vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk of gordijnen verwijderen.`,
       link: { href: "/ontruimen/huurwoning-opleveren", label: "Meer over een huurwoning opleveren" },
     });
   if (veelKoop || (!oud && !veelHuur))

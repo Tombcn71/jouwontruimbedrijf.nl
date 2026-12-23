@@ -25,7 +25,7 @@ export default async function Privacy() {
         <li><strong>Gegevens over de woning:</strong> het adres of de postcode en het huisnummer, de verdieping, of er een lift is, en de gewenste datum.</li>
         <li><strong>Foto&apos;s van de woning:</strong> die je zelf uploadt om een prijs te zien. Op foto&apos;s kan persoonlijke informatie staan, zoals post, foto&apos;s aan de muur of papieren. Maak daarom liever geen foto&apos;s van personen of van documenten.</li>
         <li><strong>Berichten aan ons:</strong> wat je invult in het contactformulier, zoals je naam, e-mailadres, telefoonnummer en je vraag.</li>
-        <li><strong>Gegevens over je aanvraag:</strong> de prijsindicatie, de offerte, de boeking, de factuur en je berichten aan ons.</li>
+        <li><strong>Gegevens over je aanvraag:</strong> de offerte, de offerte, de boeking, de factuur en je berichten aan ons.</li>
       </ul>
 
       <h2>3. Waarom verwerken we deze gegevens?</h2>
