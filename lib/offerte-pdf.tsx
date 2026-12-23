@@ -2,6 +2,7 @@ import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-p
 import type { Company, Lead } from "@/lib/db";
 import { formatDate, formatEuroCents } from "@/lib/format";
 import { offerteGeldigTot, offerteReferentie } from "@/lib/offerte";
+import { uitvoerderNaam } from "@/lib/executors";
 
 const kleurVan = (c: string) => (/^#[0-9a-fA-F]{6}$/.test(c) ? c : "#166534");
 // Standaardlettertype (Helvetica) kent geen pijl, wiskundig minteken of m³-superscript.
@@ -33,6 +34,7 @@ function OffertePdf({ company, lead }: { company: Company; lead: Lead }) {
         <View style={s.rij}>
           <View>
             <Text style={[s.naam, { color: kleur }]}>{company.name}</Text>
+            {uitvoerderNaam(company, lead.executorIdx) && <Text style={[s.grijs, { fontSize: 8 }]}>{uitvoerderNaam(company, lead.executorIdx)}</Text>}
             {company.baseAddress && <Text style={s.grijs}>{company.baseAddress}</Text>}
             {company.phone && <Text style={s.grijs}>{company.phone}</Text>}
             <Text style={s.grijs}>{company.email}</Text>

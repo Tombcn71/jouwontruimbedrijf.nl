@@ -9,6 +9,7 @@ import { InvoiceView, invoiceColor } from "@/app/(app)/dashboard/_invoice/invoic
 import { formatDate, formatDateTime, formatEuroCents } from "@/lib/format";
 import { confirmBooking } from "./actions";
 import { WhatsAppOntvangen } from "./whatsapp-ontvangen";
+import { uitvoerderNaam } from "@/lib/executors";
 import { toWhatsAppNumber } from "@/lib/whatsapp";
 import { offerteWhatsAppTekst } from "@/lib/offerte-bericht";
 
@@ -30,6 +31,7 @@ export default async function BookingPage({
   const lead = await getLeadForBooking(leadId, token);
   if (!lead) notFound();
   const company = await getCompanyById(lead.companyId);
+  const uitvoerder = company ? uitvoerderNaam(company, lead.executorIdx) : null;
   if (!company) notFound();
 
   // Marketplace-boeking: de klant ziet zijn boeking met de factuur om te downloaden.
@@ -88,6 +90,7 @@ export default async function BookingPage({
                 </span>
               )}
               <p className="text-lg font-bold" style={{ color: kleur }}>{company.name}</p>
+              {uitvoerder && <p className="text-xs text-slate-500">{uitvoerder}</p>}
               {company.baseAddress && <p className="text-sm text-slate-500">{company.baseAddress}</p>}
               {company.phone && <p className="text-sm text-slate-500">{company.phone}</p>}
               <p className="text-sm text-slate-500">{company.email}</p>
