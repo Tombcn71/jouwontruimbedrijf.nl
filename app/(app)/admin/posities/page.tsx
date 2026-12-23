@@ -16,20 +16,23 @@ const dagen = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
 
 /** Positie per zoekwoord: gemiddelde over de pagina's, gewogen naar vertoningen; de pagina met de meeste vertoningen telt als "de pagina". */
 function perWoord(rijen: ZoekRij[]) {
-  const m = new Map<string, { imp: number; klik: number; pos: number; paginas: Map<string, number> }>();
+  const m = new Map<string, { imp: number; klik: number; pos: number; paginas: Map<string, { imp: number; pos: number }> }>();
   for (const r of rijen) {
     const k = r.query.toLowerCase().trim();
     const e = m.get(k) ?? { imp: 0, klik: 0, pos: 0, paginas: new Map() };
     e.imp += r.impressions;
     e.klik += r.clicks;
     e.pos += r.position * r.impressions;
-    e.paginas.set(r.page, (e.paginas.get(r.page) ?? 0) + r.impressions);
+    const pg = e.paginas.get(r.page) ?? { imp: 0, pos: 0 };
+    pg.imp += r.impressions;
+    pg.pos += r.position * r.impressions;
+    e.paginas.set(r.page, pg);
     m.set(k, e);
   }
-  const uit = new Map<string, { pos: number; imp: number; klik: number; pagina: string }>();
+  const uit = new Map<string, { pos: number; imp: number; klik: number; pagina: string; paginas: { pagina: string; pos: number; imp: number }[] }>();
   for (const [k, e] of m) {
-    const pagina = [...e.paginas.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
-    uit.set(k, { pos: e.imp ? e.pos / e.imp : 0, imp: e.imp, klik: e.klik, pagina });
+    const lijst = [...e.paginas.entries()].map(([pagina, v]) => ({ pagina, pos: v.imp ? v.pos / v.imp : 0, imp: v.imp })).sort((a, b) => b.imp - a.imp);
+    uit.set(k, { pos: e.imp ? e.pos / e.imp : 0, imp: e.imp, klik: e.klik, pagina: lijst[0]?.pagina ?? "", paginas: lijst });
   }
   return uit;
 }
@@ -52,7 +55,15 @@ function voorbeeld(): { nu: ZoekRij[]; voor: ZoekRij[] } {
   return { nu, voor };
 }
 
-type Rij = { woord: string; pagina: string; pos: number; verschil: number | null; imp: number; klik: number };
+const googlePagina = (pos: number) => Math.max(1, Math.ceil(pos / 10));
+
+function PaginaBadge({ pos }: { pos: number }) {
+  const p = googlePagina(pos);
+  const kleur = p === 1 ? "bg-emerald-100 text-emerald-800" : p === 2 ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-700";
+  return <span className={`rounded-full px-2.5 py-1 text-sm font-semibold whitespace-nowrap ${kleur}`}>pagina {p}</span>;
+}
+
+type Rij = { woord: string; pagina: string; paginas: { pagina: string; pos: number; imp: number }[]; pos: number; verschil: number | null; imp: number; klik: number };
 
 function Verandering({ v }: { v: number | null }) {
   if (v === null) return <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800">nieuw</span>;
@@ -130,7 +141,7 @@ export default async function PositiesPagina({ searchParams }: { searchParams: P
     const n = nu.get(w);
     if (!n || !n.imp) { nietGemeten.push(w); continue; }
     const v = voor.get(w);
-    gemeten.push({ woord: w, pagina: n.pagina, pos: n.pos, verschil: v && v.imp ? v.pos - n.pos : null, imp: n.imp, klik: n.klik });
+    gemeten.push({ woord: w, pagina: n.pagina, paginas: n.paginas, pos: n.pos, verschil: v && v.imp ? v.pos - n.pos : null, imp: n.imp, klik: n.klik });
   }
   gemeten.sort((a, b) => a.pos - b.pos);
 
@@ -146,8 +157,8 @@ export default async function PositiesPagina({ searchParams }: { searchParams: P
   const dalers = gemeten.filter((r) => r.verschil !== null && Math.round(r.verschil) < 0).length;
 
   const kpis = [
-    { label: "Gemiddelde positie (alles)", waarde: gemeten.length ? posTot.toFixed(1) : "–", extra: <Verandering v={totaalVerschil} /> },
-    { label: "In de top 10 / top 20", waarde: `${top(10)} / ${top(20)}`, extra: <span className="text-muted-foreground">van {gemeten.length} gemeten</span> },
+    { label: "Gemiddelde positie (alles)", waarde: gemeten.length ? posTot.toFixed(1) : "–", extra: <span className="flex items-center gap-2">{gemeten.length > 0 && <PaginaBadge pos={posTot} />}<Verandering v={totaalVerschil} /></span> },
+    { label: "Op pagina 1 / 2 / 3 of lager", waarde: `${gemeten.filter((r) => googlePagina(r.pos) === 1).length} / ${gemeten.filter((r) => googlePagina(r.pos) === 2).length} / ${gemeten.filter((r) => googlePagina(r.pos) >= 3).length}`, extra: <span className="text-muted-foreground">zoekwoorden per Google-pagina</span> },
     { label: "Gestegen / gezakt", waarde: `${stijgers} / ${dalers}`, extra: <span className="text-muted-foreground">t.o.v. vorige week</span> },
     { label: "Zoekwoorden gemeten", waarde: `${gemeten.length} van ${woorden.length}`, extra: <span className="text-muted-foreground">de rest staat nog niet in Google</span> },
   ];
@@ -174,7 +185,7 @@ export default async function PositiesPagina({ searchParams }: { searchParams: P
       <Card>
         <CardHeader>
           <CardTitle>Hitparade</CardTitle>
-          <CardDescription>Plek 1 is bovenaan in Google. Groen is gestegen, rood is gezakt. De positie is een gemiddelde van de week.</CardDescription>
+          <CardDescription>Positie 1 tot 10 is pagina 1 van Google, 11 tot 20 is pagina 2, enzovoort. Groen is gestegen, rood is gezakt. De positie is een gemiddelde van de week.</CardDescription>
         </CardHeader>
         <CardContent>
           {gemeten.length === 0 ? (
@@ -186,8 +197,9 @@ export default async function PositiesPagina({ searchParams }: { searchParams: P
                   <TableRow>
                     <TableHead className="w-10">#</TableHead>
                     <TableHead>Zoekwoord</TableHead>
-                    <TableHead>Pagina</TableHead>
+                    <TableHead>Onze pagina</TableHead>
                     <TableHead className="text-right">Positie</TableHead>
+                    <TableHead>In Google op</TableHead>
                     <TableHead>Verandering</TableHead>
                     <TableHead className="text-right">Vertoningen</TableHead>
                   </TableRow>
@@ -197,10 +209,20 @@ export default async function PositiesPagina({ searchParams }: { searchParams: P
                     <TableRow key={r.woord}>
                       <TableCell className="tabular-nums text-muted-foreground">{i + 1}</TableCell>
                       <TableCell className="font-medium">{r.woord}</TableCell>
-                      <TableCell className="max-w-[260px] truncate text-muted-foreground">
-                        <a className="underline" href={r.pagina} target="_blank" rel="noreferrer">{r.pagina.replace(/^https?:\/\/[^/]+/, "") || "/"}</a>
+                      <TableCell className="text-sm">
+                        <a className="font-medium underline" href={r.pagina} target="_blank" rel="noreferrer">{r.pagina.replace(/^https?:\/\/[^/]+/, "") || "/"}</a>
+                        {r.paginas.length > 1 && (
+                          <div className="mt-1 space-y-0.5 text-xs text-muted-foreground">
+                            <div>Ook getoond:</div>
+                            {r.paginas.slice(1, 4).map((x) => (
+                              <div key={x.pagina}>{x.pagina.replace(/^https?:\/\/[^/]+/, "")} (positie {Math.round(x.pos)})</div>
+                            ))}
+                            {r.paginas.length > 4 && <div>en {r.paginas.length - 4} meer</div>}
+                          </div>
+                        )}
                       </TableCell>
                       <TableCell className="text-right text-lg font-semibold tabular-nums">{Math.round(r.pos)}</TableCell>
+                      <TableCell><PaginaBadge pos={r.pos} /></TableCell>
                       <TableCell><Verandering v={r.verschil} /></TableCell>
                       <TableCell className="text-right tabular-nums text-muted-foreground">{r.imp}</TableCell>
                     </TableRow>
