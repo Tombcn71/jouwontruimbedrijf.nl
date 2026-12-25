@@ -70,6 +70,7 @@ export async function zoekRijen(start: string, eind: string): Promise<ZoekRij[]>
       startDate: start,
       endDate: eind,
       dimensions: ["query", "page"],
+      dataState: "all", // ook de voorlopige cijfers van de laatste dagen
       rowLimit: 25000,
       dimensionFilterGroups: [{ filters: [{ dimension: "query", operator: "contains", expression: "ontruim" }] }],
     }),

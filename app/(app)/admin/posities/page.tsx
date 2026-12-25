@@ -103,7 +103,7 @@ export default async function PositiesPagina({ searchParams }: { searchParams: P
     );
   }
 
-  const einde = dagen(new Date(), -3); // Search Console loopt 2 tot 3 dagen achter
+  const einde = dagen(new Date(), -1); // gisteren; de laatste dag is nog voorlopig
   const start = dagen(einde, -6);
   const eindeVoor = dagen(start, -1);
   const startVoor = dagen(eindeVoor, -6);
