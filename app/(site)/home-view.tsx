@@ -39,6 +39,14 @@ const FAQ = [
   { q: "Wat doe ik met spullen die ik wil bewaren?", a: "Zet die vooraf apart, bijvoorbeeld in één kamer of in dozen, en laat ons bij de boeking weten waar ze staan. Denk aan foto's, papieren, sieraden en spullen met een herinnering. Wij nemen alleen weg wat jij hebt aangegeven, dus wat je apart zet blijft staan. Bij een overlijden raden we aan eerst met de andere erfgenamen af te stemmen wat blijft." },
 ];
 
+/** Eigen vragen eerst, dan de algemene. Per onderwerp blijft alleen de eerste vraag staan, zodat er niets dubbel in staat. */
+const ZELFDE_VRAAG = [/^Wat kost een woningontruiming/, /zelf (aanwezig|bij zijn)/, /bezemschoon/, /bewaren/];
+const zonderDubbele = (eigen: { q: string; a: string }[]) =>
+  [...eigen, ...FAQ].filter((f, i, alle) => {
+    const onderwerp = ZELFDE_VRAAG.find((o) => o.test(f.q));
+    return alle.findIndex((x) => x.q === f.q || !!onderwerp?.test(x.q)) === i;
+  });
+
 /** Een dienstenpagina in dezelfde vorm als de homepage: eigen kop, eigen tekst en eigen veelgestelde vragen. */
 export type Dienst = {
   h1: string;
@@ -56,16 +64,15 @@ export function HomeView({ stad, dienst }: { stad?: Stad; dienst?: Dienst }) {
   preload("/hero.webp", { as: "image", fetchPriority: "high" });
   const tekst = stad ? TEKSTEN[stad.slug] : undefined;
   const faq = dienst
-    ? [...dienst.faq, ...FAQ.filter((f) => !dienst.faq.some((d) => d.q === f.q))]
+    ? zonderDubbele(dienst.faq).filter((f) => !(dienst.situatie?.slug === "na-overlijden" && f.q === "Kan ik dit ook regelen na een overlijden?"))
     : stad
-        ? [
+        ? zonderDubbele([
           {
             q: `Wat kost een woningontruiming in ${stad.naam}?`,
             a: `Dat hangt af van de hoeveelheid spullen. Bij ons kost een appartement ${euro(KOSTEN[3].prijs)}, een tussenwoning ${euro(KOSTEN[4].prijs)} en een vrijstaande woning ${euro(KOSTEN[6].prijs)}, inclusief btw en bezemschoon opgeleverd. Met foto's zie je je eigen prijs binnen 1 minuut.`,
           },
           ...(tekst?.faq ?? []).map((f) => verrijkFaq(f, stad)),
-          ...FAQ,
-        ].filter((f, i, a) => a.findIndex((x) => x.q === f.q) === i)
+        ])
       : FAQ;
   const faqBlok = (
   <section className="faq" id="faq">
@@ -219,7 +226,7 @@ export function HomeView({ stad, dienst }: { stad?: Stad; dienst?: Dienst }) {
       <WijkLijst stad={stad} />
       <section className="faq">
         <p>
-          Wij werken onder andere in {stad.wijken.slice(0, -1).join(", ")} en {stad.wijken[stad.wijken.length - 1]}. Meer over de prijzen lees je op de pagina <a href="/kosten-woningontruiming">kosten woningontruiming</a>.
+          Meer over de prijzen lees je op de pagina <a href="/kosten-woningontruiming">kosten woningontruiming</a>.
         </p>
       </section>
     </>
