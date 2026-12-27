@@ -2,6 +2,7 @@ import { KOSTEN } from "./kosten-data";
 import { STAPPEN } from "./stappen";
 import { SITE_URL } from "@/lib/site";
 import type { Stad } from "./steden";
+import { WIJKEN } from "./wijken";
 
 /** Gestructureerde gegevens voor een stadspagina: broodkruimels, dienst met prijzen en het stappenplan. */
 export function stadLd(stad: Stad) {
@@ -14,7 +15,12 @@ export function stadLd(stad: Stad) {
       serviceType: "Woningontruiming",
       url,
       provider: { "@id": `${SITE_URL}/#bedrijf` },
-      areaServed: { "@type": "City", name: stad.naam, containedInPlace: { "@type": "AdministrativeArea", name: stad.provincie } },
+      areaServed: {
+        "@type": "City",
+        name: stad.naam,
+        containedInPlace: { "@type": "AdministrativeArea", name: stad.provincie },
+        ...(WIJKEN[stad.slug] && { containsPlace: WIJKEN[stad.slug].map((w) => ({ "@type": "Place", name: w })) }),
+      },
       offers: KOSTEN.map((k) => ({
         "@type": "Offer",
         name: k.woning,

@@ -55,7 +55,7 @@ export function PlaatsZoeker({ provincies }: { provincies: ProvincieLijst[] }) {
           <div style={{ marginTop: 8, border: "1px solid #e2e8f0", borderRadius: 14, overflow: "hidden", background: "#fff" }}>
             {resultaten.length > 0 ? (
               resultaten.map((r) => (
-                <a key={r.href} href={r.href} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "12px 18px", textDecoration: "none", color: "inherit", borderTop: "1px solid #f1f5f9" }}>
+                <a key={`${r.label}|${r.sub}`} href={r.href} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "12px 18px", textDecoration: "none", color: "inherit", borderTop: "1px solid #f1f5f9" }}>
                   <strong>{r.label}</strong>
                   <span style={{ color: "#64748b", fontSize: 14 }}>{r.sub}</span>
                 </a>

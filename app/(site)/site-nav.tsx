@@ -122,7 +122,7 @@ export function SiteNav({ diensten, extra, provincies, telefoon, telefoonTekst, 
               </div>
             );
           })}
-          <a href="/werkgebied" onClick={() => setOpen(false)}>Alle steden en wijken</a>
+          <a href="/werkgebied" onClick={() => setOpen(false)}>Alle steden</a>
           <p className="sn-kop">Meer</p>
           <a href="/werkwijze" onClick={() => setOpen(false)}>Werkwijze</a>
           <a className="sn-paneel-tel" href={`tel:${telefoon}`}><Phone size={16} /> Bel {telefoonTekst}</a>

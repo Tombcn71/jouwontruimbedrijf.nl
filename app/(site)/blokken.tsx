@@ -78,7 +78,7 @@ export function OokActiefBlok({ huidig }: { huidig?: string }) {
         ))}
       </div>
       <p style={{ marginTop: 16, fontSize: 15, textAlign: "center" }}>
-        Bekijk <a href="/werkgebied" style={{ textDecoration: "underline" }}>alle steden en wijken</a>.
+        Bekijk <a href="/werkgebied" style={{ textDecoration: "underline" }}>alle steden</a>.
       </p>
     </section>
   );
@@ -86,38 +86,28 @@ export function OokActiefBlok({ huidig }: { huidig?: string }) {
 
 export { provincieSlug };
 
-/** Wijken van een stad als klikbare knoppen naar de wijkpagina's. */
 /** Steden waar het CBS ook dorpen of voormalige gemeenten als "wijk" telt. Daar spreken we van "wijken en dorpen". */
 const MET_DORPEN = new Set(["alphen-aan-den-rijn", "haarlemmermeer", "zaanstad", "woerden", "vijfheerenlanden", "alkmaar", "purmerend", "soest", "zeist", "hoorn", "den-helder"]);
 
-export function plaatsTerm(stadSlug: string) {
+function plaatsTerm(stadSlug: string) {
   return MET_DORPEN.has(stadSlug)
     ? { meervoud: "wijken en dorpen", enkel: "wijk of dorp", jouw: "jouw wijk of dorp" }
     : { meervoud: "wijken", enkel: "wijk", jouw: "jouw wijk" };
 }
 
-/** Wijken (en dorpen) van een stad als klikbare knoppen naar de eigen pagina's. */
-export function WijkKnoppen({ stad, huidig, uitleg }: { stad: Stad; huidig?: string; uitleg?: boolean }) {
-  const lijst = (WIJKEN[stad.slug] ?? []).filter((w) => w.slug !== huidig);
+/** De wijken (en dorpen) van een stad als gewone tekst, zonder links. Dezelfde namen staan in de gestructureerde data (stad-ld.ts). */
+export function WijkLijst({ stad }: { stad: Stad }) {
+  const lijst = WIJKEN[stad.slug] ?? [];
   if (!lijst.length) return null;
   const t = plaatsTerm(stad.slug);
-  const titel = uitleg ? `Woningontruiming in alle ${t.meervoud} van ${stad.naam}` : `Andere ${t.meervoud} in ${stad.naam}`;
   return (
-    <section className="faq" aria-labelledby={`wijken-${stad.slug}`}>
-      <h2 id={`wijken-${stad.slug}`}>{titel}</h2>
-      {uitleg && <p style={{ marginTop: 12 }}>We halen woningen leeg in heel {stad.naam}, dus ook in {t.jouw}. Kies je {t.enkel}:</p>}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 10, marginTop: 16 }}>
-        {lijst.map((w) => (
-          <a
-            key={w.slug}
-            href={`/woningontruiming/${stad.slug}/${w.slug}`}
-            style={{ display: "block", textAlign: "center", border: "1px solid #bbf7d0", background: "#f0fdf4", color: "#14532d", borderRadius: 999, padding: "9px 14px", textDecoration: "none", fontSize: 15, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
-          >
-            {w.naam}
-          </a>
-        ))}
-      </div>
-      {uitleg && <p style={{ marginTop: 14 }}>Staat {t.jouw} er niet bij? Vul je adres in bij de aanvraag, dan zie je meteen of het kan.</p>}
+    <section className="faq" aria-labelledby="wijken-kop">
+      <h2 id="wijken-kop">Ons werkgebied in {stad.naam}</h2>
+      <p style={{ marginTop: 12 }}>We halen woningen leeg in heel {stad.naam}, onder andere in deze {t.meervoud}:</p>
+      <ul style={{ columns: "160px", columnGap: 24, marginTop: 14, paddingLeft: 20 }}>
+        {lijst.map((w) => <li key={w} style={{ breakInside: "avoid", padding: "3px 0" }}>{w}</li>)}
+      </ul>
+      <p style={{ marginTop: 14 }}>Staat {t.jouw} er niet bij? Vul je adres in bij de aanvraag, dan zie je meteen of het kan.</p>
     </section>
   );
 }

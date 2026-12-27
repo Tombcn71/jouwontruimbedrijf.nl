@@ -6,11 +6,8 @@ import { JsonLd, BEDRIJF_LD, WEBSITE_LD, faqLd } from "./json-ld";
 import { KOSTEN, euro } from "./kosten-data";
 import { provincieSlug, type Stad } from "./steden";
 import { Breadcrumbs } from "./breadcrumbs";
-import { DienstenBlok, OokActiefBlok, WijkKnoppen } from "./blokken";
-import { WIJKEN, type WijkLink } from "./wijken";
+import { DienstenBlok, OokActiefBlok, WijkLijst } from "./blokken";
 import { PlaatsZoekerBlok } from "./plaats-zoeker-data";
-import { wijkTekst } from "./wijk-tekst";
-import { wijkSecties, CBS_BRON } from "./wijk-data";
 import { verrijkFaq } from "./faq-verrijk";
 import type { ReactNode } from "react";
 import { preload } from "react-dom";
@@ -37,7 +34,7 @@ const FAQ = [
   { q: "Wat kost een woningontruiming?", a: `Dat hangt af van de hoeveelheid spullen. Bij ons kost een ontruiming ${euro(KOSTEN[0].prijs)} voor een zorgkamer, ${euro(KOSTEN[3].prijs)} voor een appartement, ${euro(KOSTEN[4].prijs)} voor een tussenwoning en ${euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw en afvoer. Met foto's zie je je eigen prijs.` },
   { q: "Wordt de woning bezemschoon opgeleverd?", a: "Ja, een bezemschone oplevering zit in de prijs. Wij halen alles weg wat jij hebt aangegeven en maken de woning bezemschoon, klaar voor de verhuurder, de koper of de volgende bewoner. Wil je meer, zoals een vloer verwijderen of de muren schilderen, dan kies je dat als extra bij je offerte en zie je de prijs per onderdeel." },
   { q: "Kunnen jullie ook de vloer verwijderen, behang eraf halen of gaatjes stoppen?", a: "Ja. Vloer verwijderen, behang verwijderen, gaatjes stoppen, schilderwerk en gordijnen verwijderen kies je als extra bij je offerte. Je ziet de prijs per onderdeel, per m², per gaatje of als vast bedrag, en je betaalt alleen voor wat je zelf aanvinkt. De bedragen komen bovenop de prijs voor het leeghalen. Op de pagina per werkzaamheid staan voorbeelden." },
-  { q: "In welke provincies werken jullie?", a: "In Zuid-Holland, Noord-Holland en Utrecht. Bij 'Zoek uw plaats' op de homepage typ je je stad, wijk of dorp, en ga je direct naar de juiste pagina. Staat jouw plaats er niet bij, vul dan je adres in bij de aanvraag. Dan zie je meteen of we er komen." },
+  { q: "In welke provincies werken jullie?", a: "In Zuid-Holland, Noord-Holland en Utrecht. Bij 'Zoek uw plaats' op de homepage typ je je stad, wijk of dorp, en ga je direct naar de pagina van je stad. Staat jouw plaats er niet bij, vul dan je adres in bij de aanvraag. Dan zie je meteen of we er komen." },
   { q: "Moet ik zelf aanwezig zijn bij de ontruiming?", a: "Nee, dat hoeft niet. Bij de boeking spreken we af hoe het gaat. Veel mensen komen bij de start om iets aan te wijzen, of bij de oplevering om de woning te zien, maar je mag ook helemaal wegblijven. Zet vooraf wel apart wat je wilt bewaren, en zorg dat wij in de woning kunnen. Wij nemen alleen weg wat jij hebt aangegeven." },
   { q: "Wat doe ik met spullen die ik wil bewaren?", a: "Zet die vooraf apart, bijvoorbeeld in één kamer of in dozen, en laat ons bij de boeking weten waar ze staan. Denk aan foto's, papieren, sieraden en spullen met een herinnering. Wij nemen alleen weg wat jij hebt aangegeven, dus wat je apart zet blijft staan. Bij een overlijden raden we aan eerst met de andere erfgenamen af te stemmen wat blijft." },
 ];
@@ -55,14 +52,12 @@ export type Dienst = {
   kinderen?: ReactNode;
 };
 
-export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink; dienst?: Dienst }) {
+export function HomeView({ stad, dienst }: { stad?: Stad; dienst?: Dienst }) {
   preload("/hero.webp", { as: "image", fetchPriority: "high" });
   const tekst = stad ? TEKSTEN[stad.slug] : undefined;
   const faq = dienst
     ? [...dienst.faq, ...FAQ.filter((f) => !dienst.faq.some((d) => d.q === f.q))]
-    : stad && wijk
-      ? [...wijkTekst(stad.naam, wijk, stad.slug).faq.map((f) => verrijkFaq(f, stad, wijk.naam)), ...FAQ]
-      : stad
+    : stad
         ? [
           {
             q: `Wat kost een woningontruiming in ${stad.naam}?`,
@@ -101,7 +96,6 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
     items={[
       { naam: stad.provincie, href: `/werkgebied/${provincieSlug(stad.provincie)}` },
       { naam: stad.naam, href: `/woningontruiming/${stad.slug}` },
-      ...(wijk ? [{ naam: wijk.naam, href: `/woningontruiming/${stad.slug}/${wijk.slug}` }] : []),
     ]}
   />
 )}
@@ -109,7 +103,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
 <main>
   <div className="hero">
     <div>
-      <h1 className={!stad && !dienst ? "h1-home" : undefined}>{dienst ? (dienst.h1Exact ? dienst.h1 : `${dienst.h1}?`) : stad && wijk ? `Woningontruiming ${wijk.naam}, ${stad.naam}` : stad ? `Woningontruiming ${stad.naam}` : <>Woning leeghalen na<br />overlijden of verhuizing?</>}{!stad && !dienst && <><br />Wij regelen het voor je.</>}</h1>
+      <h1 className={!stad && !dienst ? "h1-home" : undefined}>{dienst ? (dienst.h1Exact ? dienst.h1 : `${dienst.h1}?`) : stad ? `Woningontruiming ${stad.naam}` : <>Woning leeghalen na<br />overlijden of verhuizing?</>}{!stad && !dienst && <><br />Wij regelen het voor je.</>}</h1>
       <p className="sub">{dienst?.sub ? <>{dienst.sub[0]}{" "}<br />{dienst.sub[1]}</> : <>Niet wachten op offertes, geen huisbezoek meer nodig.{" "}<br />Een paar foto&apos;s, meteen je prijs, en je boekt direct.</>}</p>
       <a className="knop glans" href={WIDGET}>
         <strong><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Gratis AI-offerte</strong>
@@ -117,7 +111,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
       </a>
       <p className="liever" id="bellen">Liever meteen bellen? <a href="tel:+31684168227">06 84 16 82 27</a></p>
     </div>
-    <div className="foto"><img src="/hero.webp" alt={stad ? `Een lege, ontruimde woonkamer na een woningontruiming in ${wijk ? `${wijk.naam}, ${stad.naam}` : stad.naam}` : "Een lege, ontruimde woonkamer"} width={1000} height={563} fetchPriority="high" decoding="async" /></div>
+    <div className="foto"><img src="/hero.webp" alt={stad ? `Een lege, ontruimde woonkamer na een woningontruiming in ${stad.naam}` : "Een lege, ontruimde woonkamer"} width={1000} height={563} fetchPriority="high" decoding="async" /></div>
   </div>
 
   <section className="mx-auto max-w-4xl px-5 pt-12 pb-4">
@@ -134,11 +128,11 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
   <section className="mx-auto max-w-6xl px-5 pt-14 pb-4">
     <div className="relative overflow-hidden rounded-3xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/banner.webp" loading="lazy" decoding="async" width={1600} height={900} alt={stad ? `Twee ontruimers laden een bestelbus voor een woningontruiming in ${wijk ? `${wijk.naam}, ${stad.naam}` : stad.naam}` : "Twee ontruimers laden een bestelbus in een Nederlandse straat"} className="h-[26rem] w-full object-cover object-right sm:h-[30rem]" />
+      <img src="/banner.webp" loading="lazy" decoding="async" width={1600} height={900} alt={stad ? `Twee ontruimers laden een bestelbus voor een woningontruiming in ${stad.naam}` : "Twee ontruimers laden een bestelbus in een Nederlandse straat"} className="h-[26rem] w-full object-cover object-right sm:h-[30rem]" />
       <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/45 to-transparent" />
       <div className="absolute inset-0 flex max-w-lg flex-col justify-center p-8 text-white sm:p-12">
         <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/80">{stad ? `Hoe wij werken in ${stad.naam}` : "Hoe wij werken"}</p>
-        <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{stad ? `Ontruimen in ${wijk ? wijk.naam : stad.naam}, zonder gedoe.` : "Ontruimen, zonder gedoe."}</h2>
+        <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{stad ? `Ontruimen in ${stad.naam}, zonder gedoe.` : "Ontruimen, zonder gedoe."}</h2>
         <p className="mt-4 text-lg text-white/90">
           Eén prijs vooraf, een vaste afspraak en een bezemschone woning. Respectvol en discreet, zodat jij je op de rest kunt richten.
         </p>
@@ -205,35 +199,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
     </>
   )}
 
-  {stad && wijk && (() => {
-    const secties = wijkSecties(stad.slug, wijk.slug, wijk.naam, stad.naam);
-    const doen = secties.find((x) => x.h2.startsWith("Wat wij in"));
-    const denken = secties.find((x) => x.h2.startsWith("Ontruimen in"));
-    const toon = (sec: (typeof secties)[number]) => (
-      <section className="faq" key={sec.h2}>
-        <h2>{sec.h2}</h2>
-        {sec.ps.map((p) => (
-          <p key={p.tekst} style={{ marginTop: 12 }}>
-            {p.tekst}
-            {p.link && <> <a href={p.link.href} style={{ textDecoration: "underline", fontWeight: 600 }}>{p.link.label}</a>.</>}
-          </p>
-        ))}
-      </section>
-    );
-    return (
-      <>
-        {doen && toon(doen)}
-        <div className="faq-cta" style={{ marginBottom: 36 }}><Knop /></div>
-        <Stappen naam={wijk.naam} />
-        <div className="faq-cta" style={{ marginBottom: 36 }}><Knop /></div>
-        {denken && toon(denken)}
-        {faqBlok}
-        <WijkKnoppen stad={stad} huidig={wijk.slug} />
-      </>
-    );
-  })()}
-
-  {stad && !wijk && tekst && (
+  {stad && tekst && (
     <>
       {tekst.secties.map((sec) =>
         sec.h2.startsWith("Wat kost") ? (
@@ -250,7 +216,7 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
         ),
       )}
       <Stappen naam={stad.naam} />
-      <WijkKnoppen stad={stad} uitleg />
+      <WijkLijst stad={stad} />
       <section className="faq">
         <p>
           Wij werken onder andere in {stad.wijken.slice(0, -1).join(", ")} en {stad.wijken[stad.wijken.length - 1]}. Meer over de prijzen lees je op de pagina <a href="/kosten-woningontruiming">kosten woningontruiming</a>.
@@ -279,10 +245,10 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
     </>
   )}
 
-  <DienstenBlok plaats={wijk ? wijk.naam : stad?.naam} />
+  <DienstenBlok plaats={stad?.naam} />
   {!stad && !dienst ? <PlaatsZoekerBlok /> : <OokActiefBlok huidig={stad?.slug} />}
 
-  {!(stad && wijk) && faqBlok}
+  {faqBlok}
 
   <section className="team" id="team">
     <h2>Wie zijn wij</h2>
@@ -302,27 +268,6 @@ export function HomeView({ stad, wijk, dienst }: { stad?: Stad; wijk?: WijkLink;
     </div>
   </section>
 
-  {stad && wijk && (
-    <>
-      <PrijsBlok naam={wijk.naam} />
-      <section className="faq">
-        <h2>Over {wijk.naam}</h2>
-        {wijkTekst(stad.naam, wijk, stad.slug).paragrafen?.length ? wijkTekst(stad.naam, wijk, stad.slug).paragrafen.map((x, i) => <p key={i} style={{ marginTop: 12 }}>{x}</p>) : <p style={{ marginTop: 12 }}>{wijkTekst(stad.naam, wijk, stad.slug).intro}</p>}
-      </section>
-      <section className="faq">
-        <p style={{ fontSize: 14, color: "#64748b" }}>Bron van de cijfers: <a href={CBS_BRON.url} rel="noopener" style={{ textDecoration: "underline" }}>{CBS_BRON.tekst}</a>. Bijgewerkt op {new Date(CBS_BRON.bijgewerkt).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}.</p>
-      </section>
-      {wijkSecties(stad.slug, wijk.slug, wijk.naam, stad.naam).filter((x) => x.h2.startsWith("Alle buurten")).map((sec) => (
-        <section className="faq" key={sec.h2}>
-          <h2>{sec.h2}</h2>
-          {sec.ps.map((p) => <p key={p.tekst} style={{ marginTop: 12 }}>{p.tekst}</p>)}
-        </section>
-      ))}
-      <section className="faq">
-        <p>Terug naar <a href={`/woningontruiming/${stad.slug}`}>woningontruiming in heel {stad.naam}</a>.</p>
-      </section>
-    </>
-  )}
 </main>
 
 <SiteFooter />

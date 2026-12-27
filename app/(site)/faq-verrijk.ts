@@ -4,8 +4,8 @@ import { KOSTEN, euro } from "./kosten-data";
 type Faq = { q: string; a: string };
 
 /** Maakt korte standaardantwoorden in de stadsteksten vollediger (40 tot 100 woorden), met de naam van de stad en echte prijzen. */
-export function verrijkFaq(f: Faq, stad: Stad, plaats?: string): Faq {
-  const naam = plaats ?? stad.naam;
+export function verrijkFaq(f: Faq, stad: Stad): Faq {
+  const naam = stad.naam;
   const q = f.q;
   const aantal = f.a.split(/\s+/).length;
   if (aantal >= 40) return f;
@@ -21,7 +21,7 @@ export function verrijkFaq(f: Faq, stad: Stad, plaats?: string): Faq {
 
   if (/^Werken jullie/.test(q)) {
     const wijken = stad.wijken.slice(0, 4).join(", ");
-    return { q, a: `Ja. We werken in heel ${stad.naam}, ook in ${wijken} en de rest van de stad. Kies je wijk of dorp op deze pagina, of vul je adres in bij de aanvraag, dan zie je meteen of we bij jou langskomen. Daarna maak je een paar foto's, zie je binnen 1 minuut je prijs en kies je een datum die jou uitkomt.` };
+    return { q, a: `Ja. We werken in heel ${stad.naam}, ook in ${wijken} en de rest van de stad. Vul je adres in bij de aanvraag, dan zie je meteen of we bij jou langskomen. Daarna maak je een paar foto's, zie je binnen 1 minuut je prijs en kies je een datum die jou uitkomt.` };
   }
 
   if (/^Kunnen jullie de woning bezemschoon opleveren/.test(q))

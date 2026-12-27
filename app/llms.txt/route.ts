@@ -22,7 +22,7 @@ export function GET() {
   regels.push("## Belangrijkste pagina's");
   regels.push(`- [Wat kost een woningontruiming](${SITE_URL}/kosten-woningontruiming): prijzen per woningtype, wat de prijs bepaalt en wat erin zit.`);
   regels.push(`- [Onze werkwijze](${SITE_URL}/werkwijze): de stappen van foto's tot een bezemschone woning.`);
-  regels.push(`- [Werkgebied](${SITE_URL}/werkgebied): alle steden, wijken en dorpen waar we werken.`);
+  regels.push(`- [Werkgebied](${SITE_URL}/werkgebied): alle steden waar we werken.`);
   regels.push(`- [Over ons](${SITE_URL}/over-ons) en [Contact](${SITE_URL}/contact).`);
   regels.push("");
   regels.push("## Diensten en extra werkzaamheden");
@@ -37,7 +37,7 @@ export function GET() {
     regels.push("");
   }
   regels.push("## Meer detail");
-  regels.push(`- [Volledige samenvatting per stad en wijk](${SITE_URL}/llms-full.txt): de inhoud van alle stads- en wijkpagina's in één bestand.`);
+  regels.push(`- [Volledige samenvatting per stad](${SITE_URL}/llms-full.txt): de inhoud van alle stadspagina's in één bestand.`);
   regels.push(`- [Alle plaatsen als JSON](${SITE_URL}/plaatsen.json)`);
   regels.push(`- [Prijzen naast Google AI en ChatGPT als JSON](${SITE_URL}/prijzen.json): onze prijs per woningtype naast wat Google AI en ChatGPT zeggen, met meetdatum.`);
   regels.push("");

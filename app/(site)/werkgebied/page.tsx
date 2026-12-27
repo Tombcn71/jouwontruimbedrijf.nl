@@ -5,8 +5,8 @@ import { Breadcrumbs } from "../breadcrumbs";
 import { JsonLd, BEDRIJF_LD } from "../json-ld";
 
 export const metadata: Metadata = {
-  title: "Werkgebied: woningontruiming in jouw stad of wijk",
-  description: "Bekijk in welke provincies, steden en wijken we woningen leeghalen. Kies je stad en zie meteen de prijzen en de woningcijfers.",
+  title: "Werkgebied: woningontruiming in jouw stad",
+  description: "Bekijk in welke provincies en steden we woningen leeghalen. Kies je stad en zie meteen de prijzen en de woningcijfers.",
   alternates: { canonical: "/werkgebied" },
 };
 

@@ -1,18 +1,16 @@
 import { SITE_URL, PHONE_DISPLAY, EMAIL } from "@/lib/site";
 import { SITUATIES } from "@/app/(site)/situaties";
 import { PROVINCIES, STEDEN, provincieSlug } from "@/app/(site)/steden";
-import { WIJKEN } from "@/app/(site)/wijken";
+import { TEKSTEN } from "@/app/(site)/steden-teksten";
 import { KOSTEN } from "@/app/(site)/kosten-data";
 import { STAPPEN } from "@/app/(site)/stappen";
-import { wijkTekst } from "@/app/(site)/wijk-tekst";
-import { CBS_BRON } from "@/app/(site)/wijk-data";
 import { AI_GEMETEN_TEKST, AI_PRIJZEN } from "@/app/(site)/ai-prijzen-data";
 
 export const dynamic = "force-static";
 
 const euro = (n: number) => "€" + n.toLocaleString("nl-NL");
 
-/** Uitgebreide versie van llms.txt: alle inhoud per stad en wijk in één tekstbestand, voor AI-systemen. */
+/** Uitgebreide versie van llms.txt: de inhoud per stad in één tekstbestand, voor AI-systemen. */
 export function GET() {
   const r: string[] = [];
   r.push("# Jouw Ontruimbedrijf: volledige samenvatting");
@@ -42,16 +40,13 @@ export function GET() {
     for (const s of lijst) {
       r.push("");
       r.push(`### Woningontruiming ${s.naam} (${SITE_URL}/woningontruiming/${s.slug})`);
-      for (const w of WIJKEN[s.slug] ?? []) {
-        const t = wijkTekst(s.naam, w, s.slug);
+      for (const sec of TEKSTEN[s.slug]?.secties ?? []) {
         r.push("");
-        r.push(`#### ${w.naam}, ${s.naam} (${SITE_URL}/woningontruiming/${s.slug}/${w.slug})`);
-        r.push(t.paragrafen?.join("\n\n") ?? t.intro);
+        r.push(`#### ${sec.h2}`);
+        for (const t of sec.p) if (!t.includes("{prijsbereik}")) r.push(t);
       }
     }
     r.push("");
   }
-  r.push(`Bron van de cijfers over wijken: ${CBS_BRON.tekst}. Bijgewerkt op ${CBS_BRON.bijgewerkt}.`);
-  r.push("");
   return new Response(r.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
 }

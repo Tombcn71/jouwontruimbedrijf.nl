@@ -21,7 +21,7 @@ export default async function Contact() {
         <li><strong>Bellen:</strong> <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></li>
         <li><strong>WhatsApp:</strong> <a href="https://wa.me/31684168227" rel="noopener">stuur een bericht</a></li>
         <li><strong>E-mail:</strong> <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-        <li><strong>Werkgebied:</strong> Zuid-Holland, Noord-Holland en Utrecht. <a href="/werkgebied">Bekijk alle steden en wijken</a>.</li>
+        <li><strong>Werkgebied:</strong> Zuid-Holland, Noord-Holland en Utrecht. <a href="/werkgebied">Bekijk alle steden</a>.</li>
       </ul>
 
       <h2>Stuur ons een bericht</h2>

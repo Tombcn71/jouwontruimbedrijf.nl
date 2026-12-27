@@ -9,8 +9,8 @@ export function GET() {
   for (const s of STEDEN) {
     lijst.push([s.naam, s.provincie, `/woningontruiming/${s.slug}`]);
     for (const w of WIJKEN[s.slug] ?? []) {
-      if (w.naam.toLowerCase() === s.naam.toLowerCase()) continue;
-      lijst.push([w.naam, `in ${s.naam}`, `/woningontruiming/${s.slug}/${w.slug}`]);
+      if (w.toLowerCase() === s.naam.toLowerCase()) continue;
+      lijst.push([w, `in ${s.naam}`, `/woningontruiming/${s.slug}`]);
     }
   }
   return Response.json(lijst, { headers: { "cache-control": "public, max-age=3600, s-maxage=86400" } });
