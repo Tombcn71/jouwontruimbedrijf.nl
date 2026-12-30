@@ -36,7 +36,8 @@ export function faqLd(items: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+    // Antwoorden met bedragen niet meegeven: die horen niet in de zoekresultaten.
+    mainEntity: items.filter((i) => !i.a.includes("€")).map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
   };
 }
 

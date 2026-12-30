@@ -13,7 +13,7 @@ const URL_PAGINA = "/kosten-woningontruiming";
 export const metadata: Metadata = {
   title: "Wat kost een woningontruiming in 2026? Prijzen per type woning",
   description:
-    "Wat kost een woningontruiming? Bij ons tussen €475 (zorgkamer) en €2.500 (vrijstaande woning), inclusief btw en afvoer. Zie per woningtype wat de prijs bepaalt, of bereken je eigen prijs.",
+    "Wat kost een woningontruiming? Maak foto's en zie direct je prijs met AI. Geen voorinspectie nodig.",
   alternates: { canonical: URL_PAGINA },
   openGraph: { url: URL_PAGINA, title: "Wat kost een woningontruiming in 2026? Prijzen per type woning", type: "article", images: OG_IMAGES },
 };
@@ -57,13 +57,6 @@ const artikelLd = {
   provider: { "@id": `${SITE_URL}/#bedrijf` },
   areaServed: { "@type": "Country", name: "Nederland" },
   url: `${SITE_URL}${URL_PAGINA}`,
-  offers: KOSTEN.map((k) => ({
-    "@type": "Offer",
-    name: k.woning,
-    price: k.prijs,
-    priceCurrency: "EUR",
-    description: `Prijs inclusief btw voor een ontruiming van een normaal gevulde woning.`,
-  })),
 };
 
 export default function KostenPagina() {
@@ -77,9 +70,9 @@ export default function KostenPagina() {
       <Breadcrumbs items={[{ naam: "Kosten woningontruiming", href: URL_PAGINA }]} />
       <main className="mx-auto max-w-3xl px-5 py-10">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Wat kost een woningontruiming?</h1>
-        <p className="mt-5 text-lg text-slate-600">
+        <div data-nosnippet="" className="mt-5 text-lg text-slate-600">
           Bij ons kost een woningontruiming in 2026 tussen {euro(KOSTEN[0].prijs)} voor een zorgkamer en {euro(KOSTEN[6].prijs)} voor een vrijstaande woning, inclusief btw, voorrijkosten en afvoer. De prijs hangt vooral af van hoeveel spullen er staan. Hieronder zie je de prijzen per woningtype, wat de prijs bepaalt en wat erin zit. Wil je weten wat het voor jouw woning kost? Maak een paar foto&apos;s en je ziet het binnen 1 minuut.
-        </p>
+        </div>
         <Knop href="/" />
       </main>
 
@@ -116,7 +109,7 @@ export default function KostenPagina() {
         {FAQ.map((f) => (
           <details key={f.q}>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p>{f.a.includes("€") ? <span data-nosnippet="">{f.a}</span> : f.a}</p>
           </details>
         ))}
       </section>

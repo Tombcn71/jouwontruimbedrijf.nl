@@ -1,4 +1,3 @@
-import { KOSTEN } from "./kosten-data";
 import { STAPPEN } from "./stappen";
 import { SITE_URL } from "@/lib/site";
 import type { Stad } from "./steden";
@@ -21,13 +20,6 @@ export function stadLd(stad: Stad) {
         containedInPlace: { "@type": "AdministrativeArea", name: stad.provincie },
         ...(WIJKEN[stad.slug] && { containsPlace: WIJKEN[stad.slug].map((w) => ({ "@type": "Place", name: w })) }),
       },
-      offers: KOSTEN.map((k) => ({
-        "@type": "Offer",
-        name: k.woning,
-        priceCurrency: "EUR",
-        price: k.prijs,
-        description: `Prijs inclusief btw voor een ontruiming van een normaal gevulde woning in ${stad.naam}, bezemschoon opgeleverd.`,
-      })),
     },
     {
       "@context": "https://schema.org",
