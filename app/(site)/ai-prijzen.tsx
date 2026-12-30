@@ -16,7 +16,7 @@ export function AiPrijzen({ naam, extra, zonderLink }: { naam?: string; extra?: 
   const gemeten = new Date(AI_META.gemeten).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <section className="faq" id="prijzen" aria-labelledby="prijs-kop">
+    <section data-nosnippet="" className="faq" id="prijzen" aria-labelledby="prijs-kop">
       <h2 id="prijs-kop">Wat kost een woningontruiming{naam ? ` in ${naam}` : ""}?</h2>
       <p style={{ marginTop: 12 }}>
         De meeste mensen zoeken in Google en zien bovenaan de AI-zoekresultaten. Wij zitten bewust op het gemiddelde: een eerlijke prijs, inclusief btw. Wij rekenen op <strong>volume: kubieke meters (<Mach n={3} />)</strong>. De prijzen in het voorbeeld zijn voor een normaal gevulde woning. Na je foto&apos;s zie je hoeveel <Mach n={3} /> jouw woning heeft: meer inboedel is een hogere prijs, minder een lagere. Die prijs staat vast.

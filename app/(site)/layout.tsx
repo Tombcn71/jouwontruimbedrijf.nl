@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } },
   openGraph: { type: "website", locale: "nl_NL", siteName: "Jouw Ontruimbedrijf", url: "/", images: OG_IMAGES },
-  title: "Woning leeghalen na overlijden of verhuizing? Zie je prijs in 1 minuut | Jouw Ontruimbedrijf",
+  title: "Woning leeghalen? Direct je prijs met AI",
   description:
-    "Woning leeghalen na overlijden of verhuizing? Respectvol en discreet, met een duidelijke prijs vooraf. Zie binnen 1 minuut je prijs.",
+    "Maak foto's en zie direct je prijs met AI. Geen voorinspectie nodig. Kies je dag en wij halen alles weg.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

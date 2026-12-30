@@ -14,10 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ stad: str
   const s = stadBySlug((await params).stad);
   if (!s) return {};
   const url = `/woningontruiming/${s.slug}`;
-  const title = `Woningontruiming ${s.naam}: kosten en direct je prijs`;
+  // Google kapt titels rond de 60 tekens af: bij een lange stadsnaam het kortere woord.
+  const title = `${s.naam.length > 18 ? "Ontruiming" : "Woningontruiming"} ${s.naam}: direct je prijs met AI`;
   return {
     title,
-    description: `Woning ontruimen in ${s.naam}? Maak een paar foto's en zie binnen 1 minuut je prijs. Boek direct, bezemschoon opgeleverd.`,
+    description: `Maak foto's en zie direct je prijs met AI. Geen voorinspectie nodig. Bezemschoon leeg in ${s.naam}.`,
     alternates: { canonical: url },
     openGraph: { url, title, type: "article", images: OG_IMAGES },
   };

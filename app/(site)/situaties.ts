@@ -27,9 +27,9 @@ const BASIS: Situatie[] = [
   {
     slug: "na-overlijden",
     kort: "Ontruimen na overlijden",
-    title: "Huis ontruimen na overlijden: het stappenplan en wat je moet weten",
+    title: "Huis ontruimen na overlijden: direct je prijs met AI",
     description:
-      "Een huis leeghalen na een overlijden: het stappenplan, wat je wettelijk moet weten (aanvaarden van de erfenis), wie de kosten betaalt en wat het kost. Met rust en respect.",
+      "Maak foto's en zie direct je prijs met AI. Geen voorinspectie nodig. Met rust en respect, stap voor stap.",
     sub: ["Je hoeft het niet alleen te doen, en niet alles tegelijk.", "Hier lees je wat je kunt regelen en hoe wij helpen."],
     h1: "Huis ontruimen na overlijden",
     h1Exact: true,
@@ -115,9 +115,9 @@ const BASIS: Situatie[] = [
   {
     slug: "huurwoning-opleveren",
     kort: "Huurwoning opleveren",
-    title: "Huurwoning leeg opleveren: wat moet eruit en wat kost het",
+    title: "Huurwoning leeg opleveren: direct je prijs met AI",
     description:
-      "Je huurwoning moet leeg terug naar de verhuurder. Lees wat je moet opleveren, hoe de voor- en eindinspectie werkt en wat wij voor je doen.",
+      "Maak foto's en zie direct je prijs met AI. Wij halen alles weg en leveren je huurwoning bezemschoon op.",
     sub: ["Je huurwoning moet leeg terug naar de verhuurder.", "Wij halen alles weg en leveren hem bezemschoon op."],
     h1: "Huurwoning leeg opleveren",
     intro:
@@ -169,9 +169,9 @@ const BASIS: Situatie[] = [
   {
     slug: "spoedontruiming",
     kort: "Spoedontruiming",
-    title: "Spoedontruiming: woning snel leeg, zie meteen je prijs",
+    title: "Spoedontruiming: direct je prijs met AI",
     description:
-      "Spoedontruiming nodig? Zie binnen 1 minuut je prijs, boek direct en bel ons voor de eerstvolgende beschikbare datum.",
+      "Maak foto's en zie direct je prijs met AI. Geen voorinspectie nodig. Boek meteen de eerste vrije dag.",
     sub: ["Moet de woning snel leeg? Zie binnen 1 minuut je prijs.", "Boek direct, of bel ons voor de eerstvolgende datum."],
     h1: "Spoedontruiming nodig",
     intro:
@@ -209,9 +209,9 @@ const BASIS: Situatie[] = [
   {
     slug: "vervuilde-woning",
     kort: "Vervuilde woning ontruimen",
-    title: "Vervuilde woning ontruimen: kosten en aanpak, zonder oordeel",
+    title: "Vervuilde woning ontruimen: direct je prijs met AI",
     description:
-      "Een sterk vervuilde of volgestapelde woning leeghalen? Wij ruimen op zonder oordeel. Lees hoe we het aanpakken, wanneer hulp nodig is en wat het kost.",
+      "Maak foto's en zie direct je prijs met AI. Geen voorinspectie nodig. Wij ruimen op zonder oordeel.",
     sub: ["Een volle of vervuilde woning, daar hoef je je niet voor te schamen.", "Wij ruimen op, zonder oordeel."],
     h1: "Vervuilde woning ontruimen",
     intro:

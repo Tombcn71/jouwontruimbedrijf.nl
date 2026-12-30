@@ -19,9 +19,9 @@ export const EXTRAS: Situatie[] = [
     groep: "extra",
     kaartSub: "Laminaat, tapijt, PVC, kurk, parket en tegels",
     kort: "Vloer verwijderen",
-    title: "Vloer verwijderen: laminaat, tapijt, PVC en meer, met een prijs per m²",
+    title: "Vloer verwijderen: direct je prijs",
     description:
-      "Moet de vloer eruit voor de oplevering of verkoop? We verwijderen laminaat, tapijt, PVC, kurk, parket en tegels. Bekijk de prijs per m² per vloertype.",
+      "Moet de vloer eruit? Kies het bij je offerte en zie direct je prijs. Laminaat, tapijt, PVC, parket en tegels.",
     h1: "Vloer verwijderen",
     sub: ["Laminaat, tapijt, PVC, kurk, parket of tegels eruit?", "Kies je vloertype en zie meteen de prijs per m²."],
     intro:
@@ -86,8 +86,9 @@ export const EXTRAS: Situatie[] = [
     groep: "extra",
     kaartSub: "Per m², netjes van de muur",
     kort: "Behang verwijderen",
-    title: "Behang verwijderen: prijs per m² bij het ontruimen van je woning",
-    description: "Moet het behang eraf voor de oplevering of verkoop? We verwijderen het behang van de muren. Bekijk de prijs per m².",
+    title: "Behang verwijderen: direct je prijs",
+    description:
+      "Moet het behang eraf? Kies het bij je offerte en zie direct je prijs. Klaar voor oplevering of verkoop.",
     h1: "Behang verwijderen",
     sub: ["Moet het behang van de muren voor de oplevering?", "Vul het aantal m² in en zie meteen de prijs."],
     intro:
@@ -124,8 +125,9 @@ export const EXTRAS: Situatie[] = [
     groep: "extra",
     kaartSub: "Per gaatje, voor een nette oplevering",
     kort: "Gaatjes stoppen",
-    title: "Gaatjes stoppen: prijs per gaatje bij de oplevering van je woning",
-    description: "Gaatjes in de muur van schilderijen, planken en tv-beugels? We stoppen ze voor een nette oplevering. Bekijk de prijs per gaatje.",
+    title: "Gaatjes stoppen: direct je prijs",
+    description:
+      "Gaatjes in de muur? Kies het bij je offerte en zie direct je prijs. Klaar voor een nette oplevering.",
     h1: "Gaatjes stoppen",
     sub: ["Gaatjes van planken, schilderijen en beugels in de muur?", "Wij stoppen ze, voor een nette oplevering."],
     intro:
@@ -160,8 +162,9 @@ export const EXTRAS: Situatie[] = [
     groep: "extra",
     kaartSub: "Muren opnieuw in de verf, per m²",
     kort: "Schilderwerk",
-    title: "Schilderwerk bij het ontruimen van je woning: prijs per m²",
-    description: "Moeten de muren opnieuw in de verf voor de oplevering of verkoop? Bekijk de prijs per m² voor schilderwerk bij een ontruiming.",
+    title: "Schilderwerk bij oplevering: direct je prijs",
+    description:
+      "Moeten de muren in de verf? Kies het bij je offerte en zie direct je prijs. Klaar voor oplevering of verkoop.",
     h1: "Schilderwerk",
     sub: ["Moeten de muren opnieuw in de verf voor de oplevering?", "Vul het aantal m² in en zie meteen de prijs."],
     intro:
@@ -195,8 +198,9 @@ export const EXTRAS: Situatie[] = [
     groep: "extra",
     kaartSub: "Een vast bedrag",
     kort: "Gordijnen verwijderen",
-    title: "Gordijnen verwijderen bij het ontruimen van je woning: vaste prijs",
-    description: "Moeten de gordijnen weg voor de oplevering? We verwijderen ze bij het leeghalen van je woning. Bekijk de vaste prijs.",
+    title: "Gordijnen verwijderen: direct je prijs",
+    description:
+      "Moeten de gordijnen weg? Kies het bij je offerte en zie direct je prijs. Wij halen ze eraf bij het ontruimen.",
     h1: "Gordijnen verwijderen",
     sub: ["Moeten de gordijnen weg voor de oplevering?", "Wij halen ze weg, voor een vast bedrag."],
     intro:

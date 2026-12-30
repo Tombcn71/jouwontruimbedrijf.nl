@@ -80,7 +80,8 @@ export function HomeView({ stad, dienst }: { stad?: Stad; dienst?: Dienst }) {
     {faq.map((f) => (
       <details key={f.q}>
         <summary>{f.q}</summary>
-        <p>{f.a}</p>
+        {/* Antwoorden met bedragen mag Google niet in de zoekresultaten tonen. */}
+        <p>{f.a.includes("€") ? <span data-nosnippet="">{f.a}</span> : f.a}</p>
       </details>
     ))}
   </section>
